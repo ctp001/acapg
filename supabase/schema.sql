@@ -44,6 +44,12 @@ create table if not exists public.vocab_progress (
   primary key (user_id, word)
 );
 
+-- Signed-in users may use these tables through the API (row-level security below
+-- still limits each user to their own rows). Anonymous visitors get nothing.
+grant usage on schema public to authenticated;
+grant select, insert, update, delete on public.profiles, public.attempts, public.saved_questions, public.vocab_progress to authenticated;
+revoke all on public.profiles, public.attempts, public.saved_questions, public.vocab_progress from anon;
+
 -- Row-level security: every user can only see and change their own rows.
 alter table public.profiles enable row level security;
 alter table public.attempts enable row level security;

@@ -88,7 +88,7 @@ function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
         {item("/home/", "Home", <Home size={20} strokeWidth={1.7} />)}
         {item("/library/", "Library", <Library size={20} strokeWidth={1.7} />)}
         {item("/college-admissions/", "College admissions", <Landmark size={20} strokeWidth={1.7} />)}
-        <div className="mt-5 mb-2 px-3 text-[16px] font-bold text-ink">{t("High School Success")}</div>
+        <div className="mt-5 mb-2 px-3 text-[16px] font-bold text-ink">{t("All programs")}</div>
         <button onClick={() => setSatOpen((o) => !o)} className="flex h-11 w-full items-center gap-3 rounded-xl px-3 text-[16px] font-semibold text-ink hover:bg-soft">
           <ClipboardCheck size={20} strokeWidth={1.7} />
           {t("SAT")}

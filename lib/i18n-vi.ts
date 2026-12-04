@@ -4,7 +4,7 @@ export const VI: Record<string, string> = {
   "Home": "Trang chủ",
   "Library": "Thư viện",
   "College admissions": "Tuyển sinh đại học",
-  "High School Success": "Thành công bậc THPT",
+  "All programs": "Tổng hợp",
   "SAT": "SAT",
   "Overview": "Tổng quan",
   "Course": "Khóa học",
