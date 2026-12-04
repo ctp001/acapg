@@ -3,8 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { useAuth } from "@/lib/data/auth";
-import { AuthLayout, Field, FormError } from "@/components/shell/AuthLayout";
-import { Button } from "@/components/ui/ui";
+import { AuthLayout, AuthSubmit, Field, FormError } from "@/components/shell/AuthLayout";
 import { t } from "@/lib/i18n";
 
 export default function ForgotPage() {
@@ -17,11 +16,11 @@ export default function ForgotPage() {
     <AuthLayout
       title={t("Reset your password")}
       subtitle={done ? t("If an account exists for {email}, a reset link is on its way.", { email }) : "Enter your email and we’ll send you a reset link."}
-      footer={<Link href="/login/" className="font-semibold text-navy hover:underline">{t("Back to log in")}</Link>}
+      footer={<Link href="/login/" className="font-medium text-[#e11d48] hover:underline">{t("Back to log in")}</Link>}
     >
       {!done && (
         <form
-          className="space-y-4"
+          className="space-y-3.5"
           onSubmit={async (e) => {
             e.preventDefault();
             setBusy(true);
@@ -38,7 +37,7 @@ export default function ForgotPage() {
         >
           <Field label={t("Email")} type="email" value={email} onChange={setEmail} autoComplete="email" />
           <FormError message={error} />
-          <Button type="submit" disabled={busy} className="h-12 w-full text-[15px]">{busy ? t("Sending…") : t("Send reset link")}</Button>
+          <AuthSubmit busy={busy}>{busy ? t("Sending…") : t("Send reset link")}</AuthSubmit>
         </form>
       )}
     </AuthLayout>

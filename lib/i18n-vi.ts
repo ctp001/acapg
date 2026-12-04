@@ -372,4 +372,12 @@ export const VI: Record<string, string> = {
     "Các câu hỏi trong phần này kiểm tra nhiều kỹ năng toán quan trọng. Trừ khi có ghi chú khác, mọi biến và biểu thức là số thực, hình vẽ đúng tỉ lệ và nằm trên một mặt phẳng. Với câu điền đáp án, chỉ nhập một đáp án; chấp nhận cả phân số và số thập phân.",
   "Privacy Policy": "Chính sách quyền riêng tư",
   "Terms of Service": "Điều khoản sử dụng",
+  "Digital SAT prep": "Luyện thi Digital SAT",
+  "Practice like test day.": "Luyện như ngày thi thật.",
+  "Improve every week.": "Tiến bộ mỗi tuần.",
+  "Adaptive tests": "Đề thi thích ứng",
+  "Built-in calculator": "Máy tính tích hợp",
+  "or": "hoặc",
+  "Show password": "Hiện mật khẩu",
+  "Hide password": "Ẩn mật khẩu",
 };
