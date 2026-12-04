@@ -3,18 +3,18 @@
 
 @theme {
   --font-sans: "Nunito Variable", "Nunito", ui-rounded, system-ui, sans-serif;
-  --color-ink: #22204a;
-  --color-ink-2: #4a4867;
-  --color-muted: #6f6d88;
-  --color-faint: #9b99b0;
-  --color-line: #e9e7f1;
-  --color-soft: #f3f2f8;
-  --color-navy: #2e2862;
-  --color-navy-2: #3a3377;
-  --color-rw: #3d64e3;
-  --color-rw-bg: #eef3fd;
-  --color-math: #7c45e6;
-  --color-math-bg: #f6effc;
+  --color-ink: #2b1d21;
+  --color-ink-2: #574549;
+  --color-muted: #806b70;
+  --color-faint: #b09ea2;
+  --color-line: #f1e3e4;
+  --color-soft: #fbf1f1;
+  --color-navy: #b91c2c;
+  --color-navy-2: #9b1724;
+  --color-rw: #e0475b;
+  --color-rw-bg: #fdedef;
+  --color-math: #e06a3a;
+  --color-math-bg: #fef1ea;
   --color-good: #1c9a62;
   --color-bad: #d64545;
   --color-warn: #c77c10;
@@ -34,13 +34,13 @@ body {
 
 .scroll-thin {
   scrollbar-width: thin;
-  scrollbar-color: #d6d4e2 transparent;
+  scrollbar-color: #ecd3d6 transparent;
 }
 .scroll-thin::-webkit-scrollbar {
   width: 8px;
 }
 .scroll-thin::-webkit-scrollbar-thumb {
-  background: #d6d4e2;
+  background: #ecd3d6;
   border-radius: 8px;
 }
 

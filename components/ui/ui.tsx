@@ -1,7 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import logoSrc from "./logo.png";
 import type { ButtonHTMLAttributes, ReactNode } from "react";
+import { t } from "@/lib/i18n";
 
 export function cn(...p: (string | false | null | undefined)[]) {
   return p.filter(Boolean).join(" ");
@@ -45,8 +47,8 @@ export function PageTitle({ title, subtitle, icon, actions }: { title: string; s
     <div className="mb-6 flex flex-wrap items-center gap-4">
       {icon && <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-navy text-white">{icon}</div>}
       <div className="min-w-0">
-        <h1 className="text-[26px] font-bold tracking-tight">{title}</h1>
-        {subtitle && <p className="mt-0.5 text-[15px] text-muted">{subtitle}</p>}
+        <h1 className="text-[26px] font-bold tracking-tight">{t(title)}</h1>
+        {subtitle && <p className="mt-0.5 text-[15px] text-muted">{t(subtitle)}</p>}
       </div>
       {actions && <div className="ml-auto flex items-center gap-2">{actions}</div>}
     </div>
@@ -62,7 +64,7 @@ export function Segmented<T extends string>({ value, onChange, options, classNam
           onClick={() => onChange(o.value)}
           className={cn("h-9 rounded-lg px-4 text-[14px] font-semibold transition-colors", value === o.value ? "bg-white text-ink shadow-[0_1px_2px_rgba(30,27,75,0.08)]" : "text-ink-2 hover:text-ink")}
         >
-          {o.label}
+          {t(o.label)}
         </button>
       ))}
     </div>
@@ -92,22 +94,16 @@ export function Pill({ children, tone = "neutral" }: { children: ReactNode; tone
 
 export function EmptyState({ icon, title, body, action }: { icon?: ReactNode; title: string; body?: string; action?: ReactNode }) {
   return (
-    <div className="flex flex-col items-start gap-2 rounded-2xl border border-line bg-[#fbfbfd] p-8">
+    <div className="flex flex-col items-start gap-2 rounded-2xl border border-line bg-[#fffafa] p-8">
       {icon && <div className="text-navy">{icon}</div>}
-      <div className="text-[18px] font-bold">{title}</div>
-      {body && <p className="max-w-lg text-[14px] text-muted">{body}</p>}
+      <div className="text-[18px] font-bold">{t(title)}</div>
+      {body && <p className="max-w-lg text-[14px] text-muted">{t(body)}</p>}
       {action && <div className="mt-2">{action}</div>}
     </div>
   );
 }
 
 export function Logo({ size = 34 }: { size?: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 40 40" aria-hidden>
-      <rect width="40" height="40" rx="11" fill="#2e2862" />
-      <path d="M11 27c4-1 6-4 8-8s4-7 10-8" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" />
-      <circle cx="11" cy="27" r="3" fill="#8fb0ff" />
-      <path d="M26 8l5 3-4 4" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img src={logoSrc.src} width={size} height={size} alt="" className="rounded-[10px]" />;
 }

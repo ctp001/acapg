@@ -8,6 +8,7 @@ import { useAuth } from "@/lib/data/auth";
 import { useUserData } from "@/lib/data/store";
 import { Passage, QuestionView } from "@/components/test/QuestionView";
 import { Button, Card, PageTitle, Segmented } from "@/components/ui/ui";
+import { t } from "@/lib/i18n";
 
 function pick(pool: Question[], seen: Set<string>): Question {
   const fresh = pool.filter((q) => !seen.has(q.id));
@@ -60,7 +61,7 @@ export default function ContinuousPage() {
       startedAt: started.current, completedAt: new Date().toISOString(), questionIds: ids, answers, times, modules: [],
       correct, total: count, rwScore: null, mathScore: null, totalScore: null,
     });
-    setSavedMsg(`Session saved: ${correct}/${count} correct.`);
+    setSavedMsg(t("Session saved: {c}/{t} correct.", { c: correct, t: count }));
     setAnswers({});
     setTimes({});
     setSeen(new Set());
@@ -70,19 +71,19 @@ export default function ContinuousPage() {
   return (
     <div>
       <PageTitle
-        title="Continuous practice"
-        subtitle="One question at a time, mixed across every domain. End the session to save your progress."
+        title={t("Continuous practice")}
+        subtitle={t("One question at a time, mixed across every domain. End the session to save your progress.")}
         icon={<InfinityIcon size={22} />}
         actions={<Segmented value={filter} onChange={(v) => { setFilter(v); const p = v === "all" ? QUESTIONS : QUESTIONS.filter((x) => x.section === v); next(p); }} options={[{ value: "all", label: "Mixed" }, { value: "rw", label: "Reading & Writing" }, { value: "math", label: "Math" }]} />}
       />
       <div className="mb-4 flex flex-wrap items-center gap-3">
-        <div className="rounded-xl bg-soft px-4 py-2 text-[14px]"><b>{correct}</b>/{count} correct this session</div>
-        <div className="flex items-center gap-1.5 rounded-xl bg-warn/10 px-4 py-2 text-[14px] text-warn"><Flame size={16} /> Streak {streak}</div>
-        <Button variant="secondary" className="ml-auto" disabled={!count} onClick={() => void end()}>End &amp; save session</Button>
+        <div className="rounded-xl bg-soft px-4 py-2 text-[14px]">{t("{c}/{t} correct this session", { c: correct, t: count })}</div>
+        <div className="flex items-center gap-1.5 rounded-xl bg-warn/10 px-4 py-2 text-[14px] text-warn"><Flame size={16} /> {t("Streak {n}", { n: streak })}</div>
+        <Button variant="secondary" className="ml-auto" disabled={!count} onClick={() => void end()}>{t("End & save session")}</Button>
       </div>
       {savedMsg && <div className="mb-4 rounded-xl bg-good/10 px-4 py-3 text-[14px] text-good">{savedMsg}</div>}
       <Card className="p-6 sm:p-8">
-        {q.passage && <div className="mb-6 rounded-xl bg-[#fbfbfd] p-5 ring-1 ring-line"><Passage text={q.passage} /></div>}
+        {q.passage && <div className="mb-6 rounded-xl bg-[#fffafa] p-5 ring-1 ring-line"><Passage text={q.passage} /></div>}
         <QuestionView
           q={q}
           index={count - (checked ? 1 : 0)}
@@ -99,8 +100,8 @@ export default function ContinuousPage() {
           reveal={checked}
         />
         <div className="mt-6 flex gap-2">
-          {!checked ? <Button disabled={!answer} onClick={check}>Check answer</Button> : <Button onClick={() => next()}>Next question</Button>}
-          {!checked && <Button variant="ghost" onClick={() => next()}>Skip</Button>}
+          {!checked ? <Button disabled={!answer} onClick={check}>{t("Check answer")}</Button> : <Button onClick={() => next()}>{t("Next question")}</Button>}
+          {!checked && <Button variant="ghost" onClick={() => next()}>{t("Skip")}</Button>}
         </div>
       </Card>
     </div>

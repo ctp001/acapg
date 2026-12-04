@@ -24,20 +24,34 @@ Khi chưa có khóa Supabase, app chạy ở **chế độ demo**: tài khoản 
    NEXT_PUBLIC_SUPABASE_ANON_KEY=eyJ...
    ```
 5. Vào **Authentication → URL Configuration**:
-   - Site URL: địa chỉ web của anh (ví dụ `https://acapg.vercel.app`)
+   - Site URL: địa chỉ web của anh (ví dụ `https://acapg.onrender.com`)
    - Redirect URLs: thêm `https://<địa-chỉ-web>/**` và `http://localhost:3000/**`
 6. (Tùy chọn) Đăng nhập Google: vào **Authentication → Providers → Google**, bật lên và điền Client ID / Secret tạo từ Google Cloud Console. Supabase có hướng dẫn chi tiết ngay trong trang đó.
 
 Khởi động lại `npm run dev`. Dải cảnh báo "Demo mode" sẽ biến mất, và từ đây đăng ký, đăng nhập, quên mật khẩu đều chạy thật.
 
-## Đưa lên mạng (Vercel)
+## Đưa lên mạng
 
-1. Đẩy code lên GitHub.
-2. Vào https://vercel.com, chọn **Add New → Project** rồi chọn repo.
-3. Ở mục **Environment Variables**, thêm hai biến `NEXT_PUBLIC_SUPABASE_URL` và `NEXT_PUBLIC_SUPABASE_ANON_KEY`.
-4. Bấm **Deploy**, rồi cập nhật Site URL trong Supabase (bước 5 ở trên) bằng địa chỉ Vercel cấp.
+### Render (khuyên dùng)
 
-App được build thành trang tĩnh (`npm run build` tạo ra thư mục `out/`), nên cũng có thể đưa lên Netlify, Cloudflare Pages hoặc bất kỳ hosting tĩnh nào.
+1. Vào https://render.com và đăng nhập bằng GitHub (tài khoản ctp001).
+2. Chọn **New → Blueprint** rồi chọn repo `acapg`. Render đọc file `render.yaml` và tự điền mọi thiết lập.
+3. Render hỏi hai biến `NEXT_PUBLIC_SUPABASE_URL` và `NEXT_PUBLIC_SUPABASE_ANON_KEY`: có Supabase thì điền, chưa có thì để trống (web chạy chế độ demo).
+4. Bấm **Apply**. Sau vài phút web chạy tại `https://acapg.onrender.com` (hoặc tên Render cấp).
+
+Mỗi lần `git push`, Render tự build lại.
+
+### GitHub Pages
+
+Workflow `.github/workflows/deploy.yml` build sẵn vào nhánh `gh-pages`. Vào **Settings → Pages**, chọn nhánh `gh-pages` → web chạy tại `https://ctp001.github.io/acapg/`.
+
+### Vercel / Netlify
+
+Build command `npm run build`, thư mục xuất `out`, thêm hai biến Supabase như trên.
+
+## Ngôn ngữ
+
+Nút **Tiếng Việt / English** nằm ở thanh bên và trang đăng nhập. Bản dịch tiếng Việt nằm trong `lib/i18n-vi.ts`. Câu hỏi, đoạn văn và lời giải giữ tiếng Anh như đề SAT thật.
 
 ## Lệnh
 

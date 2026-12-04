@@ -7,6 +7,7 @@ import { useUserData } from "@/lib/data/store";
 import { domainStats, missedQuestions } from "@/lib/stats";
 import { QUESTION_MAP } from "@/lib/content";
 import { Card, EmptyState, LinkButton, PageTitle, Pill } from "@/components/ui/ui";
+import { t } from "@/lib/i18n";
 
 export default function AnalyticsPage() {
   const { attempts } = useUserData();
@@ -23,28 +24,28 @@ export default function AnalyticsPage() {
 
   return (
     <div className="space-y-6">
-      <PageTitle title="Analytics" subtitle="Accuracy by domain, pacing, and every attempt you’ve made." icon={<BarChart3 size={22} />} />
+      <PageTitle title={t("Analytics")} subtitle={t("Accuracy by domain, pacing, and every attempt you’ve made.")} icon={<BarChart3 size={22} />} />
       {answered === 0 ? (
-        <EmptyState icon={<BarChart3 size={28} />} title="No data yet" body="Complete a test, module or problem set to see your strengths and weaknesses." action={<LinkButton href="/sat/practice-tests/">Start practicing</LinkButton>} />
+        <EmptyState icon={<BarChart3 size={28} />} title={t("No data yet")} body={t("Complete a test, module or problem set to see your strengths and weaknesses.")} action={<LinkButton href="/sat/practice-tests/">{t("Start practicing")}</LinkButton>} />
       ) : (
         <>
           <div className="grid gap-4 sm:grid-cols-3">
-            <Card className="p-5"><div className="text-[14px] text-muted">Questions answered</div><div className="mt-1 text-[30px] font-bold">{answered}</div></Card>
-            <Card className="p-5"><div className="text-[14px] text-muted">Avg. time · Reading &amp; Writing</div><div className="mt-1 text-[30px] font-bold">{avgTime("rw") ?? "—"}<span className="text-[15px] text-muted"> s/question</span></div><div className="text-[12px] text-faint">Test-day pace ≈ 71 s</div></Card>
-            <Card className="p-5"><div className="text-[14px] text-muted">Avg. time · Math</div><div className="mt-1 text-[30px] font-bold">{avgTime("math") ?? "—"}<span className="text-[15px] text-muted"> s/question</span></div><div className="text-[12px] text-faint">Test-day pace ≈ 95 s</div></Card>
+            <Card className="p-5"><div className="text-[14px] text-muted">{t("Questions answered")}</div><div className="mt-1 text-[30px] font-bold">{answered}</div></Card>
+            <Card className="p-5"><div className="text-[14px] text-muted">{t("Avg. time · Reading & Writing")}</div><div className="mt-1 text-[30px] font-bold">{avgTime("rw") ?? "—"}<span className="text-[15px] text-muted"> {t("s/question")}</span></div><div className="text-[12px] text-faint">{t("Test-day pace ≈ 71 s")}</div></Card>
+            <Card className="p-5"><div className="text-[14px] text-muted">{t("Avg. time · Math")}</div><div className="mt-1 text-[30px] font-bold">{avgTime("math") ?? "—"}<span className="text-[15px] text-muted"> {t("s/question")}</span></div><div className="text-[12px] text-faint">{t("Test-day pace ≈ 95 s")}</div></Card>
           </div>
           <Card className="p-6">
-            <h2 className="text-[19px] font-bold">Accuracy by domain</h2>
-            <p className="text-[14px] text-muted">Percent correct across all attempts (hover for question counts).</p>
+            <h2 className="text-[19px] font-bold">{t("Accuracy by domain")}</h2>
+            <p className="text-[14px] text-muted">{t("Percent correct across all attempts (hover for question counts).")}</p>
             <div className="mt-4 h-[300px]">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={data} margin={{ top: 8, right: 8, bottom: 40, left: 0 }}>
-                  <CartesianGrid stroke="#eeedf4" vertical={false} />
-                  <XAxis dataKey="name" tick={{ fill: "#6f6d88", fontSize: 11 }} interval={0} angle={-20} textAnchor="end" tickLine={false} />
-                  <YAxis domain={[0, 100]} tick={{ fill: "#6f6d88", fontSize: 12 }} tickFormatter={(v) => `${v}%`} tickLine={false} axisLine={false} width={44} />
-                  <Tooltip formatter={(v, _n, p) => [`${v}% (${(p.payload as { n: number }).n} questions)`, "Accuracy"]} contentStyle={{ borderRadius: 12, border: "1px solid #e9e7f1", fontSize: 13 }} />
+                  <CartesianGrid stroke="#f5e9ea" vertical={false} />
+                  <XAxis dataKey="name" tick={{ fill: "#806b70", fontSize: 11 }} interval={0} angle={-20} textAnchor="end" tickLine={false} />
+                  <YAxis domain={[0, 100]} tick={{ fill: "#806b70", fontSize: 12 }} tickFormatter={(v) => `${v}%`} tickLine={false} axisLine={false} width={44} />
+                  <Tooltip formatter={(v, _n, p) => [`${v}% (${t("{n} questions", { n: (p.payload as { n: number }).n })})`, t("Accuracy")]} contentStyle={{ borderRadius: 12, border: "1px solid #f1e3e4", fontSize: 13 }} />
                   <Bar dataKey="pct" radius={[6, 6, 0, 0]} isAnimationActive={false}>
-                    {data.map((d) => <Cell key={d.name} fill={d.section === "rw" ? "#3d64e3" : "#7c45e6"} />)}
+                    {data.map((d) => <Cell key={d.name} fill={d.section === "rw" ? "#e0475b" : "#e06a3a"} />)}
                   </Bar>
                 </BarChart>
               </ResponsiveContainer>
@@ -52,18 +53,18 @@ export default function AnalyticsPage() {
           </Card>
           {missed.length > 0 && (
             <Card className="flex flex-wrap items-center gap-4 p-6">
-              <div><div className="text-[17px] font-bold">{missed.length} questions to revisit</div><div className="text-[14px] text-muted">Your most recent answer to these was incorrect.</div></div>
-              <LinkButton className="ml-auto" href="/test/?missed=1">Practice missed questions</LinkButton>
+              <div><div className="text-[17px] font-bold">{t("{n} questions to revisit", { n: missed.length })}</div><div className="text-[14px] text-muted">{t("Your most recent answer to these was incorrect.")}</div></div>
+              <LinkButton className="ml-auto" href="/test/?missed=1">{t("Practice missed questions")}</LinkButton>
             </Card>
           )}
           <Card className="overflow-hidden">
-            <div className="border-b border-line px-6 py-4 text-[19px] font-bold">All attempts</div>
+            <div className="border-b border-line px-6 py-4 text-[19px] font-bold">{t("All attempts")}</div>
             <div className="divide-y divide-line">
               {sorted.map((a) => (
                 <Link key={a.id} href={`/results/?id=${a.id}`} className="flex flex-wrap items-center gap-3 px-6 py-3 hover:bg-soft">
                   <span className="min-w-0 flex-1 truncate font-semibold">{a.title}</span>
                   <Pill>{a.kind}</Pill>
-                  <span className="w-28 text-[14px] text-ink-2">{a.totalScore !== null ? `${a.totalScore} est.` : `${a.correct}/${a.total} correct`}</span>
+                  <span className="w-28 text-[14px] text-ink-2">{a.totalScore !== null ? t("{n} est.", { n: a.totalScore }) : t("{c}/{t} correct", { c: a.correct, t: a.total })}</span>
                   <span className="w-32 text-right text-[13px] text-muted">{new Date(a.completedAt).toLocaleDateString()}</span>
                 </Link>
               ))}

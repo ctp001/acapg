@@ -5,23 +5,26 @@ import type { ReactNode } from "react";
 import { BRAND } from "@/lib/brand";
 import { useAuth } from "@/lib/data/auth";
 import { Logo } from "@/components/ui/ui";
+import { LanguageSwitch } from "@/lib/i18n";
+import { t } from "@/lib/i18n";
 
 export function AuthLayout({ title, subtitle, children, footer }: { title: string; subtitle: string; children: ReactNode; footer: ReactNode }) {
   const { demo } = useAuth();
   return (
     <div className="grid min-h-dvh lg:grid-cols-[1fr_1.05fr]">
-      <div className="flex flex-col px-6 py-8 sm:px-12">
+      <div className="relative flex flex-col px-6 py-8 sm:px-12">
         <Link href="/" className="flex items-center gap-2.5">
           <Logo />
           <span className="text-[19px] font-bold">{BRAND.name}</span>
           <span className="text-[13px] font-semibold text-muted">by {BRAND.org}</span>
         </Link>
+        <LanguageSwitch className="absolute top-6 right-6" />
         <div className="mx-auto flex w-full max-w-[400px] flex-1 flex-col justify-center py-10">
-          <h1 className="text-[30px] font-bold tracking-tight">{title}</h1>
-          <p className="mt-1.5 text-[15px] text-muted">{subtitle}</p>
+          <h1 className="text-[30px] font-bold tracking-tight">{t(title)}</h1>
+          <p className="mt-1.5 text-[15px] text-muted">{t(subtitle)}</p>
           {demo && (
             <div className="mt-5 rounded-xl border border-warn/25 bg-warn/5 px-3.5 py-2.5 text-[13px] leading-relaxed text-warn">
-              Demo mode — accounts are saved only in this browser. Connect Supabase for real accounts.
+              {t("Demo mode — accounts are saved only in this browser. Connect Supabase for real accounts.")}
             </div>
           )}
           <div className="mt-6">{children}</div>
@@ -29,18 +32,18 @@ export function AuthLayout({ title, subtitle, children, footer }: { title: strin
         </div>
       </div>
       <div className="relative hidden overflow-hidden bg-navy lg:block">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_30%_20%,rgba(143,176,255,0.35),transparent_60%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_30%_20%,rgba(255,143,143,0.35),transparent_60%)]" />
         <div className="relative flex h-full flex-col justify-end p-14 text-white">
           <div className="mb-10 grid max-w-md grid-cols-3 gap-3">
-            {[["1600", "Total"], ["800", "Reading & Writing"], ["800", "Math"]].map(([n, l]) => (
+            {[["1600", t("Total")], ["800", t("Reading & Writing")], ["800", t("Math")]].map(([n, l]) => (
               <div key={l} className="rounded-2xl bg-white/8 p-4 ring-1 ring-white/10">
                 <div className="text-[26px] font-bold">{n}</div>
                 <div className="text-[12px] text-white/70">{l}</div>
               </div>
             ))}
           </div>
-          <h2 className="max-w-md text-[34px] leading-tight font-bold">Practice like test day. Improve every week.</h2>
-          <p className="mt-3 max-w-md text-[16px] text-white/75">Full-length digital SAT practice, targeted problem sets, vocabulary and score tracking in one place.</p>
+          <h2 className="max-w-md text-[34px] leading-tight font-bold">{t("Practice like test day. Improve every week.")}</h2>
+          <p className="mt-3 max-w-md text-[16px] text-white/75">{t("Full-length digital SAT practice, targeted problem sets, vocabulary and score tracking in one place.")}</p>
         </div>
       </div>
     </div>
@@ -50,13 +53,13 @@ export function AuthLayout({ title, subtitle, children, footer }: { title: strin
 export function Field({ label, type = "text", value, onChange, autoComplete, placeholder }: { label: string; type?: string; value: string; onChange: (v: string) => void; autoComplete?: string; placeholder?: string }) {
   return (
     <label className="block">
-      <span className="mb-1.5 block text-[14px] font-semibold text-ink-2">{label}</span>
+      <span className="mb-1.5 block text-[14px] font-semibold text-ink-2">{t(label)}</span>
       <input
         type={type}
         value={value}
         onChange={(e) => onChange(e.target.value)}
         autoComplete={autoComplete}
-        placeholder={placeholder}
+        placeholder={placeholder ? t(placeholder) : undefined}
         required
         className="h-12 w-full rounded-xl border border-line bg-white px-3.5 text-[15px] outline-none focus:border-navy/50 focus:ring-4 focus:ring-navy/10"
       />
@@ -73,12 +76,12 @@ export function GoogleButton({ onClick, disabled }: { onClick: () => void; disab
         <path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z" />
         <path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z" />
       </svg>
-      Continue with Google
+      {t("Continue with Google")}
     </button>
   );
 }
 
 export function FormError({ message }: { message: string | null }) {
   if (!message) return null;
-  return <div className="rounded-xl bg-bad/8 px-3.5 py-2.5 text-[14px] text-bad" role="alert">{message}</div>;
+  return <div className="rounded-xl bg-bad/8 px-3.5 py-2.5 text-[14px] text-bad" role="alert">{t(message)}</div>;
 }

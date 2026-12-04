@@ -12,6 +12,7 @@ import { useUserData } from "@/lib/data/store";
 import { Button, cn } from "@/components/ui/ui";
 import { Passage, QuestionView } from "./QuestionView";
 import { ReferenceSheet } from "./ReferenceSheet";
+import { t, tModule } from "@/lib/i18n";
 
 type Phase = "intro" | "question" | "review" | "break" | "saving";
 
@@ -42,7 +43,7 @@ export function Runner({ spec }: { spec: SessionSpec }) {
 
   const [plan, setPlan] = useState(spec.modules);
   const mod = plan[moduleIdx];
-  const displayTitle = spec.kind === "full" ? mod.title.replace(/ \((Easier|Harder)\)$/, "") : mod.title;
+  const displayTitle = tModule(spec.kind === "full" ? mod.title.replace(/ \((Easier|Harder)\)$/, "") : mod.title);
   const questions = useMemo(() => questionsFor(mod.questionIds), [mod]);
   const q = questions[qIdx];
   const limit = mod.minutes * 60;
@@ -153,28 +154,28 @@ export function Runner({ spec }: { spec: SessionSpec }) {
   const lowTime = spec.timed && secondsLeft < 300;
 
   if (phase === "saving") {
-    return <div className="flex h-dvh items-center justify-center gap-2 text-muted"><Loader2 className="animate-spin" /> Scoring and saving your results…</div>;
+    return <div className="flex h-dvh items-center justify-center gap-2 text-muted"><Loader2 className="animate-spin" /> {t("Scoring and saving your results…")}</div>;
   }
 
   if (phase === "intro" || phase === "break") {
     return (
-      <div className="flex min-h-dvh items-center justify-center bg-[#f7f7fb] p-6">
+      <div className="flex min-h-dvh items-center justify-center bg-[#fdf6f6] p-6">
         <div className="w-full max-w-xl rounded-3xl border border-line bg-white p-8 shadow-sm">
-          {phase === "break" && <div className="mb-3 inline-flex rounded-full bg-good/10 px-3 py-1 text-[13px] font-bold text-good">Section complete — take a short break if you need one</div>}
+          {phase === "break" && <div className="mb-3 inline-flex rounded-full bg-good/10 px-3 py-1 text-[13px] font-bold text-good">{t("Section complete — take a short break if you need one")}</div>}
           <div className="text-[13px] font-bold tracking-wider text-muted uppercase">{spec.title}</div>
           <h1 className="mt-2 text-[28px] font-bold">{displayTitle}</h1>
           <div className="mt-5 grid grid-cols-2 gap-3">
-            <div className="rounded-xl bg-soft p-4"><div className="text-[13px] text-muted">Questions</div><div className="text-[22px] font-bold">{questions.length}</div></div>
-            <div className="rounded-xl bg-soft p-4"><div className="text-[13px] text-muted">Time</div><div className="text-[22px] font-bold">{spec.timed ? `${mod.minutes} min` : "Untimed"}</div></div>
+            <div className="rounded-xl bg-soft p-4"><div className="text-[13px] text-muted">{t("Questions")}</div><div className="text-[22px] font-bold">{questions.length}</div></div>
+            <div className="rounded-xl bg-soft p-4"><div className="text-[13px] text-muted">{t("Time")}</div><div className="text-[22px] font-bold">{spec.timed ? t("{n} min", { n: mod.minutes }) : t("Untimed")}</div></div>
           </div>
           <p className="mt-5 text-[15px] leading-relaxed text-ink-2">
-            {spec.timed
+            {t(spec.timed
               ? "The timer starts when you begin. The module submits automatically when time runs out. Answers and explanations appear after you finish."
-              : "Practice mode: check each answer as you go to see the explanation. Your time is tracked but not limited."}
+              : "Practice mode: check each answer as you go to see the explanation. Your time is tracked but not limited.")}
           </p>
           <div className="mt-7 flex gap-2">
-            <Button className="h-12 flex-1 text-[15px]" onClick={startModule}>{moduleIdx === 0 ? "Begin" : "Continue to next module"}</Button>
-            {moduleIdx === 0 && <Button variant="secondary" className="h-12" onClick={() => router.back()}>Cancel</Button>}
+            <Button className="h-12 flex-1 text-[15px]" onClick={startModule}>{t(moduleIdx === 0 ? "Begin" : "Continue to next module")}</Button>
+            {moduleIdx === 0 && <Button variant="secondary" className="h-12" onClick={() => router.back()}>{t("Cancel")}</Button>}
           </div>
         </div>
       </div>
@@ -189,7 +190,7 @@ export function Runner({ spec }: { spec: SessionSpec }) {
       <header className="relative flex h-[72px] shrink-0 items-center border-b-2 border-dashed border-line px-5">
         <div className="min-w-0">
           <div className="truncate text-[17px] font-bold">{displayTitle}</div>
-          <button onClick={() => setDirectionsOpen((o) => !o)} className="flex items-center gap-1 text-[14px] text-ink-2">Directions {directionsOpen ? <ChevronUp size={15} /> : <ChevronDown size={15} />}</button>
+          <button onClick={() => setDirectionsOpen((o) => !o)} className="flex items-center gap-1 text-[14px] text-ink-2">{t("Directions")} {directionsOpen ? <ChevronUp size={15} /> : <ChevronDown size={15} />}</button>
         </div>
         <div className="absolute left-1/2 flex -translate-x-1/2 flex-col items-center">
           {!timerHidden ? (
@@ -198,19 +199,19 @@ export function Runner({ spec }: { spec: SessionSpec }) {
             <Clock size={20} />
           )}
           <button onClick={() => setTimerHidden((h) => !h)} className="flex items-center gap-1 rounded-full border border-line px-2.5 text-[12px] text-ink-2">
-            {timerHidden ? <><Eye size={12} /> Show</> : <><EyeOff size={12} /> Hide</>}
+            {timerHidden ? <><Eye size={12} /> {t("Show")}</> : <><EyeOff size={12} /> {t("Hide")}</>}
           </button>
         </div>
         <div className="ml-auto flex items-center gap-2">
-          {mod.section === "math" && <Button variant="secondary" className="h-9" onClick={() => setRefOpen(true)}>Reference</Button>}
+          {mod.section === "math" && <Button variant="secondary" className="h-9" onClick={() => setRefOpen(true)}>{t("Reference")}</Button>}
           <Button
             variant="ghost"
             className="h-9"
             onClick={() => {
-              if (confirm("Leave this session? Your progress in this session will not be saved.")) router.push("/sat/");
+              if (confirm(t("Leave this session? Your progress in this session will not be saved."))) router.push("/sat/");
             }}
           >
-            <X size={16} /> Exit
+            <X size={16} /> {t("Exit")}
           </Button>
         </div>
         {directionsOpen && (
@@ -227,14 +228,14 @@ export function Runner({ spec }: { spec: SessionSpec }) {
         {phase === "review" ? (
           <div className="scroll-thin h-full overflow-y-auto">
             <div className="mx-auto max-w-3xl px-6 py-10 text-center">
-              <h2 className="text-[28px] font-bold">Check Your Work</h2>
-              <p className="mt-2 text-[15px] text-ink-2">On test day, you won’t be able to move on to the next module until time expires. For these practice questions, you can click Next when you’re ready to move on.</p>
+              <h2 className="text-[28px] font-bold">{t("Check Your Work")}</h2>
+              <p className="mt-2 text-[15px] text-ink-2">{t("On test day, you won’t be able to move on to the next module until time expires. For these practice questions, you can click Next when you’re ready to move on.")}</p>
               <div className="mt-8 rounded-2xl border border-line p-6 text-left">
                 <div className="mb-4 flex flex-wrap items-center gap-5 text-[14px]">
                   <span className="font-bold">{displayTitle}</span>
-                  <span className="flex items-center gap-1.5 text-ink-2"><MapPin size={14} /> Current</span>
-                  <span className="flex items-center gap-1.5 text-ink-2"><span className="h-3.5 w-3.5 rounded border border-dashed border-ink-2" /> Unanswered</span>
-                  <span className="flex items-center gap-1.5 text-ink-2"><Flag size={14} className="text-bad" fill="currentColor" /> For Review</span>
+                  <span className="flex items-center gap-1.5 text-ink-2"><MapPin size={14} /> {t("Current")}</span>
+                  <span className="flex items-center gap-1.5 text-ink-2"><span className="h-3.5 w-3.5 rounded border border-dashed border-ink-2" /> {t("Unanswered")}</span>
+                  <span className="flex items-center gap-1.5 text-ink-2"><Flag size={14} className="text-bad" fill="currentColor" /> {t("For Review")}</span>
                 </div>
                 <NavGrid questions={questions} answers={answers} marked={marked} current={-1} onPick={go} />
               </div>
@@ -266,7 +267,7 @@ export function Runner({ spec }: { spec: SessionSpec }) {
                   reveal={!spec.timed && checked.has(q.id)}
                 />
                 {!spec.timed && !checked.has(q.id) && (
-                  <Button className="mt-6" disabled={!answers[q.id]} onClick={() => setChecked((c) => new Set(c).add(q.id))}>Check answer</Button>
+                  <Button className="mt-6" disabled={!answers[q.id]} onClick={() => setChecked((c) => new Set(c).add(q.id))}>{t("Check answer")}</Button>
                 )}
               </div>
             </div>
@@ -281,29 +282,29 @@ export function Runner({ spec }: { spec: SessionSpec }) {
           onClick={() => setNavOpen((o) => !o)}
           className="absolute left-1/2 flex -translate-x-1/2 items-center gap-1.5 rounded-lg bg-ink px-4 py-2 text-[14px] font-bold text-white"
         >
-          {phase === "review" ? "Review" : `Question ${qIdx + 1} of ${questions.length}`} <ChevronUp size={16} className={cn("transition-transform", !navOpen && "rotate-180")} />
+          {phase === "review" ? t("Review") : t("Question {i} of {n}", { i: qIdx + 1, n: questions.length })} <ChevronUp size={16} className={cn("transition-transform", !navOpen && "rotate-180")} />
         </button>
         <div className="ml-auto flex gap-2">
           {(phase === "review" || qIdx > 0) && (
-            <Button variant="secondary" className="rounded-full px-6" onClick={() => (phase === "review" ? go(questions.length - 1) : go(qIdx - 1))}>Back</Button>
+            <Button variant="secondary" className="rounded-full px-6" onClick={() => (phase === "review" ? go(questions.length - 1) : go(qIdx - 1))}>{t("Back")}</Button>
           )}
           {phase === "review" ? (
             <Button className="rounded-full px-6" onClick={() => void finishModule()}>
-              {moduleIdx + 1 < plan.length ? "Submit module" : "Finish"}
+              {t(moduleIdx + 1 < plan.length ? "Submit module" : "Finish")}
             </Button>
           ) : (
-            <Button className="rounded-full px-6" onClick={() => (qIdx + 1 < questions.length ? go(qIdx + 1) : (flushTime(), setPhase("review")))}>Next</Button>
+            <Button className="rounded-full px-6" onClick={() => (qIdx + 1 < questions.length ? go(qIdx + 1) : (flushTime(), setPhase("review")))}>{t("Next")}</Button>
           )}
         </div>
         {navOpen && (
           <div className="absolute bottom-[80px] left-1/2 z-40 w-[min(560px,92vw)] -translate-x-1/2 rounded-2xl border border-line bg-white p-5 shadow-2xl">
             <div className="mb-3 flex items-center justify-between">
               <span className="font-bold">{displayTitle}</span>
-              <span className="text-[13px] text-muted">{answeredCount}/{questions.length} answered</span>
+              <span className="text-[13px] text-muted">{t("{a}/{n} answered", { a: answeredCount, n: questions.length })}</span>
             </div>
             <NavGrid questions={questions} answers={answers} marked={marked} current={phase === "review" ? -1 : qIdx} onPick={go} />
             <div className="mt-4 text-center">
-              <button onClick={() => { flushTime(); setPhase("review"); setNavOpen(false); }} className="rounded-full border border-navy px-5 py-1.5 text-[14px] font-bold text-navy hover:bg-soft">Go to Review Page</button>
+              <button onClick={() => { flushTime(); setPhase("review"); setNavOpen(false); }} className="rounded-full border border-navy px-5 py-1.5 text-[14px] font-bold text-navy hover:bg-soft">{t("Go to Review Page")}</button>
             </div>
           </div>
         )}

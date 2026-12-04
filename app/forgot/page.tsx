@@ -5,6 +5,7 @@ import { useState } from "react";
 import { useAuth } from "@/lib/data/auth";
 import { AuthLayout, Field, FormError } from "@/components/shell/AuthLayout";
 import { Button } from "@/components/ui/ui";
+import { t } from "@/lib/i18n";
 
 export default function ForgotPage() {
   const { resetPassword } = useAuth();
@@ -14,9 +15,9 @@ export default function ForgotPage() {
   const [done, setDone] = useState(false);
   return (
     <AuthLayout
-      title="Reset your password"
-      subtitle={done ? `If an account exists for ${email}, a reset link is on its way.` : "Enter your email and we’ll send you a reset link."}
-      footer={<Link href="/login/" className="font-semibold text-navy hover:underline">Back to log in</Link>}
+      title={t("Reset your password")}
+      subtitle={done ? t("If an account exists for {email}, a reset link is on its way.", { email }) : "Enter your email and we’ll send you a reset link."}
+      footer={<Link href="/login/" className="font-semibold text-navy hover:underline">{t("Back to log in")}</Link>}
     >
       {!done && (
         <form
@@ -35,9 +36,9 @@ export default function ForgotPage() {
             }
           }}
         >
-          <Field label="Email" type="email" value={email} onChange={setEmail} autoComplete="email" />
+          <Field label={t("Email")} type="email" value={email} onChange={setEmail} autoComplete="email" />
           <FormError message={error} />
-          <Button type="submit" disabled={busy} className="h-12 w-full text-[15px]">{busy ? "Sending…" : "Send reset link"}</Button>
+          <Button type="submit" disabled={busy} className="h-12 w-full text-[15px]">{busy ? t("Sending…") : t("Send reset link")}</Button>
         </form>
       )}
     </AuthLayout>

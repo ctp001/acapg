@@ -6,6 +6,7 @@ import type { VocabStatus } from "@/lib/types";
 import { VOCAB } from "@/lib/content/vocab";
 import { useUserData } from "@/lib/data/store";
 import { Button, Card, PageTitle, Pill, ProgressBar, Segmented, cn } from "@/components/ui/ui";
+import { t } from "@/lib/i18n";
 
 export default function VocabularyPage() {
   const { vocab, setVocab } = useUserData();
@@ -37,9 +38,9 @@ export default function VocabularyPage() {
 
   return (
     <div>
-      <PageTitle title="Vocabulary" subtitle={`${VOCAB.length} high-utility words for Words in Context questions.`} icon={<BookA size={22} />} actions={<Segmented value={mode} onChange={setMode} options={[{ value: "cards", label: "Flashcards" }, { value: "quiz", label: "Quiz" }, { value: "list", label: "Word list" }]} />} />
+      <PageTitle title={t("Vocabulary")} subtitle={t("{n} high-utility words for Words in Context questions.", { n: VOCAB.length })} icon={<BookA size={22} />} actions={<Segmented value={mode} onChange={setMode} options={[{ value: "cards", label: "Flashcards" }, { value: "quiz", label: "Quiz" }, { value: "list", label: "Word list" }]} />} />
       <Card className="mb-6 p-5">
-        <div className="mb-2 flex justify-between text-[14px]"><span><b>{mastered}</b> mastered · <b>{learning}</b> learning</span><span className="text-muted">{VOCAB.length - mastered - learning} new</span></div>
+        <div className="mb-2 flex justify-between text-[14px]"><span>{t("{m} mastered · {l} learning", { m: mastered, l: learning })}</span><span className="text-muted">{t("{n} new", { n: VOCAB.length - mastered - learning })}</span></div>
         <ProgressBar value={mastered / VOCAB.length} tone="good" />
       </Card>
 
@@ -50,7 +51,7 @@ export default function VocabularyPage() {
               <>
                 <div className="text-[36px] font-bold">{card.word}</div>
                 <div className="mt-1 text-[15px] text-muted italic">{card.pos}</div>
-                <div className="mt-6 text-[13px] text-faint">Click to reveal</div>
+                <div className="mt-6 text-[13px] text-faint">{t("Click to reveal")}</div>
               </>
             ) : (
               <>
@@ -59,23 +60,23 @@ export default function VocabularyPage() {
               </>
             )}
           </button>
-          <div className="mt-2 text-center text-[13px] text-muted">Card {(i % order.length) + 1} of {order.length} · status: {statusOf(card.word)}</div>
+          <div className="mt-2 text-center text-[13px] text-muted">{t("Card {i} of {n} · status: {s}", { i: (i % order.length) + 1, n: order.length, s: t(statusOf(card.word)) })}</div>
           <div className="mt-4 grid grid-cols-3 gap-2">
-            <Button variant="secondary" onClick={() => mark("new")}>Don’t know</Button>
-            <Button variant="secondary" onClick={() => mark("learning")}>Learning</Button>
-            <Button onClick={() => mark("mastered")}>Know it</Button>
+            <Button variant="secondary" onClick={() => mark("new")}>{t("Don’t know")}</Button>
+            <Button variant="secondary" onClick={() => mark("learning")}>{t("Learning")}</Button>
+            <Button onClick={() => mark("mastered")}>{t("Know it")}</Button>
           </div>
           <div className="mt-3 flex justify-center gap-2">
-            <Button variant="ghost" onClick={() => { setOrder((o) => [...o].sort(() => Math.random() - 0.5)); setI(0); setFlipped(false); }}><Shuffle size={15} /> Shuffle</Button>
-            <Button variant="ghost" onClick={() => { setI(0); setFlipped(false); }}><RotateCcw size={15} /> Restart</Button>
+            <Button variant="ghost" onClick={() => { setOrder((o) => [...o].sort(() => Math.random() - 0.5)); setI(0); setFlipped(false); }}><Shuffle size={15} /> {t("Shuffle")}</Button>
+            <Button variant="ghost" onClick={() => { setI(0); setFlipped(false); }}><RotateCcw size={15} /> {t("Restart")}</Button>
           </div>
         </div>
       )}
 
       {mode === "quiz" && (
         <Card className="mx-auto max-w-xl p-6">
-          <div className="text-[13px] text-muted">Score {score.c}/{score.t}</div>
-          <div className="mt-3 text-[15px] text-ink-2">Which word means:</div>
+          <div className="text-[13px] text-muted">{t("Score {c}/{t}", { c: score.c, t: score.t })}</div>
+          <div className="mt-3 text-[15px] text-ink-2">{t("Which word means:")}</div>
           <div className="mt-1 text-[21px] font-bold">“{quiz.target.definition}”</div>
           <div className="mt-5 space-y-2">
             {quiz.opts.map((o, k) => (
@@ -97,7 +98,7 @@ export default function VocabularyPage() {
           {picked !== null && (
             <div className="mt-4">
               <div className="rounded-xl bg-soft p-3 text-[14px] italic">“{quiz.target.example}”</div>
-              <Button className="mt-3" onClick={() => { setPicked(null); setQi((x) => x + 1); }}>Next word</Button>
+              <Button className="mt-3" onClick={() => { setPicked(null); setQi((x) => x + 1); }}>{t("Next word")}</Button>
             </div>
           )}
         </Card>
@@ -109,7 +110,7 @@ export default function VocabularyPage() {
             <div id={w.word} key={w.word} className="flex flex-wrap items-center gap-3 px-5 py-3">
               <div className="w-40"><div className="font-bold">{w.word}</div><div className="text-[12px] text-muted italic">{w.pos}</div></div>
               <div className="min-w-0 flex-1 text-[14px] text-ink-2">{w.definition}</div>
-              <Pill tone={statusOf(w.word) === "mastered" ? "good" : statusOf(w.word) === "learning" ? "warn" : "neutral"}>{statusOf(w.word)}</Pill>
+              <Pill tone={statusOf(w.word) === "mastered" ? "good" : statusOf(w.word) === "learning" ? "warn" : "neutral"}>{t(statusOf(w.word))}</Pill>
             </div>
           ))}
         </Card>

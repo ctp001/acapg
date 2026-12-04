@@ -12,6 +12,8 @@ import { useUserData } from "@/lib/data/store";
 import { COURSE, GUIDES } from "@/lib/content/learn";
 import { VOCAB } from "@/lib/content/vocab";
 import { cn, Logo } from "@/components/ui/ui";
+import { LanguageSwitch } from "@/lib/i18n";
+import { t } from "@/lib/i18n";
 
 export const SAT_NAV = [
   { href: "/sat/", label: "Overview" },
@@ -49,15 +51,15 @@ function SearchBox() {
     <div className="relative">
       <label className="flex h-11 items-center gap-2 rounded-xl bg-soft px-3 text-muted focus-within:ring-2 focus-within:ring-navy/15">
         <Search size={17} />
-        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search" className="w-full bg-transparent text-[15px] text-ink outline-none placeholder:text-faint" />
-        {q && <button onClick={() => setQ("")} aria-label="Clear"><X size={15} /></button>}
+        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("Search")} className="w-full bg-transparent text-[15px] text-ink outline-none placeholder:text-faint" />
+        {q && <button onClick={() => setQ("")} aria-label={t("Clear")}><X size={15} /></button>}
       </label>
       {results.length > 0 && (
         <div className="absolute inset-x-0 top-12 z-40 rounded-xl border border-line bg-white p-1 shadow-xl">
           {results.map((r) => (
             <Link key={r.href + r.label} href={r.href} onClick={() => setQ("")} className="flex items-center justify-between rounded-lg px-3 py-2 text-[14px] hover:bg-soft">
               <span className="truncate">{r.label}</span>
-              <span className="ml-2 shrink-0 text-[11px] font-semibold text-faint">{r.kind}</span>
+              <span className="ml-2 shrink-0 text-[11px] font-semibold text-faint">{t(r.kind)}</span>
             </Link>
           ))}
         </div>
@@ -74,7 +76,7 @@ function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
   const item = (href: string, label: string, icon: ReactNode) => (
     <Link href={href} onClick={onNavigate} className={cn("flex h-11 items-center gap-3 rounded-xl px-3 text-[16px] text-ink-2 hover:bg-soft", path === href && "bg-soft text-ink")}>
       {icon}
-      {label}
+      {t(label)}
     </Link>
   );
   return (
@@ -86,10 +88,10 @@ function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
         {item("/home/", "Home", <Home size={20} strokeWidth={1.7} />)}
         {item("/library/", "Library", <Library size={20} strokeWidth={1.7} />)}
         {item("/college-admissions/", "College admissions", <Landmark size={20} strokeWidth={1.7} />)}
-        <div className="mt-5 mb-2 px-3 text-[16px] font-bold text-ink">High School Success</div>
+        <div className="mt-5 mb-2 px-3 text-[16px] font-bold text-ink">{t("High School Success")}</div>
         <button onClick={() => setSatOpen((o) => !o)} className="flex h-11 w-full items-center gap-3 rounded-xl px-3 text-[16px] font-semibold text-ink hover:bg-soft">
           <ClipboardCheck size={20} strokeWidth={1.7} />
-          SAT
+          {t("SAT")}
           <ChevronDown size={17} className={cn("ml-auto text-ink-2 transition-transform", !satOpen && "-rotate-90")} />
         </button>
         {satOpen && (
@@ -107,13 +109,13 @@ function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
                       active ? "bg-soft font-semibold text-ink" : inGroup ? "font-bold text-ink" : "text-ink-2",
                     )}
                   >
-                    {n.label}
+                    {t(n.label)}
                   </Link>
                   {n.children && inGroup && (
                     <div className="mt-0.5 space-y-0.5">
                       {n.children.map((c) => (
                         <Link key={c.href} href={c.href} onClick={onNavigate} className={cn("flex h-9 items-center rounded-xl pl-[66px] text-[14px] hover:bg-soft", path === c.href ? "bg-soft font-bold text-ink" : "text-muted")}>
-                          {c.label}
+                          {t(c.label)}
                         </Link>
                       ))}
                     </div>
@@ -125,6 +127,7 @@ function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
         )}
       </nav>
       <div className="space-y-0.5 border-t border-line px-3 py-3">
+        <div className="px-3 pb-2"><LanguageSwitch /></div>
         {item("/account/", "Account", <CircleUserRound size={20} strokeWidth={1.7} />)}
         <button
           onClick={async () => {
@@ -135,11 +138,11 @@ function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
           className="flex h-11 w-full items-center gap-3 rounded-xl px-3 text-[16px] text-ink-2 hover:bg-soft"
         >
           <LogOut size={20} strokeWidth={1.7} />
-          Log out
+          {t("Log out")}
         </button>
         <a href={BRAND.website} target="_blank" rel="noreferrer" className="flex h-10 items-center gap-3 rounded-xl px-3 text-[14px] text-muted hover:bg-soft">
           <Globe size={18} strokeWidth={1.7} />
-          {BRAND.name} website
+          {t("{name} website", { name: BRAND.name })}
         </a>
       </div>
     </div>
@@ -158,7 +161,7 @@ function TopTabs() {
             href={n.href}
             className={cn("relative shrink-0 pb-6 text-[16px] whitespace-nowrap", active ? "text-ink after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:rounded-full after:bg-ink" : "text-ink-2 hover:text-ink")}
           >
-            {n.label}
+            {t(n.label)}
           </Link>
         );
       })}
@@ -182,7 +185,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   if (loading || !profile) {
     return (
       <div className="flex h-dvh items-center justify-center gap-2 text-muted">
-        <Loader2 className="animate-spin" size={18} /> Loading…
+        <Loader2 className="animate-spin" size={18} /> {t("Loading…")}
       </div>
     );
   }
@@ -194,7 +197,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       {/* Desktop sidebar */}
       <aside className={cn("hidden shrink-0 flex-col border-r border-line bg-white lg:flex", collapsed ? "w-0 overflow-hidden border-r-0" : "w-[250px]")}>
         <div className="flex h-[78px] shrink-0 items-center gap-3 px-5">
-          <button onClick={() => setCollapsed(true)} className="text-ink-2 hover:text-ink" aria-label="Collapse sidebar">
+          <button onClick={() => setCollapsed(true)} className="text-ink-2 hover:text-ink" aria-label={t("Collapse sidebar")}>
             <PanelLeft size={21} strokeWidth={1.7} />
           </button>
           <Link href="/sat/" className="flex items-center gap-2.5">
@@ -227,7 +230,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             <button
               onClick={() => (window.innerWidth >= 1024 ? setCollapsed(false) : setMobileOpen(true))}
               className={cn("ml-4 text-ink-2 hover:text-ink", !collapsed && "lg:hidden")}
-              aria-label="Open sidebar"
+              aria-label={t("Open sidebar")}
             >
               <PanelLeft size={21} strokeWidth={1.7} />
             </button>
@@ -236,7 +239,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         </div>
         {demo && (
           <div className="flex items-center gap-2 border-b border-warn/20 bg-warn/5 px-6 py-2 text-[13px] text-warn">
-            <BookOpen size={14} /> Demo mode: accounts and progress are stored only in this browser. Add Supabase keys to enable real sign-in (see README).
+            <BookOpen size={14} /> {t("Demo mode: accounts and progress are stored only in this browser. Add Supabase keys to enable real sign-in (see README).")}
           </div>
         )}
         <main className="scroll-thin min-h-0 flex-1 overflow-y-auto">

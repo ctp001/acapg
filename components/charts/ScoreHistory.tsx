@@ -13,11 +13,11 @@ export function ScoreHistoryChart({ data, max, color, unit }: { data: ScorePoint
     <div className="h-[260px]">
       <ResponsiveContainer width="100%" height="100%">
         <LineChart data={data} margin={{ top: 10, right: 12, bottom: 4, left: 0 }}>
-          <CartesianGrid stroke="#eeedf4" vertical={false} />
-          <XAxis dataKey="date" tick={{ fill: "#6f6d88", fontSize: 12 }} tickLine={false} axisLine={{ stroke: "#e9e7f1" }} />
-          <YAxis domain={[max === 1600 ? 400 : max === 100 ? 0 : 200, max]} tick={{ fill: "#6f6d88", fontSize: 12 }} tickLine={false} axisLine={false} width={44} />
+          <CartesianGrid stroke="#f5e9ea" vertical={false} />
+          <XAxis dataKey="date" tick={{ fill: "#806b70", fontSize: 12 }} tickLine={false} axisLine={{ stroke: "#f1e3e4" }} />
+          <YAxis domain={[max === 1600 ? 400 : max === 100 ? 0 : 200, max]} tick={{ fill: "#806b70", fontSize: 12 }} tickLine={false} axisLine={false} width={44} />
           <Tooltip
-            contentStyle={{ borderRadius: 12, border: "1px solid #e9e7f1", fontSize: 13, fontFamily: "inherit" }}
+            contentStyle={{ borderRadius: 12, border: "1px solid #f1e3e4", fontSize: 13, fontFamily: "inherit" }}
             formatter={(v) => [`${v}${unit}`, "Score"]}
             labelFormatter={(_, p) => (p?.[0]?.payload as ScorePoint | undefined)?.label ?? ""}
           />

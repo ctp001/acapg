@@ -9,6 +9,7 @@ import { useUserData } from "@/lib/data/store";
 import { resolveSession } from "@/lib/session";
 import { missedQuestions } from "@/lib/stats";
 import { Runner } from "@/components/test/Runner";
+import { t } from "@/lib/i18n";
 
 function TestInner() {
   const params = useSearchParams();
@@ -32,9 +33,9 @@ function TestInner() {
   if (!spec) {
     return (
       <div className="flex h-dvh flex-col items-center justify-center gap-3 text-center">
-        <div className="text-[20px] font-bold">Nothing to practice here</div>
-        <p className="text-muted">This session has no questions — for example, you have no saved or missed questions yet.</p>
-        <Link href="/sat/" className="font-semibold text-navy underline">Back to overview</Link>
+        <div className="text-[20px] font-bold">{t("Nothing to practice here")}</div>
+        <p className="text-muted">{t("This session has no questions — for example, you have no saved or missed questions yet.")}</p>
+        <Link href="/sat/" className="font-semibold text-navy underline">{t("Back to overview")}</Link>
       </div>
     );
   }
