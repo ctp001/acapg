@@ -1,0 +1,73 @@
+# ScorePath: web luyện thi SAT
+
+Ứng dụng luyện Digital SAT, có đăng nhập, gồm: thi thử đầy đủ (giao diện kiểu Bluebook), module lẻ, problem sets, luyện liên tục, từ vựng, bài học, hướng dẫn, công cụ học tập và trang thống kê điểm.
+
+Đổi tên sản phẩm trong `lib/brand.ts`.
+
+## Chạy thử ngay (chế độ demo)
+
+```bash
+npm install
+npm run dev        # mở http://localhost:3000
+```
+
+Khi chưa có khóa Supabase, app chạy ở **chế độ demo**: tài khoản và tiến độ chỉ lưu trong trình duyệt đang dùng.
+
+## Bật đăng nhập thật (Supabase, gói miễn phí)
+
+1. Vào https://supabase.com, đăng ký và bấm **New project**.
+2. Vào **SQL Editor → New query**, dán toàn bộ nội dung file `supabase/schema.sql` và bấm **Run**. Lệnh này tạo các bảng, bật Row Level Security (mỗi người chỉ thấy dữ liệu của mình) và tự tạo hồ sơ khi có người đăng ký.
+3. Vào **Project Settings → API**, chép **Project URL** và **anon public key**.
+4. Sao chép `.env.example` thành `.env.local` rồi điền hai giá trị vừa chép:
+   ```
+   NEXT_PUBLIC_SUPABASE_URL=https://xxxx.supabase.co
+   NEXT_PUBLIC_SUPABASE_ANON_KEY=eyJ...
+   ```
+5. Vào **Authentication → URL Configuration**:
+   - Site URL: địa chỉ web của anh (ví dụ `https://scorepath.vercel.app`)
+   - Redirect URLs: thêm `https://<địa-chỉ-web>/**` và `http://localhost:3000/**`
+6. (Tùy chọn) Đăng nhập Google: vào **Authentication → Providers → Google**, bật lên và điền Client ID / Secret tạo từ Google Cloud Console. Supabase có hướng dẫn chi tiết ngay trong trang đó.
+
+Khởi động lại `npm run dev`. Dải cảnh báo "Demo mode" sẽ biến mất, và từ đây đăng ký, đăng nhập, quên mật khẩu đều chạy thật.
+
+## Đưa lên mạng (Vercel)
+
+1. Đẩy code lên GitHub.
+2. Vào https://vercel.com, chọn **Add New → Project** rồi chọn repo.
+3. Ở mục **Environment Variables**, thêm hai biến `NEXT_PUBLIC_SUPABASE_URL` và `NEXT_PUBLIC_SUPABASE_ANON_KEY`.
+4. Bấm **Deploy**, rồi cập nhật Site URL trong Supabase (bước 5 ở trên) bằng địa chỉ Vercel cấp.
+
+App được build thành trang tĩnh (`npm run build` tạo ra thư mục `out/`), nên cũng có thể đưa lên Netlify, Cloudflare Pages hoặc bất kỳ hosting tĩnh nào.
+
+## Lệnh
+
+| Lệnh | Việc |
+|---|---|
+| `npm run dev` | Chạy khi phát triển |
+| `npm run build` | Build production, xuất ra `out/` |
+| `npm run typecheck` | Kiểm tra TypeScript |
+| `npm test` | Test kho câu hỏi, đáp án toán, cách chấm điểm |
+
+## Cấu trúc
+
+```
+app/(app)/sat/...        Các trang SAT (Overview, Course, Practice tests...)
+app/test/                Phòng thi (thi thử, module, problem set, ôn câu sai)
+app/(app)/results/       Kết quả và chữa bài
+app/login, signup, forgot  Đăng nhập
+lib/content/             Câu hỏi (rw1, rw2, math), từ vựng, bài học, hướng dẫn
+lib/data/                Supabase, đăng nhập, lưu dữ liệu (có bản demo dự phòng)
+lib/scoring/             Điểm ước tính
+supabase/schema.sql      Cơ sở dữ liệu và phân quyền
+```
+
+## Thêm đề thi mới
+
+Tạo file câu hỏi mới trong `lib/content/` theo mẫu `rw1.ts` / `math.ts`, rồi thêm một mục vào `PRACTICE_TESTS` trong `lib/content/index.ts`. Đề mới tự hiện trong Practice tests, Practice modules, Library; câu hỏi mới tự vào Problem sets và Continuous practice theo domain. Chạy `npm test` để kiểm tra cấu trúc đề.
+
+## Lưu ý
+
+- **Nội dung tự soạn:** toàn bộ 98 câu hỏi, đoạn văn, từ vựng và bài học đều tự viết, không lấy từ đề của College Board. Nhân vật và nhà nghiên cứu trong đoạn văn là hư cấu.
+- **Điểm là ước tính:** điểm quy đổi tuyến tính từ tỉ lệ câu đúng của từng phần sang thang 200–800. Điểm SAT chính thức dùng thang riêng cho từng đề, và giao diện luôn ghi rõ "Estimated".
+- **Module 2 cố định:** module 2 không thay đổi độ khó theo kết quả module 1 như đề thật.
+- **Không có máy tính Desmos:** chưa tích hợp vì cần khóa API của Desmos. Trong bài thi có bảng công thức (Reference).

@@ -1,0 +1,49 @@
+@import "tailwindcss";
+@import "@fontsource-variable/nunito";
+
+@theme {
+  --font-sans: "Nunito Variable", "Nunito", ui-rounded, system-ui, sans-serif;
+  --color-ink: #22204a;
+  --color-ink-2: #4a4867;
+  --color-muted: #6f6d88;
+  --color-faint: #9b99b0;
+  --color-line: #e9e7f1;
+  --color-soft: #f3f2f8;
+  --color-navy: #2e2862;
+  --color-navy-2: #3a3377;
+  --color-rw: #3d64e3;
+  --color-rw-bg: #eef3fd;
+  --color-math: #7c45e6;
+  --color-math-bg: #f6effc;
+  --color-good: #1c9a62;
+  --color-bad: #d64545;
+  --color-warn: #c77c10;
+}
+
+html,
+body {
+  background: #ffffff;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: #d6d4e2 transparent;
+}
+.scroll-thin::-webkit-scrollbar {
+  width: 8px;
+}
+.scroll-thin::-webkit-scrollbar-thumb {
+  background: #d6d4e2;
+  border-radius: 8px;
+}
+
+.passage p + p {
+  margin-top: 0.75rem;
+}
