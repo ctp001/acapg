@@ -7,7 +7,6 @@ import { BRAND } from "@/lib/brand";
 import { useAuth } from "@/lib/data/auth";
 import { Logo } from "@/components/ui/ui";
 import { LanguageSwitch, t } from "@/lib/i18n";
-import { PRACTICE_TESTS } from "@/lib/content";
 
 /* Apple-style auth screens: system typography, generous whitespace, one calm card, pill buttons. */
 
@@ -35,32 +34,11 @@ export function AuthLayout({ title, subtitle, children, footer }: { title: strin
         </div>
       </header>
 
-      <main className="relative mx-auto grid min-h-[calc(100dvh-48px)] max-w-[1120px] items-center gap-14 px-5 py-12 lg:grid-cols-[1.1fr_420px] lg:py-0">
-        {/* hero (desktop) */}
-        <section className="auth-rise hidden lg:block">
-          <p className="text-[17px] font-semibold text-[#e11d48]">{t("Digital SAT prep")}</p>
-          <h2 className="mt-3 text-[52px] leading-[1.06] font-semibold tracking-[-0.035em] text-balance xl:text-[56px]">
-            <span className="whitespace-nowrap">{t("Practice like test day.")}</span>
-            <br />
-            <span className="bg-gradient-to-r from-[#e11d48] via-[#f43f5e] to-[#f97316] bg-clip-text text-transparent">{t("Improve every week.")}</span>
-          </h2>
-          <p className="mt-6 max-w-[480px] text-[19px] leading-relaxed text-[#6e6e73]">
-            {t("Full-length digital SAT practice, targeted problem sets, vocabulary and score tracking in one place.")}
-          </p>
-          <dl className="mt-12 grid max-w-[480px] grid-cols-3 gap-8 border-t border-black/[0.08] pt-8">
-            {[["1600", t("Total")], [String(PRACTICE_TESTS.length), t("Adaptive tests")], ["Desmos", t("Built-in calculator")]].map(([n, l]) => (
-              <div key={l}>
-                <dt className="text-[28px] font-semibold tracking-tight">{n}</dt>
-                <dd className="mt-1 text-[13px] text-[#86868b]">{l}</dd>
-              </div>
-            ))}
-          </dl>
-        </section>
-
+      <main className="relative mx-auto flex min-h-[calc(100dvh-48px)] max-w-[1120px] items-center justify-center px-5 py-12">
         {/* card */}
-        <section className="auth-rise mx-auto w-full max-w-[440px] [animation-delay:80ms]">
+        <section className="auth-rise mx-auto w-full max-w-[440px] ">
           <div className="rounded-[28px] bg-white/90 p-8 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_24px_64px_-16px_rgba(0,0,0,0.12)] ring-1 ring-black/[0.05] backdrop-blur sm:p-10">
-            <div className="mb-7 flex justify-center lg:hidden"><Logo size={48} /></div>
+            <div className="mb-7 flex justify-center"><Logo size={48} /></div>
             <h1 className="text-center text-[30px] leading-tight font-semibold tracking-[-0.02em]">{t(title)}</h1>
             <p className="mx-auto mt-2 max-w-[320px] text-center text-[15px] leading-snug text-[#6e6e73]">{t(subtitle)}</p>
             {demo && (
