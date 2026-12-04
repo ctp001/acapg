@@ -1,38 +1,39 @@
 1:"$Sreact.fragment"
-2:"/acapg/_next/static/chunks/3jj44n-adgx6j.js"
-3:"/acapg/_next/static/chunks/0za4eetzwl01w.js"
-4:"LanguageProvider"
-5:I[7761,["$2","$3"],"$4"]
-6:I[75842,["$2","$3"],"AuthProvider"]
-7:I[39756,["$2","$3"],"default"]
-8:I[37457,["$2","$3"],"default"]
-a:"/acapg/_next/static/chunks/1_aensz07gega.js"
-b:"/acapg/_next/static/chunks/2kn2st9lqt1n2.js"
-c:I[83036,["$2","$3","$a","$b"],"AppShell"]
-10:I[47257,["$2","$3"],"ClientPageRoot"]
-11:"/acapg/_next/static/chunks/1g78xsbjh4bqd.js"
-12:"/acapg/_next/static/chunks/26qbfzsbv8i7-.js"
-13:"/acapg/_next/static/chunks/3964sm927137j.js"
-14:"/acapg/_next/static/chunks/1-s7k2dahfzi2.js"
-15:I[35488,["$2","$3","$a","$b","$11","$12","$13","$14"],"default"]
-18:I[97367,["$2","$3"],"OutletBoundary"]
-19:"$Sreact.suspense"
-1b:"ViewportBoundary"
-1c:I[97367,["$2","$3"],"$1b"]
-1e:"MetadataBoundary"
-1f:I[97367,["$2","$3"],"$1e"]
-21:I[68027,["$2","$3"],"default",1]
+2:"/acapg/_next/static/chunks/3bnu90q15ina_.js"
+3:"/acapg/_next/static/chunks/21s2arge4r12q.js"
+4:"/acapg/_next/static/chunks/2cwp-tfee57gp.js"
+5:"LanguageProvider"
+6:I[7761,["$2","$3","$4"],"$5"]
+7:I[75842,["$2","$3","$4"],"AuthProvider"]
+8:I[39756,["$2","$3","$4"],"default"]
+9:I[37457,["$2","$3","$4"],"default"]
+b:"/acapg/_next/static/chunks/1hd12tv93nvyf.js"
+c:"/acapg/_next/static/chunks/2kn2st9lqt1n2.js"
+d:I[83036,["$2","$3","$4","$b","$c"],"AppShell"]
+11:I[47257,["$2","$3","$4"],"ClientPageRoot"]
+12:"/acapg/_next/static/chunks/1g78xsbjh4bqd.js"
+13:"/acapg/_next/static/chunks/26qbfzsbv8i7-.js"
+14:"/acapg/_next/static/chunks/3964sm927137j.js"
+15:"/acapg/_next/static/chunks/1-s7k2dahfzi2.js"
+16:I[35488,["$2","$3","$4","$b","$c","$12","$13","$14","$15"],"default"]
+19:I[97367,["$2","$3","$4"],"OutletBoundary"]
+1a:"$Sreact.suspense"
+1c:"ViewportBoundary"
+1d:I[97367,["$2","$3","$4"],"$1c"]
+1f:"MetadataBoundary"
+20:I[97367,["$2","$3","$4"],"$1f"]
+22:I[68027,["$2","$3","$4"],"default",1]
 :HL["/acapg/_next/static/chunks/0p6wqrn_5-sb7.css","style"]
 :HC["/",""]
-e:X
-f:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":[["$","$L10",null,{"Component":"$15","serverProvidedParams":{"searchParams":{},"params":{},"promises":["$@16","$@17"]}}],[["$","script","script-0",{"src":"/acapg/_next/static/chunks/1g78xsbjh4bqd.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/acapg/_next/static/chunks/26qbfzsbv8i7-.js","async":true,"nonce":"$undefined"}],["$","script","script-2",{"src":"/acapg/_next/static/chunks/3964sm927137j.js","async":true,"nonce":"$undefined"}],["$","script","script-3",{"src":"/acapg/_next/static/chunks/1-s7k2dahfzi2.js","async":true,"nonce":"$undefined"}]],["$","$L18",null,{"children":["$","$19",null,{"name":"Next.MetadataOutlet","children":"$@1a"}]}]]}],"p":false,"v":null}}]]
-d:[["children",{"s":"sat","h":512,"d":{"r":["$","$1","c",{"children":[null,["$","$L7",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L8",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$e"},"c":"$Qf"}]]
-9:[["children",{"s":"(app)","h":512,"d":{"r":["$","$1","c",{"children":[[["$","script","script-0",{"src":"/acapg/_next/static/chunks/1_aensz07gega.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/acapg/_next/static/chunks/2kn2st9lqt1n2.js","async":true,"nonce":"$undefined"}]],["$","$Lc",null,{"children":["$","$L7",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L8",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":"$0:t:t:d:r:props:children:1:props:children:props:children:props:children:props:children:props:notFound:0:1:props:style","children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":"$0:t:t:d:r:props:children:1:props:children:props:children:props:children:props:children:props:notFound:0:1:props:children:props:children:1:props:style","children":404}],["$","div",null,{"style":"$0:t:t:d:r:props:children:1:props:children:props:children:props:children:props:children:props:notFound:0:1:props:children:props:children:2:props:style","children":["$","h2",null,{"style":"$0:t:t:d:r:props:children:1:props:children:props:children:props:children:props:children:props:notFound:0:1:props:children:props:children:2:props:children:props:style","children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}]]}],"p":false,"v":null},"c":"$Qd"}]]
-0:{"P":null,"c":["","sat",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/acapg/_next/static/chunks/0p6wqrn_5-sb7.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/acapg/_next/static/chunks/3jj44n-adgx6j.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/acapg/_next/static/chunks/0za4eetzwl01w.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"vi","children":["$","body",null,{"children":["$","$L5",null,{"children":["$","$L6",null,{"children":["$","$L7",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L8",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}]}]}]}]]}],"p":false,"v":null},"c":"$Q9"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1c",null,{"children":"$L1d"}],["$","$L1f",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$19",null,{"name":"Next.Metadata","children":"$L20"}]}],null]}],null]}],"p":false,"v":null}},"m":"$undefined","G":["$21",[["$","link","0",{"rel":"stylesheet","href":"/acapg/_next/static/chunks/0p6wqrn_5-sb7.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"zZq6iKjVHtvftfg84nDlX"}
-e:C
-16:{}
-17:"$f:0:1:d:r:props:children:0:props:serverProvidedParams:params"
-1d:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
-22:I[27201,["$2","$3"],"IconMark"]
-1a:null
-20:[["$","title","0",{"children":"ACAPG by GCH — SAT Prep"}],["$","meta","1",{"name":"description","content":"Digital SAT practice tests, problem sets, vocabulary and score tracking."}],["$","link","2",{"rel":"icon","href":"/acapg/icon.png?icon.1r7cm8xr0bzvy.png","sizes":"512x512","type":"image/png"}],["$","$L22","3",{}]]
+f:X
+10:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":[["$","$L11",null,{"Component":"$16","serverProvidedParams":{"searchParams":{},"params":{},"promises":["$@17","$@18"]}}],[["$","script","script-0",{"src":"/acapg/_next/static/chunks/1g78xsbjh4bqd.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/acapg/_next/static/chunks/26qbfzsbv8i7-.js","async":true,"nonce":"$undefined"}],["$","script","script-2",{"src":"/acapg/_next/static/chunks/3964sm927137j.js","async":true,"nonce":"$undefined"}],["$","script","script-3",{"src":"/acapg/_next/static/chunks/1-s7k2dahfzi2.js","async":true,"nonce":"$undefined"}]],["$","$L19",null,{"children":["$","$1a",null,{"name":"Next.MetadataOutlet","children":"$@1b"}]}]]}],"p":false,"v":null}}]]
+e:[["children",{"s":"sat","h":512,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$f"},"c":"$Q10"}]]
+a:[["children",{"s":"(app)","h":512,"d":{"r":["$","$1","c",{"children":[[["$","script","script-0",{"src":"/acapg/_next/static/chunks/1hd12tv93nvyf.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/acapg/_next/static/chunks/2kn2st9lqt1n2.js","async":true,"nonce":"$undefined"}]],["$","$Ld",null,{"children":["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":"$0:t:t:d:r:props:children:1:props:children:props:children:props:children:props:children:props:notFound:0:1:props:style","children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":"$0:t:t:d:r:props:children:1:props:children:props:children:props:children:props:children:props:notFound:0:1:props:children:props:children:1:props:style","children":404}],["$","div",null,{"style":"$0:t:t:d:r:props:children:1:props:children:props:children:props:children:props:children:props:notFound:0:1:props:children:props:children:2:props:style","children":["$","h2",null,{"style":"$0:t:t:d:r:props:children:1:props:children:props:children:props:children:props:children:props:notFound:0:1:props:children:props:children:2:props:children:props:style","children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}]]}],"p":false,"v":null},"c":"$Qe"}]]
+0:{"P":null,"c":["","sat",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/acapg/_next/static/chunks/0p6wqrn_5-sb7.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/acapg/_next/static/chunks/3bnu90q15ina_.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/acapg/_next/static/chunks/21s2arge4r12q.js","async":true,"nonce":"$undefined"}],["$","script","script-2",{"src":"/acapg/_next/static/chunks/2cwp-tfee57gp.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"vi","children":["$","body",null,{"children":["$","$L6",null,{"children":["$","$L7",null,{"children":["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}]}]}]}]]}],"p":false,"v":null},"c":"$Qa"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1d",null,{"children":"$L1e"}],["$","$L20",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$1a",null,{"name":"Next.Metadata","children":"$L21"}]}],null]}],null]}],"p":false,"v":null}},"m":"$undefined","G":["$22",[["$","link","0",{"rel":"stylesheet","href":"/acapg/_next/static/chunks/0p6wqrn_5-sb7.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"sxUwMnN9gaosOqUPL6wzd"}
+f:C
+17:{}
+18:"$10:0:1:d:r:props:children:0:props:serverProvidedParams:params"
+1e:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
+23:I[27201,["$2","$3","$4"],"IconMark"]
+1b:null
+21:[["$","title","0",{"children":"ACAPG by GCH — SAT Prep"}],["$","meta","1",{"name":"description","content":"Digital SAT practice tests, problem sets, vocabulary and score tracking."}],["$","link","2",{"rel":"icon","href":"/acapg/icon.png?icon.1r7cm8xr0bzvy.png","sizes":"512x512","type":"image/png"}],["$","$L23","3",{}]]
