@@ -1,7 +1,7 @@
-:HL["/acapg/_next/static/chunks/27gaxyzd556qv.css","style"]
+:HL["/acapg/_next/static/chunks/0p6wqrn_5-sb7.css","style"]
 :HC["/",""]
 4:[["children",{"s":"__PAGE__","h":160}]]
 3:[["children",{"s":"problem-sets","h":96,"c":"$Q4"}]]
 2:[["children",{"s":"sat","h":96,"c":"$Q3"}]]
 1:[["children",{"s":"(app)","h":96,"c":"$Q2"}]]
-0:{"b":"IkKj8iN6FKw3bZ_eZnKMe","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"zZq6iKjVHtvftfg84nDlX","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
