@@ -1,0 +1,61 @@
+import type { ModuleDef, ModuleStage, PracticeTest, Question, Section } from "../types";
+
+export interface TestInput {
+  /** Short unique id used in links, e.g. "pt2" */
+  id: string;
+  title: string;
+  description?: string;
+  rw: { module1: Question[]; module2Easier: Question[]; module2Harder: Question[] };
+  math: { module1: Question[]; module2Easier: Question[]; module2Harder: Question[] };
+  /** Share of Module 1 that must be correct to get the harder Module 2 (default 0.6 = 60%) */
+  routingThreshold?: number;
+  /** Highest section score possible on the easier route (default 650) */
+  easierCap?: number;
+}
+
+const SECTION_NAME: Record<Section, string> = { rw: "Reading and Writing", math: "Math" };
+const MINUTES: Record<Section, number> = { rw: 32, math: 35 };
+const SIZE: Record<Section, number> = { rw: 27, math: 22 };
+
+function mod(testId: string, section: Section, stage: ModuleStage, qs: Question[]): ModuleDef {
+  const suffix = stage === "m1" ? "1" : stage === "m2-easier" ? "2e" : "2h";
+  const label = stage === "m1" ? "Module 1" : stage === "m2-easier" ? "Module 2 (Easier)" : "Module 2 (Harder)";
+  return {
+    id: `${testId}-${section === "rw" ? "rw" : "m"}${suffix}`,
+    title: `${SECTION_NAME[section]} · ${label}`,
+    section,
+    number: stage === "m1" ? 1 : 2,
+    stage,
+    minutes: MINUTES[section],
+    questionIds: qs.map((q) => q.id),
+  };
+}
+
+/** Builds a practice test and checks its shape. Throws a readable error if something is off. */
+export function defineTest(input: TestInput): { test: PracticeTest; questions: Question[] } {
+  const problems: string[] = [];
+  for (const section of ["rw", "math"] as const) {
+    const s = input[section];
+    for (const [k, qs] of Object.entries(s) as [string, Question[]][]) {
+      if (qs.length !== SIZE[section]) problems.push(`${input.id}: ${section}.${k} has ${qs.length} questions, expected ${SIZE[section]}`);
+      for (const q of qs) if (q.section !== section) problems.push(`${input.id}: ${q.id} is a ${q.section} question inside ${section}.${k}`);
+    }
+  }
+  if (problems.length) throw new Error(`Invalid test definition:\n${problems.join("\n")}`);
+  const test: PracticeTest = {
+    id: input.id,
+    title: input.title,
+    description: input.description ?? "Full-length adaptive digital SAT: Module 2 of each section adapts to your Module 1 performance.",
+    routing: { threshold: input.routingThreshold ?? 0.6, easierCap: input.easierCap ?? 650 },
+    sections: {
+      rw: { m1: mod(input.id, "rw", "m1", input.rw.module1), easier: mod(input.id, "rw", "m2-easier", input.rw.module2Easier), harder: mod(input.id, "rw", "m2-harder", input.rw.module2Harder) },
+      math: { m1: mod(input.id, "math", "m1", input.math.module1), easier: mod(input.id, "math", "m2-easier", input.math.module2Easier), harder: mod(input.id, "math", "m2-harder", input.math.module2Harder) },
+    },
+  };
+  const questions = [input.rw, input.math].flatMap((s) => [...s.module1, ...s.module2Easier, ...s.module2Harder]);
+  return { test, questions };
+}
+
+export function allModulesOf(t: PracticeTest): ModuleDef[] {
+  return (["rw", "math"] as const).flatMap((s) => [t.sections[s].m1, t.sections[s].easier, t.sections[s].harder]);
+}

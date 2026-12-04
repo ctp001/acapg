@@ -5,8 +5,8 @@ import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Attempt, ModuleResult } from "@/lib/types";
 import type { SessionSpec } from "@/lib/session";
-import { isCorrect, questionsFor } from "@/lib/content";
-import { scoreFullTest } from "@/lib/scoring/score";
+import { PRACTICE_TESTS, isCorrect, questionsFor } from "@/lib/content";
+import { chooseRoute, scoreFullTest } from "@/lib/scoring/score";
 import { useAuth } from "@/lib/data/auth";
 import { useUserData } from "@/lib/data/store";
 import { Button, cn } from "@/components/ui/ui";
@@ -40,7 +40,9 @@ export function Runner({ spec }: { spec: SessionSpec }) {
   const qStart = useRef(Date.now());
   const moduleStart = useRef(Date.now());
 
-  const mod = spec.modules[moduleIdx];
+  const [plan, setPlan] = useState(spec.modules);
+  const mod = plan[moduleIdx];
+  const displayTitle = spec.kind === "full" ? mod.title.replace(/ \((Easier|Harder)\)$/, "") : mod.title;
   const questions = useMemo(() => questionsFor(mod.questionIds), [mod]);
   const q = questions[qIdx];
   const limit = mod.minutes * 60;
@@ -64,11 +66,17 @@ export function Runner({ spec }: { spec: SessionSpec }) {
     flushTime();
     const used = Math.min(limit || Infinity, (Date.now() - moduleStart.current) / 1000);
     const correct = questions.filter((x) => isCorrect(x, answers[x.id])).length;
-    const results = [...moduleResults, { moduleId: mod.id, correct, total: questions.length, secondsUsed: Math.round(used), secondsLimit: limit }];
+    const results = [...moduleResults, { moduleId: mod.id, stage: mod.stage, correct, total: questions.length, secondsUsed: Math.round(used), secondsLimit: limit }];
     setModuleResults(results);
     const next = moduleIdx + 1;
-    if (next < spec.modules.length) {
-      const sectionChange = spec.modules[next].section !== mod.section;
+    if (next < plan.length) {
+      // Adaptive routing: replace the Module 2 placeholder based on Module 1 performance.
+      const route = spec.routes?.[plan[next].id];
+      if (route) {
+        const chosen = chooseRoute(correct, questions.length, route.threshold) === "harder" ? route.harder : route.easier;
+        setPlan(plan.map((m, i) => (i === next ? chosen : m)));
+      }
+      const sectionChange = plan[next].section !== mod.section;
       setModuleIdx(next);
       setQIdx(0);
       setMarked(new Set());
@@ -77,9 +85,10 @@ export function Runner({ spec }: { spec: SessionSpec }) {
     }
     // Finish the session
     setPhase("saving");
-    const all = spec.modules.flatMap((m) => questionsFor(m.questionIds));
+    const all = plan.flatMap((m) => questionsFor(m.questionIds));
     const totalCorrect = all.filter((x) => isCorrect(x, answers[x.id])).length;
-    const scores = spec.kind === "full" ? scoreFullTest(spec.modules, answers) : null;
+    const test = PRACTICE_TESTS.find((t) => t.id === spec.testId);
+    const scores = spec.kind === "full" && test ? scoreFullTest(test, plan, answers) : null;
     const attempt: Attempt = {
       id: crypto.randomUUID(),
       userId: profile!.id,
@@ -104,7 +113,7 @@ export function Runner({ spec }: { spec: SessionSpec }) {
       /* addAttempt already updated local state; the results page shows a save warning if needed */
     }
     router.replace(`/results/?id=${attempt.id}`);
-  }, [flushTime, limit, questions, answers, moduleResults, mod, moduleIdx, spec, profile, times, addAttempt, router]);
+  }, [flushTime, limit, questions, answers, moduleResults, mod, moduleIdx, spec, plan, profile, times, addAttempt, router]);
 
   /* Timer */
   useEffect(() => {
@@ -153,7 +162,7 @@ export function Runner({ spec }: { spec: SessionSpec }) {
         <div className="w-full max-w-xl rounded-3xl border border-line bg-white p-8 shadow-sm">
           {phase === "break" && <div className="mb-3 inline-flex rounded-full bg-good/10 px-3 py-1 text-[13px] font-bold text-good">Section complete — take a short break if you need one</div>}
           <div className="text-[13px] font-bold tracking-wider text-muted uppercase">{spec.title}</div>
-          <h1 className="mt-2 text-[28px] font-bold">{mod.title}</h1>
+          <h1 className="mt-2 text-[28px] font-bold">{displayTitle}</h1>
           <div className="mt-5 grid grid-cols-2 gap-3">
             <div className="rounded-xl bg-soft p-4"><div className="text-[13px] text-muted">Questions</div><div className="text-[22px] font-bold">{questions.length}</div></div>
             <div className="rounded-xl bg-soft p-4"><div className="text-[13px] text-muted">Time</div><div className="text-[22px] font-bold">{spec.timed ? `${mod.minutes} min` : "Untimed"}</div></div>
@@ -179,7 +188,7 @@ export function Runner({ spec }: { spec: SessionSpec }) {
       {/* Header */}
       <header className="relative flex h-[72px] shrink-0 items-center border-b-2 border-dashed border-line px-5">
         <div className="min-w-0">
-          <div className="truncate text-[17px] font-bold">{mod.title}</div>
+          <div className="truncate text-[17px] font-bold">{displayTitle}</div>
           <button onClick={() => setDirectionsOpen((o) => !o)} className="flex items-center gap-1 text-[14px] text-ink-2">Directions {directionsOpen ? <ChevronUp size={15} /> : <ChevronDown size={15} />}</button>
         </div>
         <div className="absolute left-1/2 flex -translate-x-1/2 flex-col items-center">
@@ -222,7 +231,7 @@ export function Runner({ spec }: { spec: SessionSpec }) {
               <p className="mt-2 text-[15px] text-ink-2">On test day, you won’t be able to move on to the next module until time expires. For these practice questions, you can click Next when you’re ready to move on.</p>
               <div className="mt-8 rounded-2xl border border-line p-6 text-left">
                 <div className="mb-4 flex flex-wrap items-center gap-5 text-[14px]">
-                  <span className="font-bold">{mod.title}</span>
+                  <span className="font-bold">{displayTitle}</span>
                   <span className="flex items-center gap-1.5 text-ink-2"><MapPin size={14} /> Current</span>
                   <span className="flex items-center gap-1.5 text-ink-2"><span className="h-3.5 w-3.5 rounded border border-dashed border-ink-2" /> Unanswered</span>
                   <span className="flex items-center gap-1.5 text-ink-2"><Flag size={14} className="text-bad" fill="currentColor" /> For Review</span>
@@ -280,7 +289,7 @@ export function Runner({ spec }: { spec: SessionSpec }) {
           )}
           {phase === "review" ? (
             <Button className="rounded-full px-6" onClick={() => void finishModule()}>
-              {moduleIdx + 1 < spec.modules.length ? "Submit module" : "Finish"}
+              {moduleIdx + 1 < plan.length ? "Submit module" : "Finish"}
             </Button>
           ) : (
             <Button className="rounded-full px-6" onClick={() => (qIdx + 1 < questions.length ? go(qIdx + 1) : (flushTime(), setPhase("review")))}>Next</Button>
@@ -289,7 +298,7 @@ export function Runner({ spec }: { spec: SessionSpec }) {
         {navOpen && (
           <div className="absolute bottom-[80px] left-1/2 z-40 w-[min(560px,92vw)] -translate-x-1/2 rounded-2xl border border-line bg-white p-5 shadow-2xl">
             <div className="mb-3 flex items-center justify-between">
-              <span className="font-bold">{mod.title}</span>
+              <span className="font-bold">{displayTitle}</span>
               <span className="text-[13px] text-muted">{answeredCount}/{questions.length} answered</span>
             </div>
             <NavGrid questions={questions} answers={answers} marked={marked} current={phase === "review" ? -1 : qIdx} onPick={go} />

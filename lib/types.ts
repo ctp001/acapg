@@ -39,21 +39,37 @@ export interface GridInQuestion extends QuestionBase {
 
 export type Question = MultipleChoiceQuestion | GridInQuestion;
 
+export type ModuleStage = "m1" | "m2-easier" | "m2-harder";
+
 export interface ModuleDef {
   id: string;
   title: string;
   section: Section;
   /** 1 or 2 */
   number: 1 | 2;
+  stage: ModuleStage;
   minutes: number;
   questionIds: string[];
+}
+
+export interface SectionModules {
+  m1: ModuleDef;
+  easier: ModuleDef;
+  harder: ModuleDef;
 }
 
 export interface PracticeTest {
   id: string;
   title: string;
   description: string;
-  modules: ModuleDef[];
+  /**
+   * Adaptive routing, like the real digital SAT: after Module 1, students who
+   * answer at least `threshold` of it correctly get the harder Module 2.
+   * The College Board does not publish its routing rule, so this is an
+   * adjustable approximation.
+   */
+  routing: { threshold: number; easierCap: number };
+  sections: Record<Section, SectionModules>;
 }
 
 /* ───── User data ───── */
@@ -62,6 +78,7 @@ export type AttemptKind = "full" | "module" | "set" | "continuous";
 
 export interface ModuleResult {
   moduleId: string;
+  stage?: ModuleStage;
   correct: number;
   total: number;
   /** seconds actually used */

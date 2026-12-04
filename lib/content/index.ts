@@ -1,26 +1,18 @@
 import type { Domain, PracticeTest, Question, Section } from "../types";
-import { RW1 } from "./rw1";
-import { RW2 } from "./rw2";
-import { M1, M2 } from "./math";
+import { REGISTERED_TESTS } from "./tests";
+import { allModulesOf } from "./define";
 
-export const QUESTIONS: Question[] = [...RW1, ...RW2, ...M1, ...M2];
+export const QUESTIONS: Question[] = REGISTERED_TESTS.flatMap((t) => t.questions);
 export const QUESTION_MAP = new Map(QUESTIONS.map((q) => [q.id, q]));
+if (QUESTION_MAP.size !== QUESTIONS.length) {
+  const seen = new Set<string>();
+  const dup = QUESTIONS.find((q) => (seen.has(q.id) ? true : (seen.add(q.id), false)));
+  throw new Error(`Duplicate question id: ${dup?.id}. Every question id must be unique across all tests.`);
+}
 
-export const PRACTICE_TESTS: PracticeTest[] = [
-  {
-    id: "pt1",
-    title: "Practice Test 1",
-    description: "Full-length digital SAT: 2 Reading & Writing modules and 2 Math modules.",
-    modules: [
-      { id: "pt1-rw1", title: "Reading and Writing · Module 1", section: "rw", number: 1, minutes: 32, questionIds: RW1.map((q) => q.id) },
-      { id: "pt1-rw2", title: "Reading and Writing · Module 2", section: "rw", number: 2, minutes: 32, questionIds: RW2.map((q) => q.id) },
-      { id: "pt1-m1", title: "Math · Module 1", section: "math", number: 1, minutes: 35, questionIds: M1.map((q) => q.id) },
-      { id: "pt1-m2", title: "Math · Module 2", section: "math", number: 2, minutes: 35, questionIds: M2.map((q) => q.id) },
-    ],
-  },
-];
+export const PRACTICE_TESTS: PracticeTest[] = REGISTERED_TESTS.map((t) => t.test);
 
-export const ALL_MODULES = PRACTICE_TESTS.flatMap((t) => t.modules.map((m) => ({ ...m, testId: t.id, testTitle: t.title })));
+export const ALL_MODULES = PRACTICE_TESTS.flatMap((t) => allModulesOf(t).map((m) => ({ ...m, testId: t.id, testTitle: t.title })));
 
 export const SECTION_LABEL: Record<Section, string> = { rw: "Reading & Writing", math: "Math" };
 

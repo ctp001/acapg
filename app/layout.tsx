@@ -4,7 +4,7 @@ import { AuthProvider } from "@/lib/data/auth";
 import { BRAND } from "@/lib/brand";
 
 export const metadata: Metadata = {
-  title: `${BRAND.name} — SAT Prep`,
+  title: `${BRAND.name} by ${BRAND.org} — SAT Prep`,
   description: "Digital SAT practice tests, problem sets, vocabulary and score tracking.",
 };
 

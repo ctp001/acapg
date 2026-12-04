@@ -14,6 +14,7 @@ export function AuthLayout({ title, subtitle, children, footer }: { title: strin
         <Link href="/" className="flex items-center gap-2.5">
           <Logo />
           <span className="text-[19px] font-bold">{BRAND.name}</span>
+          <span className="text-[13px] font-semibold text-muted">by {BRAND.org}</span>
         </Link>
         <div className="mx-auto flex w-full max-w-[400px] flex-1 flex-col justify-center py-10">
           <h1 className="text-[30px] font-bold tracking-tight">{title}</h1>

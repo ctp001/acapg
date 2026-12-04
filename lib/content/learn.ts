@@ -149,19 +149,20 @@ export const GUIDES: Guide[] = [
         "Reading and Writing: 2 modules of 27 questions, 32 minutes each. Math: 2 modules of 22 questions, 35 minutes each.",
       ] },
       { heading: "Adaptive modules", paragraphs: [
-        "On the official test, the difficulty of the second module in each section depends on your performance in the first. ScorePath practice tests use fixed modules, so your estimated score here is a guide rather than a prediction.",
+        "The second module of each section adapts to how you did on the first. Do well on Module 1 and you get a harder Module 2, which is needed for the top scores; otherwise you get an easier Module 2, which limits the highest possible section score.",
+        "ACAPG practice tests work the same way: after Module 1, you are routed to an easier or harder Module 2 automatically. Your results page shows which route you took. The College Board does not publish its exact routing rule, so the app uses an adjustable approximation (60% correct on Module 1 by default).",
       ] },
     ],
   },
   {
     id: "scoring", title: "Understanding your score", minutes: 4,
-    summary: "How section scores combine, and how ScorePath estimates them.",
+    summary: "How section scores combine, and how ACAPG estimates them.",
     sections: [
       { heading: "Official scoring", paragraphs: [
         "Each section is scored from 200 to 800, for a total of 400 to 1600. The official scale is set by the College Board for each test form.",
       ] },
-      { heading: "ScorePath estimates", paragraphs: [
-        "ScorePath converts the share of correct answers in each section linearly to the 200–800 range and rounds to the nearest 10. These numbers are labelled “estimated” everywhere in the app.",
+      { heading: "ACAPG estimates", paragraphs: [
+        "ACAPG converts the share of correct answers in each section to a scaled score and rounds to the nearest 10. On the harder Module 2 route the range is 200–800; on the easier route the top of the range is lower (650 by default). These numbers are labelled “estimated” everywhere in the app.",
       ] },
     ],
   },

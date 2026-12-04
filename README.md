@@ -1,8 +1,8 @@
-# ScorePath: web luyện thi SAT
+# ACAPG (GCH): web luyện thi SAT
 
 Ứng dụng luyện Digital SAT, có đăng nhập, gồm: thi thử đầy đủ (giao diện kiểu Bluebook), module lẻ, problem sets, luyện liên tục, từ vựng, bài học, hướng dẫn, công cụ học tập và trang thống kê điểm.
 
-Đổi tên sản phẩm trong `lib/brand.ts`.
+Tên sản phẩm (ACAPG) và tổ chức (GCH) nằm trong `lib/brand.ts`.
 
 ## Chạy thử ngay (chế độ demo)
 
@@ -24,7 +24,7 @@ Khi chưa có khóa Supabase, app chạy ở **chế độ demo**: tài khoản 
    NEXT_PUBLIC_SUPABASE_ANON_KEY=eyJ...
    ```
 5. Vào **Authentication → URL Configuration**:
-   - Site URL: địa chỉ web của anh (ví dụ `https://scorepath.vercel.app`)
+   - Site URL: địa chỉ web của anh (ví dụ `https://acapg.vercel.app`)
    - Redirect URLs: thêm `https://<địa-chỉ-web>/**` và `http://localhost:3000/**`
 6. (Tùy chọn) Đăng nhập Google: vào **Authentication → Providers → Google**, bật lên và điền Client ID / Secret tạo từ Google Cloud Console. Supabase có hướng dẫn chi tiết ngay trong trang đó.
 
@@ -63,11 +63,14 @@ supabase/schema.sql      Cơ sở dữ liệu và phân quyền
 
 ## Thêm đề thi mới
 
-Tạo file câu hỏi mới trong `lib/content/` theo mẫu `rw1.ts` / `math.ts`, rồi thêm một mục vào `PRACTICE_TESTS` trong `lib/content/index.ts`. Đề mới tự hiện trong Practice tests, Practice modules, Library; câu hỏi mới tự vào Problem sets và Continuous practice theo domain. Chạy `npm test` để kiểm tra cấu trúc đề.
+Xem hướng dẫn từng bước trong **HUONG-DAN-THEM-DE.md**.
+
+## Module 2 thích ứng
+
+Giống đề thật: làm xong Module 1 của mỗi phần, app tính tỉ lệ đúng. Đạt từ **60%** trở lên thì vào **Module 2 (Harder)**, điểm tối đa phần đó là 800; dưới 60% thì vào **Module 2 (Easier)**, điểm tối đa là **650**. Học sinh không thấy mình đang ở nhánh nào cho tới trang kết quả. Hai con số 60% và 650 chỉnh được cho từng đề (`routingThreshold`, `easierCap`), vì College Board không công bố quy tắc chính xác.
 
 ## Lưu ý
 
-- **Nội dung tự soạn:** toàn bộ 98 câu hỏi, đoạn văn, từ vựng và bài học đều tự viết, không lấy từ đề của College Board. Nhân vật và nhà nghiên cứu trong đoạn văn là hư cấu.
+- **Nội dung tự soạn:** toàn bộ 147 câu hỏi (98 câu mỗi lượt thi, tính cả hai nhánh module 2), đoạn văn, từ vựng và bài học đều tự viết, không lấy từ đề của College Board. Nhân vật và nhà nghiên cứu trong đoạn văn là hư cấu.
 - **Điểm là ước tính:** điểm quy đổi tuyến tính từ tỉ lệ câu đúng của từng phần sang thang 200–800. Điểm SAT chính thức dùng thang riêng cho từng đề, và giao diện luôn ghi rõ "Estimated".
-- **Module 2 cố định:** module 2 không thay đổi độ khó theo kết quả module 1 như đề thật.
 - **Không có máy tính Desmos:** chưa tích hợp vì cần khóa API của Desmos. Trong bài thi có bảng công thức (Reference).

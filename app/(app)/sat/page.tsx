@@ -7,6 +7,7 @@ import { useUserData } from "@/lib/data/store";
 import { useAuth } from "@/lib/data/auth";
 import { best, fmtMinutes, fullTests, moduleAttempts, moduleTitle, weeklyPlan, withinDays } from "@/lib/stats";
 import { PRACTICE_TESTS } from "@/lib/content";
+import { routePlaceholder } from "@/lib/session";
 import { ScoreHistoryChart } from "@/components/charts/ScoreHistory";
 import { Card, LinkButton, ProgressBar, Segmented, cn } from "@/components/ui/ui";
 
@@ -60,7 +61,8 @@ export default function OverviewPage() {
   const pacingSource = mode === "full" ? latest : moduleAttempts(attempts).at(-1) ?? null;
   const pacingModules = pacingSource?.modules ?? [];
   const totalUsed = pacingModules.reduce((s, m) => s + m.secondsUsed, 0);
-  const defaultModules = PRACTICE_TESTS[0].modules;
+  const t0 = PRACTICE_TESTS[0].sections;
+  const defaultModules = [t0.rw.m1, routePlaceholder("rw"), t0.math.m1, routePlaceholder("math")];
 
   return (
     <div className="space-y-6">
@@ -152,15 +154,15 @@ export default function OverviewPage() {
             </div>
             <div className="mt-3 text-[14px] text-muted">{pacingSource ? "Total time used (min:sec)" : "Total time unavailable"}</div>
             <div className="mt-5 space-y-5">
-              {(pacingModules.length ? pacingModules.map((m) => ({ id: m.moduleId, used: m.secondsUsed, limit: m.secondsLimit })) : defaultModules.map((m) => ({ id: m.id, used: null as number | null, limit: m.minutes * 60 }))).map((m) => {
-                const short = moduleTitle(m.id).replace("Reading and Writing", "R&W").replace(" · ", " · ");
+              {(pacingModules.length ? pacingModules.map((m) => ({ id: m.moduleId, title: moduleTitle(m.moduleId), used: m.secondsUsed as number | null, limit: m.secondsLimit })) : defaultModules.map((m) => ({ id: m.id, title: m.title, used: null as number | null, limit: m.minutes * 60 }))).map((m) => {
+                const short = m.title.replace("Reading and Writing", "R&W");
                 return (
                   <div key={m.id}>
                     <div className="flex justify-between text-[14px]">
                       <span className="text-ink-2">{short}</span>
                       <span className="tabular font-bold">{m.used === null ? "—" : fmtMinutes(m.used)} / {m.limit / 60} min</span>
                     </div>
-                    <div className="mt-2"><ProgressBar value={m.used === null ? 0 : m.used / m.limit} tone={m.id.includes("-rw") ? "rw" : "math"} /></div>
+                    <div className="mt-2"><ProgressBar value={m.used === null ? 0 : m.used / m.limit} tone={m.id.includes("rw") ? "rw" : "math"} /></div>
                     <div className="mt-2 flex justify-between text-[13px] text-muted">
                       <span>{m.used === null ? "Timing not recorded" : m.used > m.limit * 0.95 ? "Used almost all time" : "Finished early"}</span>
                       <span>{m.limit / 60} min limit</span>

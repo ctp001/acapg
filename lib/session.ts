@@ -9,6 +9,14 @@ export interface SessionSpec {
   modules: ModuleDef[];
   /** Timed like the real test (countdown, no answers shown until the end) */
   timed: boolean;
+  /** Adaptive full tests: placeholder module id → the two Module 2 options */
+  routes?: Record<string, { easier: ModuleDef; harder: ModuleDef; threshold: number }>;
+  testId?: string;
+}
+
+/** Placeholder replaced by the easier or harder Module 2 once Module 1 is finished. */
+export function routePlaceholder(section: "rw" | "math"): ModuleDef {
+  return { id: `route:${section}`, title: section === "rw" ? "Reading and Writing · Module 2" : "Math · Module 2", section, number: 2, stage: "m2-harder", minutes: section === "rw" ? 32 : 35, questionIds: [] };
 }
 
 export type SetLevel = "foundation" | "challenge" | "mixed";
@@ -23,7 +31,7 @@ export function setQuestions(domain: Domain, level: SetLevel): Question[] {
 export const SET_LEVEL_LABEL: Record<SetLevel, string> = { foundation: "Foundations", challenge: "Challenge", mixed: "Full review" };
 
 function untimedModule(id: string, title: string, section: "rw" | "math", qs: Question[]): ModuleDef {
-  return { id, title, section, number: 1, minutes: 0, questionIds: qs.map((q) => q.id) };
+  return { id, title, section, number: 1, stage: "m1", minutes: 0, questionIds: qs.map((q) => q.id) };
 }
 
 /** Resolves a test-session query string into the modules to run. */
@@ -31,7 +39,20 @@ export function resolveSession(params: URLSearchParams, savedIds: string[] = [],
   const test = params.get("test");
   if (test) {
     const t = PRACTICE_TESTS.find((x) => x.id === test);
-    return t ? { kind: "full", refId: t.id, title: t.title, modules: t.modules, timed: true } : null;
+    if (!t) return null;
+    const { rw, math } = t.sections;
+    return {
+      kind: "full",
+      refId: t.id,
+      testId: t.id,
+      title: t.title,
+      timed: true,
+      modules: [rw.m1, routePlaceholder("rw"), math.m1, routePlaceholder("math")],
+      routes: {
+        "route:rw": { easier: rw.easier, harder: rw.harder, threshold: t.routing.threshold },
+        "route:math": { easier: math.easier, harder: math.harder, threshold: t.routing.threshold },
+      },
+    };
   }
   const mod = params.get("module");
   if (mod) {

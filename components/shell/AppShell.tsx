@@ -199,7 +199,10 @@ export function AppShell({ children }: { children: ReactNode }) {
           </button>
           <Link href="/sat/" className="flex items-center gap-2.5">
             <Logo />
-            <span className="text-[18px] font-bold">{BRAND.name}</span>
+            <span className="leading-tight">
+              <span className="block text-[18px] font-bold">{BRAND.name}</span>
+              <span className="block text-[11px] font-semibold text-muted">by {BRAND.org}</span>
+            </span>
           </Link>
         </div>
         <div className="min-h-0 flex-1">

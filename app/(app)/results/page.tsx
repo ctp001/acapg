@@ -49,7 +49,7 @@ function ResultsInner() {
             <div className="mt-4 text-[36px] leading-none font-bold">{a.mathScore}<span className="text-[15px] text-ink-2"> / 800</span></div>
           </div>
           <div className="flex items-start gap-2 text-[13px] text-muted md:col-span-3">
-            <Info size={15} className="mt-0.5 shrink-0" /> Scores are estimates based on the share of correct answers in each section. Official SAT scores use a different, form-specific scale.
+            <Info size={15} className="mt-0.5 shrink-0" /> Scores are estimates: share of correct answers in each section, with the easier Module 2 route capped as on the real test. Official SAT scores use a form-specific scale.
           </div>
         </div>
       ) : (
@@ -66,8 +66,8 @@ function ResultsInner() {
           {a.modules.map((m) => (
             <div key={m.moduleId} className="grid gap-3 sm:grid-cols-[1fr_160px_160px] sm:items-center">
               <div>
-                <div className="font-semibold">{moduleTitle(m.moduleId)}</div>
-                <div className="mt-2"><ProgressBar value={m.correct / m.total} tone={m.moduleId.includes("-m") && !m.moduleId.includes("-rw") ? "math" : "rw"} /></div>
+                <div className="flex items-center gap-2 font-semibold">{moduleTitle(m.moduleId).replace(/ \((Easier|Harder)\)$/, "")}{m.stage === "m2-harder" && <Pill tone="good">Harder route</Pill>}{m.stage === "m2-easier" && <Pill tone="warn">Easier route</Pill>}</div>
+                <div className="mt-2"><ProgressBar value={m.correct / m.total} tone={m.moduleId.includes("-rw") ? "rw" : "math"} /></div>
               </div>
               <div className="text-[14px]"><span className="font-bold">{m.correct}/{m.total}</span> <span className="text-muted">correct</span></div>
               <div className="text-[14px]"><span className="font-bold">{fmtMinutes(m.secondsUsed)}</span> <span className="text-muted">{m.secondsLimit ? `of ${m.secondsLimit / 60}:00` : "untimed"}</span></div>
