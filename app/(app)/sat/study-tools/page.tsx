@@ -1,6 +1,7 @@
 "use client";
 
 import { CalendarDays, Calculator, Pause, Play, RotateCcw, Timer, Wrench } from "lucide-react";
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useAuth } from "@/lib/data/auth";
 import { FORMULAS } from "@/components/test/ReferenceSheet";
@@ -60,7 +61,7 @@ function Countdown() {
     <Card className="p-6">
       <div className="flex items-center gap-2 text-[17px] font-bold"><CalendarDays size={18} /> Test-day countdown</div>
       {days === null ? (
-        <p className="mt-4 text-[14px] text-muted">Set your test date in <a href="/account/" className="font-semibold text-navy underline">Account</a> to see a countdown.</p>
+        <p className="mt-4 text-[14px] text-muted">Set your test date in <Link href="/account/" className="font-semibold text-navy underline">Account</Link> to see a countdown.</p>
       ) : (
         <div className="mt-4"><div className="text-[48px] font-bold">{Math.max(0, days)}</div><div className="text-[14px] text-muted">days until {new Date(`${date}T08:00:00`).toLocaleDateString()}</div></div>
       )}

@@ -18,6 +18,7 @@ interface AuthState {
 }
 
 const AuthContext = createContext<AuthState | null>(null);
+const siteUrl = (path: string) => `${location.origin}${process.env.NEXT_PUBLIC_BASE_PATH || ""}${path}`;
 
 /* Demo accounts live only in this browser; passwords are hashed so they are not stored in plain text. */
 async function hash(s: string): Promise<string> {
@@ -97,7 +98,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const { data, error } = await supabase!.auth.signUp({
       email,
       password,
-      options: { data: { full_name: fullName }, emailRedirectTo: `${location.origin}/sat/` },
+      options: { data: { full_name: fullName }, emailRedirectTo: siteUrl("/sat/") },
     });
     if (error) throw new Error(error.message);
     return { needsConfirmation: !data.session };
@@ -105,13 +106,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const signInWithGoogle = useCallback(async () => {
     if (isDemoMode) throw new Error("Google sign-in needs Supabase to be configured (see README).");
-    const { error } = await supabase!.auth.signInWithOAuth({ provider: "google", options: { redirectTo: `${location.origin}/sat/` } });
+    const { error } = await supabase!.auth.signInWithOAuth({ provider: "google", options: { redirectTo: siteUrl("/sat/") } });
     if (error) throw new Error(error.message);
   }, []);
 
   const resetPassword = useCallback(async (email: string) => {
     if (isDemoMode) throw new Error("Password reset emails need Supabase to be configured.");
-    const { error } = await supabase!.auth.resetPasswordForEmail(email, { redirectTo: `${location.origin}/account/` });
+    const { error } = await supabase!.auth.resetPasswordForEmail(email, { redirectTo: siteUrl("/account/") });
     if (error) throw new Error(error.message);
   }, []);
 
