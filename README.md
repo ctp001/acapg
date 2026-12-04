@@ -51,7 +51,7 @@ Build command `npm run build`, thư mục xuất `out`, thêm hai biến Supabas
 
 ## Máy tính Desmos
 
-Phần Toán có máy tính đồ thị Desmos như đề thật (nút **Calculator** trên phòng thi). App đang dùng API key demo của Desmos, chỉ dành cho thử nghiệm. Trước khi cho học sinh dùng thật, anh lấy key riêng tại https://www.desmos.com/my-api rồi thêm biến môi trường `NEXT_PUBLIC_DESMOS_API_KEY` (trên Render: Environment; trên GitHub: Settings → Secrets → Actions).
+Phần Toán có máy tính đồ thị Desmos như đề thật (nút **Calculator** trên phòng thi). API key Desmos của ACAPG đã gắn sẵn trong `components/test/DesmosCalculator.tsx`. Muốn đổi key thì sửa ở đó, hoặc đặt biến môi trường `NEXT_PUBLIC_DESMOS_API_KEY`.
 
 ## Ngôn ngữ
 

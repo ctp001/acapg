@@ -6,11 +6,11 @@ import { t } from "@/lib/i18n";
 
 /**
  * Desmos graphing calculator (the calculator used on the digital SAT).
- * Set NEXT_PUBLIC_DESMOS_API_KEY to your own key from https://www.desmos.com/my-api.
- * Without it the Desmos documentation demo key is used, which is meant for testing only.
+ * Uses the ACAPG Desmos API key (keys are public by design: they are part of the script URL).
+ * NEXT_PUBLIC_DESMOS_API_KEY overrides it if set.
  */
-const DEMO_KEY = "dcb31709b452b1cf9dc26972add0fda6";
-const API_KEY = process.env.NEXT_PUBLIC_DESMOS_API_KEY || DEMO_KEY;
+const ACAPG_KEY = "56c62b168bee4fcaa7221a162201b9b8";
+const API_KEY = process.env.NEXT_PUBLIC_DESMOS_API_KEY || ACAPG_KEY;
 const SRC = `https://www.desmos.com/api/v1.12/calculator.js?apiKey=${API_KEY}`;
 
 interface DesmosCalc {
