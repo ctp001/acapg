@@ -353,4 +353,21 @@ export const VI: Record<string, string> = {
   "Ratios, percentages, statistics and probability.": "Tỉ lệ, phần trăm, thống kê và xác suất.",
   "Area, volume, circles, triangles and trigonometry.": "Diện tích, thể tích, đường tròn, tam giác và lượng giác.",
   "Full-length adaptive digital SAT: Module 2 of each section adapts to your Module 1 performance.": "Đề Digital SAT đầy đủ, thích ứng: Module 2 của mỗi phần thay đổi theo kết quả Module 1.",
+
+  // Bluebook-style test interface
+  "Section {s}, Module {m}: {name}": "Phần {s}, Module {m}: {name}",
+  "Reading and Writing": "Đọc và Viết",
+  "Highlights & Notes": "Tô sáng & Ghi chú",
+  "Calculator": "Máy tính",
+  "Next Module": "Module tiếp",
+  "Loading calculator…": "Đang tải máy tính…",
+  "The calculator could not be loaded. Check your internet connection.": "Không tải được máy tính. Kiểm tra kết nối mạng.",
+  "Highlight": "Tô sáng",
+  "Click to remove highlight": "Bấm để bỏ tô sáng",
+  "Notes for question {n}": "Ghi chú câu {n}",
+  "Type your notes here. Select passage text to highlight it.": "Ghi chú tại đây. Bôi đen chữ trong đoạn văn để tô sáng.",
+  "The questions in this section address a number of important reading and writing skills. Each question includes one or more passages, which may include a table or graph. Read each passage and question carefully, and then choose the best answer to the question based on the passage(s).":
+    "Các câu hỏi trong phần này kiểm tra nhiều kỹ năng đọc và viết quan trọng. Mỗi câu có một hoặc nhiều đoạn văn, có thể kèm bảng hoặc biểu đồ. Đọc kỹ đoạn văn và câu hỏi, rồi chọn đáp án đúng nhất dựa trên đoạn văn.",
+  "The questions in this section address a number of important math skills. Unless otherwise indicated, all variables and expressions represent real numbers, figures are drawn to scale, and all figures lie in a plane. For student-produced responses, enter only one answer; fractions and decimals are both accepted.":
+    "Các câu hỏi trong phần này kiểm tra nhiều kỹ năng toán quan trọng. Trừ khi có ghi chú khác, mọi biến và biểu thức là số thực, hình vẽ đúng tỉ lệ và nằm trên một mặt phẳng. Với câu điền đáp án, chỉ nhập một đáp án; chấp nhận cả phân số và số thập phân.",
 };

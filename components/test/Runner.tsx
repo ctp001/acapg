@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronDown, ChevronUp, Clock, Eye, EyeOff, Flag, Loader2, MapPin, X } from "lucide-react";
+import { ArrowRightFromLine, Bookmark, Calculator, ChevronDown, ChevronUp, ChevronsLeftRight, Clock, Highlighter, Loader2, LogOut, MapPin, Sigma, StickyNote } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Attempt, ModuleResult } from "@/lib/types";
@@ -9,8 +9,11 @@ import { PRACTICE_TESTS, isCorrect, questionsFor } from "@/lib/content";
 import { chooseRoute, scoreFullTest } from "@/lib/scoring/score";
 import { useAuth } from "@/lib/data/auth";
 import { useUserData } from "@/lib/data/store";
-import { Button, cn } from "@/components/ui/ui";
-import { Passage, QuestionView } from "./QuestionView";
+import { Button, cn, Logo } from "@/components/ui/ui";
+import { BRAND } from "@/lib/brand";
+import { CB_BLUE, DashedRule, Passage, QuestionView } from "./QuestionView";
+import { DesmosCalculator } from "./DesmosCalculator";
+import { HighlightPassage, type Highlight } from "./HighlightPassage";
 import { ReferenceSheet } from "./ReferenceSheet";
 import { t, tModule } from "@/lib/i18n";
 
@@ -34,6 +37,12 @@ export function Runner({ spec }: { spec: SessionSpec }) {
   const [timerHidden, setTimerHidden] = useState(false);
   const [refOpen, setRefOpen] = useState(false);
   const [directionsOpen, setDirectionsOpen] = useState(false);
+  const [calcOpen, setCalcOpen] = useState(false);
+  const [notesOpen, setNotesOpen] = useState(false);
+  const [split, setSplit] = useState(50);
+  const [highlights, setHighlights] = useState<Record<string, Highlight[]>>({});
+  const [notes, setNotes] = useState<Record<string, string>>({});
+  const bodyRef = useRef<HTMLDivElement>(null);
   const [moduleResults, setModuleResults] = useState<ModuleResult[]>([]);
   const [secondsLeft, setSecondsLeft] = useState(0);
   const [elapsed, setElapsed] = useState(0);
@@ -183,74 +192,163 @@ export function Runner({ spec }: { spec: SessionSpec }) {
   }
 
   const answeredCount = questions.filter((x) => answers[x.id]).length;
+  const sectionNo = mod.section === "rw" ? 1 : 2;
+  const headerTitle =
+    spec.kind === "full" || spec.kind === "module"
+      ? t("Section {s}, Module {m}: {name}", { s: sectionNo, m: mod.number, name: t(mod.section === "rw" ? "Reading and Writing" : "Math") })
+      : displayTitle;
+  const showPassagePane = mod.section === "rw" ? !!q?.passage : calcOpen;
+  const toolBtn = "flex flex-col items-center gap-1 px-3 text-[14px] text-[#1a1a1a] hover:opacity-70";
 
   return (
-    <div className="flex h-dvh flex-col bg-white">
+    <div className="flex h-dvh flex-col bg-white text-[#1a1a1a]">
       {/* Header */}
-      <header className="relative flex h-[72px] shrink-0 items-center border-b-2 border-dashed border-line px-5">
-        <div className="min-w-0">
-          <div className="truncate text-[17px] font-bold">{displayTitle}</div>
-          <button onClick={() => setDirectionsOpen((o) => !o)} className="flex items-center gap-1 text-[14px] text-ink-2">{t("Directions")} {directionsOpen ? <ChevronUp size={15} /> : <ChevronDown size={15} />}</button>
+      <header className="relative shrink-0 bg-[#eff0f7]">
+        <div className="flex h-[76px] items-center px-6">
+          <div className="flex min-w-0 items-center gap-5">
+            <div className="hidden items-center gap-2.5 border-r border-[#c9c9d6] pr-5 md:flex">
+              <Logo size={36} />
+              <span className="text-[19px] font-bold">{BRAND.name}</span>
+            </div>
+            <div className="min-w-0">
+              <div className="truncate text-[17px] font-bold">{headerTitle}</div>
+              <button onClick={() => setDirectionsOpen((o) => !o)} className="mt-0.5 flex items-center gap-1 text-[15px]">
+                {t("Directions")} {directionsOpen ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
+              </button>
+            </div>
+          </div>
+          <div className="absolute left-1/2 flex -translate-x-1/2 flex-col items-center gap-1">
+            {!timerHidden ? (
+              <span className={cn("tabular text-[22px] font-bold", lowTime && "text-[#c13145]")}>{String(mm).padStart(2, "0")}:{String(ss).padStart(2, "0")}</span>
+            ) : (
+              <Clock size={22} />
+            )}
+            <button onClick={() => setTimerHidden((h) => !h)} className="rounded-full border-[1.5px] border-[#1a1a1a] px-4 text-[14px] leading-6">
+              {t(timerHidden ? "Show" : "Hide")}
+            </button>
+          </div>
+          <div className="ml-auto flex items-end">
+            {mod.section === "rw" ? (
+              <button onClick={() => setNotesOpen((o) => !o)} className={toolBtn}>
+                <span className="flex gap-1"><Highlighter size={19} /><StickyNote size={19} /></span>
+                <span className="underline underline-offset-2">{t("Highlights & Notes")}</span>
+              </button>
+            ) : (
+              <>
+                <button onClick={() => setCalcOpen((o) => !o)} className={cn(toolBtn, calcOpen && "font-semibold")}>
+                  <Calculator size={20} />
+                  <span>{t("Calculator")}</span>
+                </button>
+                <button onClick={() => setRefOpen(true)} className={toolBtn}>
+                  <Sigma size={20} />
+                  <span>{t("Reference")}</span>
+                </button>
+              </>
+            )}
+            <button
+              onClick={() => {
+                if (confirm(t("Leave this session? Your progress in this session will not be saved."))) router.push("/sat/");
+              }}
+              className={toolBtn}
+            >
+              <LogOut size={19} />
+              <span>{t("Exit")}</span>
+            </button>
+            {phase !== "review" && (
+              <button onClick={() => { flushTime(); setPhase("review"); }} className={cn(toolBtn, "text-[#c13145]")}>
+                <ArrowRightFromLine size={19} />
+                <span>{t("Next Module")}</span>
+              </button>
+            )}
+          </div>
         </div>
-        <div className="absolute left-1/2 flex -translate-x-1/2 flex-col items-center">
-          {!timerHidden ? (
-            <span className={cn("tabular text-[20px] font-bold", lowTime && "text-bad")}>{String(mm).padStart(2, "0")}:{String(ss).padStart(2, "0")}</span>
-          ) : (
-            <Clock size={20} />
-          )}
-          <button onClick={() => setTimerHidden((h) => !h)} className="flex items-center gap-1 rounded-full border border-line px-2.5 text-[12px] text-ink-2">
-            {timerHidden ? <><Eye size={12} /> {t("Show")}</> : <><EyeOff size={12} /> {t("Hide")}</>}
-          </button>
-        </div>
-        <div className="ml-auto flex items-center gap-2">
-          {mod.section === "math" && <Button variant="secondary" className="h-9" onClick={() => setRefOpen(true)}>{t("Reference")}</Button>}
-          <Button
-            variant="ghost"
-            className="h-9"
-            onClick={() => {
-              if (confirm(t("Leave this session? Your progress in this session will not be saved."))) router.push("/sat/");
-            }}
-          >
-            <X size={16} /> {t("Exit")}
-          </Button>
-        </div>
+        <DashedRule />
         {directionsOpen && (
-          <div className="absolute top-[72px] left-5 z-30 max-w-lg rounded-xl border border-line bg-white p-4 text-[14px] leading-relaxed shadow-xl">
+          <div className="absolute top-[82px] left-6 z-30 max-w-xl rounded-xl border border-[#d9d9e3] bg-white p-5 text-[15px] leading-relaxed shadow-2xl">
             {mod.section === "rw"
-              ? "The questions in this section address a number of important reading and writing skills. Each question includes one or more passages, which may include a table or graph. Read each passage and question carefully, and then choose the best answer to the question based on the passage(s)."
-              : "The questions in this section address a number of important math skills. Unless otherwise indicated, all variables and expressions represent real numbers, figures are drawn to scale, and all figures lie in a plane. For student-produced responses, enter only one answer; fractions and decimals are both accepted."}
+              ? t("The questions in this section address a number of important reading and writing skills. Each question includes one or more passages, which may include a table or graph. Read each passage and question carefully, and then choose the best answer to the question based on the passage(s).")
+              : t("The questions in this section address a number of important math skills. Unless otherwise indicated, all variables and expressions represent real numbers, figures are drawn to scale, and all figures lie in a plane. For student-produced responses, enter only one answer; fractions and decimals are both accepted.")}
           </div>
         )}
       </header>
 
       {/* Body */}
-      <div className="min-h-0 flex-1 overflow-hidden">
+      <div ref={bodyRef} className="min-h-0 flex-1 overflow-hidden">
         {phase === "review" ? (
           <div className="scroll-thin h-full overflow-y-auto">
             <div className="mx-auto max-w-3xl px-6 py-10 text-center">
-              <h2 className="text-[28px] font-bold">{t("Check Your Work")}</h2>
-              <p className="mt-2 text-[15px] text-ink-2">{t("On test day, you won’t be able to move on to the next module until time expires. For these practice questions, you can click Next when you’re ready to move on.")}</p>
-              <div className="mt-8 rounded-2xl border border-line p-6 text-left">
-                <div className="mb-4 flex flex-wrap items-center gap-5 text-[14px]">
-                  <span className="font-bold">{displayTitle}</span>
-                  <span className="flex items-center gap-1.5 text-ink-2"><MapPin size={14} /> {t("Current")}</span>
-                  <span className="flex items-center gap-1.5 text-ink-2"><span className="h-3.5 w-3.5 rounded border border-dashed border-ink-2" /> {t("Unanswered")}</span>
-                  <span className="flex items-center gap-1.5 text-ink-2"><Flag size={14} className="text-bad" fill="currentColor" /> {t("For Review")}</span>
+              <h2 className="text-[30px] font-bold">{t("Check Your Work")}</h2>
+              <p className="mx-auto mt-3 max-w-2xl text-[16px] leading-relaxed">{t("On test day, you won’t be able to move on to the next module until time expires. For these practice questions, you can click Next when you’re ready to move on.")}</p>
+              <div className="mt-8 rounded-2xl p-7 text-left shadow-[0_2px_16px_rgba(0,0,0,0.12)]">
+                <div className="mb-5 flex flex-wrap items-center gap-6 border-b border-[#ddd] pb-4 text-[15px]">
+                  <span className="font-bold">{headerTitle}</span>
+                  <span className="ml-auto flex items-center gap-1.5"><MapPin size={15} /> {t("Current")}</span>
+                  <span className="flex items-center gap-1.5"><span className="h-4 w-4 border border-dashed border-[#1a1a1a]" /> {t("Unanswered")}</span>
+                  <span className="flex items-center gap-1.5"><Bookmark size={15} className="text-[#c13145]" fill="currentColor" /> {t("For Review")}</span>
                 </div>
                 <NavGrid questions={questions} answers={answers} marked={marked} current={-1} onPick={go} />
               </div>
             </div>
           </div>
         ) : (
-          <div className={cn("grid h-full", mod.section === "rw" && q.passage ? "lg:grid-cols-2" : "grid-cols-1")}>
-            {mod.section === "rw" && q.passage && (
-              <div className="scroll-thin overflow-y-auto border-r-4 border-soft px-8 py-8 lg:px-12">
-                <Passage text={q.passage} />
-              </div>
+          <div className="flex h-full">
+            {(showPassagePane || mod.section === "math") && (
+              <>
+                <div
+                  className={cn("scroll-thin h-full shrink-0", mod.section === "rw" ? "overflow-y-auto" : "overflow-hidden")}
+                  style={{ width: showPassagePane ? `${split}%` : 0, visibility: showPassagePane ? "visible" : "hidden" }}
+                >
+                  {mod.section === "rw" ? (
+                    <div className="px-10 py-10 lg:px-14">
+                      <HighlightPassage
+                        key={q.id}
+                        text={q.passage!}
+                        enabled
+                        highlights={highlights[q.id] ?? []}
+                        onChange={(h) => setHighlights((all) => ({ ...all, [q.id]: h }))}
+                      />
+                      {notesOpen && (
+                        <div className="mt-8 rounded-xl border border-[#d9d9e3] bg-[#fffbea] p-4">
+                          <div className="mb-2 flex items-center gap-2 text-[14px] font-semibold"><StickyNote size={15} /> {t("Notes for question {n}", { n: qIdx + 1 })}</div>
+                          <textarea
+                            value={notes[q.id] ?? ""}
+                            onChange={(e) => setNotes((n) => ({ ...n, [q.id]: e.target.value }))}
+                            rows={4}
+                            placeholder={t("Type your notes here. Select passage text to highlight it.")}
+                            className="w-full resize-y rounded-lg border border-[#e5dca6] bg-white p-3 text-[15px] outline-none"
+                          />
+                        </div>
+                      )}
+                    </div>
+                  ) : (
+                    // Desmos stays mounted for the whole math module so graphs survive question changes.
+                    <DesmosCalculator visible={calcOpen} />
+                  )}
+                </div>
+                {showPassagePane && (
+                  <div
+                    className="relative w-[5px] shrink-0 cursor-col-resize bg-[#b8b8b8]"
+                    onPointerDown={(e) => {
+                      e.preventDefault();
+                      const rect = bodyRef.current!.getBoundingClientRect();
+                      const move = (ev: PointerEvent) => setSplit(Math.min(75, Math.max(25, ((ev.clientX - rect.left) / rect.width) * 100)));
+                      const up = () => { window.removeEventListener("pointermove", move); window.removeEventListener("pointerup", up); };
+                      window.addEventListener("pointermove", move);
+                      window.addEventListener("pointerup", up);
+                    }}
+                    role="separator"
+                    aria-orientation="vertical"
+                  >
+                    <span className="absolute top-1/2 left-1/2 flex h-10 w-6 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-md bg-[#1a1a1a] text-white">
+                      <ChevronsLeftRight size={14} />
+                    </span>
+                  </div>
+                )}
+              </>
             )}
-            <div className="scroll-thin overflow-y-auto px-6 py-8 lg:px-12">
-              <div className={cn(mod.section === "math" || !q.passage ? "mx-auto max-w-3xl" : "")}>
-                {mod.section === "math" && q.passage && <div className="mb-5"><Passage text={q.passage} /></div>}
+            <div className="scroll-thin h-full min-w-0 flex-1 overflow-y-auto">
+              <div className={cn("px-8 py-10 lg:px-14", !showPassagePane && "mx-auto max-w-[820px]")}>
+                {mod.section === "math" && q.passage && <div className="mb-6"><Passage text={q.passage} /></div>}
                 <QuestionView
                   q={q}
                   index={qIdx}
@@ -267,7 +365,14 @@ export function Runner({ spec }: { spec: SessionSpec }) {
                   reveal={!spec.timed && checked.has(q.id)}
                 />
                 {!spec.timed && !checked.has(q.id) && (
-                  <Button className="mt-6" disabled={!answers[q.id]} onClick={() => setChecked((c) => new Set(c).add(q.id))}>{t("Check answer")}</Button>
+                  <button
+                    disabled={!answers[q.id]}
+                    onClick={() => setChecked((c) => new Set(c).add(q.id))}
+                    className="mt-7 h-11 rounded-full px-6 text-[16px] font-semibold text-white disabled:opacity-40"
+                    style={{ background: CB_BLUE }}
+                  >
+                    {t("Check answer")}
+                  </button>
                 )}
               </div>
             </div>
@@ -276,35 +381,48 @@ export function Runner({ spec }: { spec: SessionSpec }) {
       </div>
 
       {/* Footer */}
-      <footer className="relative flex h-[72px] shrink-0 items-center border-t-2 border-dashed border-line px-5">
-        <span className="hidden text-[15px] font-semibold sm:block">{profile?.fullName}</span>
-        <button
-          onClick={() => setNavOpen((o) => !o)}
-          className="absolute left-1/2 flex -translate-x-1/2 items-center gap-1.5 rounded-lg bg-ink px-4 py-2 text-[14px] font-bold text-white"
-        >
-          {phase === "review" ? t("Review") : t("Question {i} of {n}", { i: qIdx + 1, n: questions.length })} <ChevronUp size={16} className={cn("transition-transform", !navOpen && "rotate-180")} />
-        </button>
-        <div className="ml-auto flex gap-2">
-          {(phase === "review" || qIdx > 0) && (
-            <Button variant="secondary" className="rounded-full px-6" onClick={() => (phase === "review" ? go(questions.length - 1) : go(qIdx - 1))}>{t("Back")}</Button>
-          )}
-          {phase === "review" ? (
-            <Button className="rounded-full px-6" onClick={() => void finishModule()}>
-              {t(moduleIdx + 1 < plan.length ? "Submit module" : "Finish")}
-            </Button>
-          ) : (
-            <Button className="rounded-full px-6" onClick={() => (qIdx + 1 < questions.length ? go(qIdx + 1) : (flushTime(), setPhase("review")))}>{t("Next")}</Button>
-          )}
+      <footer className="relative shrink-0 bg-[#eff0f7]">
+        <DashedRule />
+        <div className="flex h-[76px] items-center px-6">
+          <span className="hidden text-[16px] font-semibold sm:block">{profile?.fullName}</span>
+          <button onClick={() => setNavOpen((o) => !o)} className="absolute left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-md bg-[#1a1a1a] px-5 py-2.5 text-[17px] text-white">
+            {phase === "review" ? t("Review") : t("Question {i} of {n}", { i: qIdx + 1, n: questions.length })}
+            <ChevronDown size={18} className={cn("transition-transform", navOpen && "rotate-180")} />
+          </button>
+          <div className="ml-auto flex gap-3">
+            {(phase === "review" || qIdx > 0) && (
+              <button
+                onClick={() => (phase === "review" ? go(questions.length - 1) : go(qIdx - 1))}
+                className="h-12 rounded-full border-2 px-7 text-[17px] font-semibold"
+                style={{ borderColor: CB_BLUE, color: CB_BLUE }}
+              >
+                {t("Back")}
+              </button>
+            )}
+            <button
+              onClick={() => (phase === "review" ? void finishModule() : qIdx + 1 < questions.length ? go(qIdx + 1) : (flushTime(), setPhase("review")))}
+              className="h-12 rounded-full px-8 text-[17px] font-semibold text-white"
+              style={{ background: CB_BLUE }}
+            >
+              {phase === "review" ? t(moduleIdx + 1 < plan.length ? "Submit module" : "Finish") : t("Next")}
+            </button>
+          </div>
         </div>
         {navOpen && (
-          <div className="absolute bottom-[80px] left-1/2 z-40 w-[min(560px,92vw)] -translate-x-1/2 rounded-2xl border border-line bg-white p-5 shadow-2xl">
-            <div className="mb-3 flex items-center justify-between">
-              <span className="font-bold">{displayTitle}</span>
-              <span className="text-[13px] text-muted">{t("{a}/{n} answered", { a: answeredCount, n: questions.length })}</span>
+          <div className="absolute bottom-[86px] left-1/2 z-40 w-[min(600px,94vw)] -translate-x-1/2 rounded-2xl bg-white p-6 shadow-[0_6px_30px_rgba(0,0,0,0.25)]">
+            <div className="mb-4 flex items-center justify-between border-b border-[#ddd] pb-3">
+              <span className="font-bold">{headerTitle}</span>
+              <span className="text-[13px] text-[#555]">{t("{a}/{n} answered", { a: answeredCount, n: questions.length })}</span>
             </div>
             <NavGrid questions={questions} answers={answers} marked={marked} current={phase === "review" ? -1 : qIdx} onPick={go} />
-            <div className="mt-4 text-center">
-              <button onClick={() => { flushTime(); setPhase("review"); setNavOpen(false); }} className="rounded-full border border-navy px-5 py-1.5 text-[14px] font-bold text-navy hover:bg-soft">{t("Go to Review Page")}</button>
+            <div className="mt-5 text-center">
+              <button
+                onClick={() => { flushTime(); setPhase("review"); setNavOpen(false); }}
+                className="rounded-full border-2 px-6 py-1.5 text-[15px] font-semibold"
+                style={{ borderColor: CB_BLUE, color: CB_BLUE }}
+              >
+                {t("Go to Review Page")}
+              </button>
             </div>
           </div>
         )}
@@ -323,11 +441,11 @@ function NavGrid({ questions, answers, marked, current, onPick }: { questions: {
           onClick={() => onPick(i)}
           className={cn(
             "relative flex h-10 items-center justify-center rounded-md border text-[14px] font-bold",
-            answers[x.id] ? "border-rw bg-rw text-white" : "border-dashed border-ink-2 text-rw",
+            answers[x.id] ? "border-[#324dc7] bg-[#324dc7] text-white" : "border-dashed border-[#1a1a1a] text-[#324dc7]",
           )}
         >
           {i + 1}
-          {marked.has(x.id) && <Flag size={12} className="absolute -top-1.5 -right-1.5 text-bad" fill="currentColor" />}
+          {marked.has(x.id) && <Bookmark size={13} className="absolute -top-1.5 -right-1.5 text-[#c13145]" fill="currentColor" />}
           {i === current && <MapPin size={13} className="absolute -top-3.5 left-1/2 -translate-x-1/2 text-ink" />}
         </button>
       ))}

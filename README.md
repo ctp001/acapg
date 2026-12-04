@@ -49,6 +49,10 @@ Workflow `.github/workflows/deploy.yml` build sẵn vào nhánh `gh-pages`. Vào
 
 Build command `npm run build`, thư mục xuất `out`, thêm hai biến Supabase như trên.
 
+## Máy tính Desmos
+
+Phần Toán có máy tính đồ thị Desmos như đề thật (nút **Calculator** trên phòng thi). App đang dùng API key demo của Desmos, chỉ dành cho thử nghiệm. Trước khi cho học sinh dùng thật, anh lấy key riêng tại https://www.desmos.com/my-api rồi thêm biến môi trường `NEXT_PUBLIC_DESMOS_API_KEY` (trên Render: Environment; trên GitHub: Settings → Secrets → Actions).
+
 ## Ngôn ngữ
 
 Nút **Tiếng Việt / English** nằm ở thanh bên và trang đăng nhập. Bản dịch tiếng Việt nằm trong `lib/i18n-vi.ts`. Câu hỏi, đoạn văn và lời giải giữ tiếng Anh như đề SAT thật.
@@ -87,4 +91,3 @@ Giống đề thật: làm xong Module 1 của mỗi phần, app tính tỉ lệ
 
 - **Nội dung tự soạn:** toàn bộ 147 câu hỏi (98 câu mỗi lượt thi, tính cả hai nhánh module 2), đoạn văn, từ vựng và bài học đều tự viết, không lấy từ đề của College Board. Nhân vật và nhà nghiên cứu trong đoạn văn là hư cấu.
 - **Điểm là ước tính:** điểm quy đổi tuyến tính từ tỉ lệ câu đúng của từng phần sang thang 200–800. Điểm SAT chính thức dùng thang riêng cho từng đề, và giao diện luôn ghi rõ "Estimated".
-- **Không có máy tính Desmos:** chưa tích hợp vì cần khóa API của Desmos. Trong bài thi có bảng công thức (Reference).
