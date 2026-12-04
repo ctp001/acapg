@@ -18,8 +18,14 @@ interface QuestionBase {
   domain: Domain;
   skill: string;
   difficulty: Difficulty;
-  /** Optional passage or figure description shown on the left (R&W) or above (math) */
+  /**
+   * Optional passage shown on the left (R&W) or above (math).
+   * Lines starting with "| " form a table (cells separated by " | ", first row is the header).
+   * Wrap text in [u]…[/u] to underline it.
+   */
   passage?: string;
+  /** Optional figure (graph, chart, diagram), a path under /public, e.g. "figures/pt2-m1-12.png" */
+  image?: string;
   prompt: string;
   explanation: string;
 }

@@ -6,7 +6,7 @@ import type { Question, Section } from "@/lib/types";
 import { QUESTIONS, isCorrect } from "@/lib/content";
 import { useAuth } from "@/lib/data/auth";
 import { useUserData } from "@/lib/data/store";
-import { Passage, QuestionView } from "@/components/test/QuestionView";
+import { Figure, Passage, QuestionView } from "@/components/test/QuestionView";
 import { Button, Card, PageTitle, Segmented } from "@/components/ui/ui";
 import { t } from "@/lib/i18n";
 
@@ -83,6 +83,7 @@ export default function ContinuousPage() {
       </div>
       {savedMsg && <div className="mb-4 rounded-xl bg-good/10 px-4 py-3 text-[14px] text-good">{savedMsg}</div>}
       <Card className="p-6 sm:p-8">
+        {q.image && <Figure src={q.image} />}
         {q.passage && <div className="mb-6 rounded-xl bg-[#fffafa] p-5 ring-1 ring-line"><Passage text={q.passage} /></div>}
         <QuestionView
           q={q}

@@ -29,6 +29,10 @@ export function AuthLayout({ title, subtitle, children, footer }: { title: strin
           )}
           <div className="mt-6">{children}</div>
           <div className="mt-6 text-[14px] text-muted">{footer}</div>
+          <div className="mt-8 flex gap-4 text-[13px] text-muted">
+            <Link href="/privacy/" className="hover:underline">{t("Privacy Policy")}</Link>
+            <Link href="/terms/" className="hover:underline">{t("Terms of Service")}</Link>
+          </div>
         </div>
       </div>
       <div className="relative hidden overflow-hidden bg-navy lg:block">

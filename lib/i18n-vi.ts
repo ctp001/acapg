@@ -370,4 +370,6 @@ export const VI: Record<string, string> = {
     "Các câu hỏi trong phần này kiểm tra nhiều kỹ năng đọc và viết quan trọng. Mỗi câu có một hoặc nhiều đoạn văn, có thể kèm bảng hoặc biểu đồ. Đọc kỹ đoạn văn và câu hỏi, rồi chọn đáp án đúng nhất dựa trên đoạn văn.",
   "The questions in this section address a number of important math skills. Unless otherwise indicated, all variables and expressions represent real numbers, figures are drawn to scale, and all figures lie in a plane. For student-produced responses, enter only one answer; fractions and decimals are both accepted.":
     "Các câu hỏi trong phần này kiểm tra nhiều kỹ năng toán quan trọng. Trừ khi có ghi chú khác, mọi biến và biểu thức là số thực, hình vẽ đúng tỉ lệ và nằm trên một mặt phẳng. Với câu điền đáp án, chỉ nhập một đáp án; chấp nhận cả phân số và số thập phân.",
+  "Privacy Policy": "Chính sách quyền riêng tư",
+  "Terms of Service": "Điều khoản sử dụng",
 };

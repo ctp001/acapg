@@ -100,3 +100,24 @@ easierCap: 650,          // điểm tối đa của một phần nếu vào nhá
 - **Từ vựng:** thêm một dòng vào `lib/content/vocab.ts` theo đúng mẫu có sẵn.
 - **Bài học (Course):** thêm vào `COURSE` trong `lib/content/learn.ts`.
 - **Bài hướng dẫn (Guides):** thêm vào `GUIDES` trong cùng file.
+
+## Hình, bảng và gạch chân trong câu hỏi
+
+- **Hình (đồ thị, biểu đồ, hình học):** bỏ file ảnh PNG vào `public/figures/`, rồi thêm `image: "figures/ten-file.png"` vào câu hỏi.
+- **Bảng:** trong `passage`, mỗi dòng bảng bắt đầu bằng `| ` và các ô cách nhau bằng ` | `. Dòng đầu là tiêu đề.
+  ```
+  | x | y
+  | 1 | 5
+  | 2 | 7
+  ```
+- **Gạch chân:** bọc đoạn cần gạch chân bằng `[u]` và `[/u]`, ví dụ `[u]Câu được gạch chân.[/u]`.
+
+## Đề đã nhập từ file PDF
+
+| Đề | Nguồn | Module 1 + Module 2 (Khó) | Module 2 (Dễ) |
+|---|---|---|---|
+| Practice Test 2 | `SAT_Practice_Test_2.pdf` | lấy từ file | ACAPG tự soạn |
+| Practice Test 2B | `SAT_Practice_Test_variant.pdf` | lấy từ file | ACAPG tự soạn |
+| Practice Test 5 | College Board SAT Practice Test #5 (bản giấy, 33/27 câu mỗi module) | lấy từ file | ACAPG tự soạn |
+
+Trong file `SAT_Practice_Test_2.pdf`, một số lựa chọn sai bị hình mờ "b59o" che mất chữ. Các lựa chọn đó đã được viết lại thành đáp án sai hợp lý; đáp án đúng giữ nguyên theo file.

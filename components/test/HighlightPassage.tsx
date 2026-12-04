@@ -3,6 +3,7 @@
 import { Highlighter, X } from "lucide-react";
 import { useRef, useState } from "react";
 import { t } from "@/lib/i18n";
+import { PassageTable, Underlined, parseBlocks } from "./rich";
 
 export interface Highlight {
   p: number;
@@ -33,7 +34,7 @@ function segments(text: string, ranges: Highlight[]) {
 export function HighlightPassage({ text, highlights, onChange, enabled }: { text: string; highlights: Highlight[]; onChange: (h: Highlight[]) => void; enabled: boolean }) {
   const box = useRef<HTMLDivElement>(null);
   const [pending, setPending] = useState<{ h: Highlight; x: number; y: number } | null>(null);
-  const paragraphs = text.split("\n").filter((l) => l.trim());
+  const blocks = parseBlocks(text);
 
   const onMouseUp = () => {
     if (!enabled) return;
@@ -58,24 +59,28 @@ export function HighlightPassage({ text, highlights, onChange, enabled }: { text
   return (
     <div ref={box} className="relative" onMouseUp={onMouseUp}>
       <div className="passage text-[17px] leading-[1.75] text-[#1a1a1a]">
-        {paragraphs.map((para, pi) => (
-          <p key={pi} data-p={pi}>
-            {segments(para, highlights.filter((h) => h.p === pi)).map((s, si) =>
-              s.on ? (
-                <mark
-                  key={si}
-                  title={t("Click to remove highlight")}
-                  onClick={() => onChange(highlights.filter((h) => !(h.p === pi && h.start < s.start + s.text.length && h.end > s.start)))}
-                  className="cursor-pointer rounded-[2px] bg-[#fde68a] text-inherit"
-                >
-                  {s.text}
-                </mark>
-              ) : (
-                <span key={si}>{s.text}</span>
-              ),
-            )}
-          </p>
-        ))}
+        {blocks.map((b, bi) => {
+          if (b.kind === "table") return <PassageTable key={`t${bi}`} rows={b.rows} />;
+          const pi = b.index;
+          return (
+            <p key={pi} data-p={pi}>
+              {segments(b.text, highlights.filter((h) => h.p === pi)).map((s, si) =>
+                s.on ? (
+                  <mark
+                    key={si}
+                    title={t("Click to remove highlight")}
+                    onClick={() => onChange(highlights.filter((h) => !(h.p === pi && h.start < s.start + s.text.length && h.end > s.start)))}
+                    className="cursor-pointer rounded-[2px] bg-[#fde68a] text-inherit"
+                  >
+                    <Underlined text={s.text} under={b.under} offset={s.start} />
+                  </mark>
+                ) : (
+                  <span key={si}><Underlined text={s.text} under={b.under} offset={s.start} /></span>
+                ),
+              )}
+            </p>
+          );
+        })}
       </div>
       {pending && (
         <div className="absolute z-20 flex -translate-x-1/2 -translate-y-full items-center gap-1 rounded-lg bg-[#1a1a1a] p-1 shadow-lg" style={{ left: pending.x, top: pending.y - 6 }}>

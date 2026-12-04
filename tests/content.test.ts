@@ -136,3 +136,41 @@ describe("grading and scoring", () => {
     expect(() => defineTest({ id: "bad", title: "Bad", rw: { module1: rw, module2Easier: rw, module2Harder: rw.slice(1) }, math: { module1: m, module2Easier: m, module2Harder: m } })).toThrow(/26 questions, expected 27/);
   });
 });
+
+describe("imported practice tests", () => {
+  const byId = Object.fromEntries(PRACTICE_TESTS.map((t) => [t.id, t]));
+  it("registers Practice Tests 2, 2B and 5 with the right module sizes and times", () => {
+    expect(PRACTICE_TESTS.map((t) => t.id)).toEqual(["pt1", "pt2", "pt2b", "pt5"]);
+    for (const id of ["pt2", "pt2b"]) expect(allModulesOf(byId[id]).map((m) => m.questionIds.length)).toEqual([27, 27, 27, 22, 22, 22]);
+    const pt5 = allModulesOf(byId.pt5);
+    expect(pt5.map((m) => m.questionIds.length)).toEqual([33, 27, 33, 27, 22, 27]);
+    expect(pt5.map((m) => m.minutes)).toEqual([39, 32, 39, 43, 35, 43]);
+  });
+  it("every figure referenced by a question exists", async () => {
+    const fs = await import("node:fs");
+    for (const q of QUESTIONS) if (q.image) expect(fs.existsSync(`public/${q.image}`), q.id).toBe(true);
+  });
+  it("keeps the answer keys that were checked by hand", () => {
+    const key = (id: string) => {
+      const q = QUESTION_MAP.get(id)!;
+      return q.type === "mcq" ? "ABCD"[q.answer] : q.answers[0];
+    };
+    expect(key("pt2-m1-05")).toBe("-24");
+    expect(key("pt2-m2h-22")).toBe("-294");
+    expect(key("pt2b-m2h-09")).toBe("2700");
+    expect(key("pt5-m1-21")).toBe("336");
+    expect(key("pt5-m1-27")).toBe("25");
+    expect(key("pt5-m2h-27")).toBe("4176");
+    expect(key("pt5-m2h-19")).toBe("D");
+    expect(key("pt5-rw1-16")).toBe("B");
+    expect(key("pt5-rw2h-14")).toBe("D");
+  });
+  it("underline markers are balanced and tables are well formed", () => {
+    for (const q of QUESTIONS) {
+      const p = q.passage ?? "";
+      expect((p.match(/\[u\]/g) ?? []).length, q.id).toBe((p.match(/\[\/u\]/g) ?? []).length);
+      const rows = p.split("\n").filter((l) => l.startsWith("| "));
+      if (rows.length) for (const r of rows) expect(r.split(" | ").length, q.id).toBe(rows[0].split(" | ").length);
+    }
+  });
+});

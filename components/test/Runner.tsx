@@ -11,7 +11,7 @@ import { useAuth } from "@/lib/data/auth";
 import { useUserData } from "@/lib/data/store";
 import { Button, cn, Logo } from "@/components/ui/ui";
 import { BRAND } from "@/lib/brand";
-import { CB_BLUE, DashedRule, Passage, QuestionView } from "./QuestionView";
+import { CB_BLUE, DashedRule, Figure, Passage, QuestionView } from "./QuestionView";
 import { DesmosCalculator } from "./DesmosCalculator";
 import { HighlightPassage, type Highlight } from "./HighlightPassage";
 import { ReferenceSheet } from "./ReferenceSheet";
@@ -197,7 +197,7 @@ export function Runner({ spec }: { spec: SessionSpec }) {
     spec.kind === "full" || spec.kind === "module"
       ? t("Section {s}, Module {m}: {name}", { s: sectionNo, m: mod.number, name: t(mod.section === "rw" ? "Reading and Writing" : "Math") })
       : displayTitle;
-  const showPassagePane = mod.section === "rw" ? !!q?.passage : calcOpen;
+  const showPassagePane = mod.section === "rw" ? !!(q?.passage || q?.image) : calcOpen;
   const toolBtn = "flex flex-col items-center gap-1 px-3 text-[14px] text-[#1a1a1a] hover:opacity-70";
 
   return (
@@ -300,9 +300,10 @@ export function Runner({ spec }: { spec: SessionSpec }) {
                 >
                   {mod.section === "rw" ? (
                     <div className="px-10 py-10 lg:px-14">
+                      {q.image && <Figure src={q.image} />}
                       <HighlightPassage
                         key={q.id}
-                        text={q.passage!}
+                        text={q.passage ?? ""}
                         enabled
                         highlights={highlights[q.id] ?? []}
                         onChange={(h) => setHighlights((all) => ({ ...all, [q.id]: h }))}
@@ -348,6 +349,7 @@ export function Runner({ spec }: { spec: SessionSpec }) {
             )}
             <div className="scroll-thin h-full min-w-0 flex-1 overflow-y-auto">
               <div className={cn("px-8 py-10 lg:px-14", !showPassagePane && "mx-auto max-w-[820px]")}>
+                {mod.section === "math" && q.image && <Figure src={q.image} />}
                 {mod.section === "math" && q.passage && <div className="mb-6"><Passage text={q.passage} /></div>}
                 <QuestionView
                   q={q}

@@ -1,5 +1,7 @@
 "use client";
 
+import { Figure, Passage } from "@/components/test/QuestionView";
+
 import { Bookmark, BookmarkCheck, CheckCircle2, ChevronDown, Info, XCircle } from "lucide-react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -98,7 +100,8 @@ function ResultsInner() {
                 </button>
                 {isOpen && (
                   <div className="space-y-3 bg-[#fffafa] px-6 py-5 text-[15px] leading-relaxed">
-                    {q.passage && <div className="rounded-xl bg-white p-4 whitespace-pre-line ring-1 ring-line">{q.passage}</div>}
+                    {q.image && <Figure src={q.image} />}
+                    {q.passage && <div className="rounded-xl bg-white p-4 ring-1 ring-line"><Passage text={q.passage} /></div>}
                     <div className="font-semibold whitespace-pre-line">{q.prompt}</div>
                     {q.type === "mcq" && (
                       <ul className="space-y-1">

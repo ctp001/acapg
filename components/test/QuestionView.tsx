@@ -5,6 +5,8 @@ import type { Question } from "@/lib/types";
 import { normaliseGridIn } from "@/lib/content";
 import { t } from "@/lib/i18n";
 import { cn } from "@/components/ui/ui";
+import { PassageTable, Underlined, parseBlocks } from "./rich";
+export { Figure } from "./rich";
 
 const LETTERS = ["A", "B", "C", "D"];
 /** College Board–style accent used inside the test interface */
@@ -13,7 +15,9 @@ export const CB_BLUE = "#324dc7";
 export function Passage({ text }: { text: string }) {
   return (
     <div className="passage text-[17px] leading-[1.75] text-[#1a1a1a]">
-      {text.split("\n").map((line, i) => (line.trim() ? <p key={i}>{line}</p> : null))}
+      {parseBlocks(text).map((b, i) =>
+        b.kind === "table" ? <PassageTable key={i} rows={b.rows} /> : <p key={i}><Underlined text={b.text} under={b.under} /></p>,
+      )}
     </div>
   );
 }
