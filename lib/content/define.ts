@@ -5,8 +5,12 @@ export interface TestInput {
   id: string;
   title: string;
   description?: string;
-  rw: { module1: Question[]; module2Easier: Question[]; module2Harder: Question[] };
-  math: { module1: Question[]; module2Easier: Question[]; module2Harder: Question[] };
+  /**
+   * Leave out module2Easier to make a non-adaptive test: everyone takes the same Module 2
+   * (given as module2Harder), and scores are not capped.
+   */
+  rw: { module1: Question[]; module2Easier?: Question[]; module2Harder: Question[] };
+  math: { module1: Question[]; module2Easier?: Question[]; module2Harder: Question[] };
   /** Share of Module 1 that must be correct to get the harder Module 2 (default 0.6 = 60%) */
   routingThreshold?: number;
   /** Highest section score possible on the easier route (default 650) */
@@ -20,9 +24,9 @@ const SIZE: Record<Section, number> = { rw: 27, math: 22 };
 /** Paper practice books add unscored pretest items (33 R&W / 27 Math per module, 39 / 43 minutes). */
 const BOOK_SIZE: Record<Section, number> = { rw: 33, math: 27 };
 
-function mod(testId: string, section: Section, stage: ModuleStage, qs: Question[]): ModuleDef {
+function mod(testId: string, section: Section, stage: ModuleStage, qs: Question[], adaptive = true): ModuleDef {
   const suffix = stage === "m1" ? "1" : stage === "m2-easier" ? "2e" : "2h";
-  const label = stage === "m1" ? "Module 1" : stage === "m2-easier" ? "Module 2 (Easier)" : "Module 2 (Harder)";
+  const label = stage === "m1" ? "Module 1" : !adaptive ? "Module 2" : stage === "m2-easier" ? "Module 2 (Easier)" : "Module 2 (Harder)";
   return {
     id: `${testId}-${section === "rw" ? "rw" : "m"}${suffix}`,
     title: `${SECTION_NAME[section]} · ${label}`,
@@ -39,7 +43,7 @@ export function defineTest(input: TestInput): { test: PracticeTest; questions: Q
   const problems: string[] = [];
   for (const section of ["rw", "math"] as const) {
     const s = input[section];
-    for (const [k, qs] of Object.entries(s) as [string, Question[]][]) {
+    for (const [k, qs] of Object.entries(s).filter(([, v]) => v) as [string, Question[]][]) {
       if (qs.length !== SIZE[section] && qs.length !== BOOK_SIZE[section])
         problems.push(`${input.id}: ${section}.${k} has ${qs.length} questions, expected ${SIZE[section]} (or ${BOOK_SIZE[section]} for a paper-book test)`);
       for (const q of qs) if (q.section !== section) problems.push(`${input.id}: ${q.id} is a ${q.section} question inside ${section}.${k}`);
@@ -48,18 +52,29 @@ export function defineTest(input: TestInput): { test: PracticeTest; questions: Q
   for (const section of ["rw", "math"] as const)
     if (input[section].module1.length !== input[section].module2Harder.length)
       problems.push(`${input.id}: ${section} Module 1 and Module 2 (Harder) must have the same number of questions`);
+  const adaptive = !!(input.rw.module2Easier && input.math.module2Easier);
+  if (!adaptive && (input.rw.module2Easier || input.math.module2Easier))
+    problems.push(`${input.id}: give module2Easier for both sections, or for neither (non-adaptive test)`);
   if (problems.length) throw new Error(`Invalid test definition:\n${problems.join("\n")}`);
+  const sec = (section: Section) => {
+    const s = input[section];
+    const harder = mod(input.id, section, "m2-harder", s.module2Harder, adaptive);
+    // Non-adaptive: the "easier" route is the same Module 2, so routing never changes what is taken.
+    const easier = adaptive ? mod(input.id, section, "m2-easier", s.module2Easier!) : { ...harder, id: harder.id.replace(/2h$/, "2e"), stage: "m2-easier" as const };
+    return { m1: mod(input.id, section, "m1", s.module1, adaptive), easier, harder };
+  };
   const test: PracticeTest = {
     id: input.id,
     title: input.title,
-    description: input.description ?? "Full-length adaptive digital SAT: Module 2 of each section adapts to your Module 1 performance.",
-    routing: { threshold: input.routingThreshold ?? 0.6, easierCap: input.easierCap ?? 650 },
-    sections: {
-      rw: { m1: mod(input.id, "rw", "m1", input.rw.module1), easier: mod(input.id, "rw", "m2-easier", input.rw.module2Easier), harder: mod(input.id, "rw", "m2-harder", input.rw.module2Harder) },
-      math: { m1: mod(input.id, "math", "m1", input.math.module1), easier: mod(input.id, "math", "m2-easier", input.math.module2Easier), harder: mod(input.id, "math", "m2-harder", input.math.module2Harder) },
-    },
+    description:
+      input.description ??
+      (adaptive
+        ? "Full-length adaptive digital SAT: Module 2 of each section adapts to your Module 1 performance."
+        : "Full-length digital SAT. Everyone takes the same Module 2 in each section."),
+    routing: adaptive ? { threshold: input.routingThreshold ?? 0.6, easierCap: input.easierCap ?? 650 } : { threshold: 0, easierCap: 800 },
+    sections: { rw: sec("rw"), math: sec("math") },
   };
-  const questions = [input.rw, input.math].flatMap((s) => [...s.module1, ...s.module2Easier, ...s.module2Harder]);
+  const questions = [input.rw, input.math].flatMap((s) => [...s.module1, ...(s.module2Easier ?? []), ...s.module2Harder]);
   return { test, questions };
 }
 

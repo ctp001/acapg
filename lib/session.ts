@@ -1,3 +1,4 @@
+import { t as tr } from "./i18n";
 import type { AttemptKind, Domain, ModuleDef, Question } from "./types";
 import { ALL_MODULES, DOMAIN_LABEL, PRACTICE_TESTS, QUESTIONS, QUESTION_MAP } from "./content";
 import { COURSE } from "./content/learn";
@@ -45,7 +46,7 @@ export function resolveSession(params: URLSearchParams, savedIds: string[] = [],
       kind: "full",
       refId: t.id,
       testId: t.id,
-      title: t.title,
+      title: tr(t.title),
       timed: true,
       modules: [rw.m1, routePlaceholder("rw"), math.m1, routePlaceholder("math")],
       routes: {
@@ -57,7 +58,7 @@ export function resolveSession(params: URLSearchParams, savedIds: string[] = [],
   const mod = params.get("module");
   if (mod) {
     const m = ALL_MODULES.find((x) => x.id === mod);
-    return m ? { kind: "module", refId: m.id, title: `${m.testTitle} · ${m.title}`, modules: [m], timed: true } : null;
+    return m ? { kind: "module", refId: m.id, title: `${tr(m.testTitle)} · ${m.title}`, modules: [m], timed: true } : null;
   }
   const set = params.get("set");
   if (set) {

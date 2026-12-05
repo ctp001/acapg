@@ -140,7 +140,11 @@ describe("grading and scoring", () => {
 describe("imported practice tests", () => {
   const byId = Object.fromEntries(PRACTICE_TESTS.map((t) => [t.id, t]));
   it("registers Practice Tests 2, 2B and 5 with the right module sizes and times", () => {
-    expect(PRACTICE_TESTS.map((t) => t.id)).toEqual(["pt1", "pt2", "pt2b", "pt5"]);
+    expect(PRACTICE_TESTS.map((t) => t.id)).toEqual(["pt1", "pt2", "pt2b", "pt5", "usdec"]);
+    const dec = allModulesOf(byId.usdec);
+    expect(dec.map((m) => m.questionIds.length)).toEqual([27, 27, 27, 22, 22, 22]);
+    expect(dec[1].questionIds).toEqual(dec[2].questionIds); // non-adaptive: same Module 2 on both routes
+    expect(byId.usdec.routing).toEqual({ threshold: 0, easierCap: 800 });
     for (const id of ["pt2", "pt2b"]) expect(allModulesOf(byId[id]).map((m) => m.questionIds.length)).toEqual([27, 27, 27, 22, 22, 22]);
     const pt5 = allModulesOf(byId.pt5);
     expect(pt5.map((m) => m.questionIds.length)).toEqual([33, 27, 33, 27, 22, 27]);
@@ -164,6 +168,12 @@ describe("imported practice tests", () => {
     expect(key("pt5-m2h-19")).toBe("D");
     expect(key("pt5-rw1-16")).toBe("B");
     expect(key("pt5-rw2h-14")).toBe("D");
+    // US December: keys corrected from the source file
+    expect(key("usdec-m1-12")).toBe("B"); // 3/252 of 1,260 = 15
+    expect(key("usdec-m2-12")).toBe("C"); // 26 of 40 = 65%
+    expect(key("usdec-m2-20")).toBe("C");
+    expect(key("usdec-m2-22")).toBe("D");
+    expect(key("usdec-rw1-13")).toBe("B"); // "one of their left legs"
   });
   it("underline markers are balanced and tables are well formed", () => {
     for (const q of QUESTIONS) {

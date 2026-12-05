@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { Library } from "lucide-react";
-import { ALL_MODULES, DOMAINS, PRACTICE_TESTS } from "@/lib/content";
+import { LISTED_MODULES, DOMAINS, PRACTICE_TESTS } from "@/lib/content";
 import { COURSE, GUIDES } from "@/lib/content/learn";
 import { VOCAB } from "@/lib/content/vocab";
 import { Card, PageTitle } from "@/components/ui/ui";
@@ -10,8 +10,8 @@ import { t } from "@/lib/i18n";
 
 export default function LibraryPage() {
   const groups = [
-    { title: "Practice tests", items: PRACTICE_TESTS.map((pt) => ({ href: "/sat/practice-tests/", label: pt.title, meta: t("98 questions") })) },
-    { title: "Practice modules", items: ALL_MODULES.map((m) => ({ href: `/test/?module=${m.id}`, label: `${m.testTitle} · ${m.title.split(" · ")[0]} · ${t(m.title.split(" · ")[1])}`, meta: t("{n} min", { n: m.minutes }) })) },
+    { title: "Practice tests", items: PRACTICE_TESTS.map((pt) => ({ href: "/sat/practice-tests/", label: t(pt.title), meta: t("98 questions") })) },
+    { title: "Practice modules", items: LISTED_MODULES.map((m) => ({ href: `/test/?module=${m.id}`, label: `${t(m.testTitle)} · ${m.title.split(" · ")[0]} · ${t(m.title.split(" · ")[1])}`, meta: t("{n} min", { n: m.minutes }) })) },
     { title: "Problem sets", items: DOMAINS.map((d) => ({ href: "/sat/problem-sets/", label: d.label, meta: t(d.section === "rw" ? "Reading & Writing" : "Math") })) },
     { title: "Course units", items: COURSE.map((u) => ({ href: "/sat/course/", label: u.title, meta: t("{n} lessons", { n: u.lessons.length }) })) },
     { title: "Guides", items: GUIDES.map((g) => ({ href: `/sat/guides/#${g.id}`, label: g.title, meta: t("{n} min", { n: g.minutes }) })) },

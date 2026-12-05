@@ -19,22 +19,27 @@ export default function PracticeTestsPage() {
         {PRACTICE_TESTS.map((test) => {
           const mine = done.filter((a) => a.refId === test.id);
           const last = mine.at(-1);
+          const adaptive = test.routing.threshold > 0;
+          const taken = [test.sections.rw.m1, test.sections.rw.harder, test.sections.math.m1, test.sections.math.harder];
+          const minutes = taken.reduce((s, m) => s + m.minutes, 0);
+          const count = taken.reduce((s, m) => s + m.questionIds.length, 0);
+          const modules = adaptive ? allModulesOf(test) : allModulesOf(test).filter((m) => m.stage !== "m2-easier");
           return (
             <Card key={test.id} className="p-6">
               <div className="flex flex-wrap items-start gap-4">
                 <div className="min-w-0">
-                  <div className="flex items-center gap-2"><h2 className="text-[20px] font-bold">{test.title}</h2>{last && <Pill tone="good">{t("Completed {n}×", { n: mine.length })}</Pill>}</div>
+                  <div className="flex items-center gap-2"><h2 className="text-[20px] font-bold">{t(test.title)}</h2>{last && <Pill tone="good">{t("Completed {n}×", { n: mine.length })}</Pill>}</div>
                   <p className="mt-1 text-[15px] text-muted">{t(test.description)}</p>
-                  <div className="mt-3 flex items-center gap-1.5 text-[14px] text-ink-2"><Clock size={15} /> {t("2 h 14 min · 98 questions · adaptive Module 2")}</div>
-                  <p className="mt-2 max-w-2xl text-[13px] text-muted">{t("Answer at least {p}% of Module 1 correctly to get the harder Module 2, which can reach 800. The easier Module 2 tops out around {cap}, as on the real test.", { p: Math.round(test.routing.threshold * 100), cap: test.routing.easierCap })}</p>
+                  <div className="mt-3 flex items-center gap-1.5 text-[14px] text-ink-2"><Clock size={15} /> {t("{h} h {m} min · {n} questions", { h: Math.floor(minutes / 60), m: minutes % 60, n: count })} · {t(adaptive ? "adaptive Module 2" : "same Module 2 for everyone")}</div>
+                  {adaptive && <p className="mt-2 max-w-2xl text-[13px] text-muted">{t("Answer at least {p}% of Module 1 correctly to get the harder Module 2, which can reach 800. The easier Module 2 tops out around {cap}, as on the real test.", { p: Math.round(test.routing.threshold * 100), cap: test.routing.easierCap })}</p>}
                 </div>
                 <div className="ml-auto flex gap-2">
                   {last && <LinkButton variant="secondary" href={`/results/?id=${last.id}`}>{t("Last result: {n}", { n: last.totalScore ?? "—" })}</LinkButton>}
                   <LinkButton href={`/test/?test=${test.id}`}><Play size={15} fill="currentColor" /> {t("Start test")}</LinkButton>
                 </div>
               </div>
-              <div className="mt-5 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-                {allModulesOf(test).map((m) => (
+              <div className={`mt-5 grid gap-2 sm:grid-cols-2 ${adaptive ? "lg:grid-cols-3" : ""}`}>
+                {modules.map((m) => (
                   <Link key={m.id} href={`/test/?module=${m.id}`} className="rounded-xl border border-line p-4 hover:bg-soft">
                     <Pill tone={m.section === "rw" ? "rw" : "math"}>{t(m.section === "rw" ? "Reading & Writing" : "Math")}</Pill>
                     <div className="mt-2 font-semibold">{t(m.title.split(" · ")[1])}</div>

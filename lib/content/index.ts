@@ -14,6 +14,9 @@ export const PRACTICE_TESTS: PracticeTest[] = REGISTERED_TESTS.map((t) => t.test
 
 export const ALL_MODULES = PRACTICE_TESTS.flatMap((t) => allModulesOf(t).map((m) => ({ ...m, testId: t.id, testTitle: t.title })));
 
+/** Modules to list for separate practice: a non-adaptive test's "easier" route is the same Module 2, so it is listed once. */
+export const LISTED_MODULES = ALL_MODULES.filter((m) => !(m.stage === "m2-easier" && PRACTICE_TESTS.find((t) => t.id === m.testId)?.routing.threshold === 0));
+
 export const SECTION_LABEL: Record<Section, string> = { rw: "Reading & Writing", math: "Math" };
 
 export const DOMAINS: { id: Domain; section: Section; label: string; description: string }[] = [
