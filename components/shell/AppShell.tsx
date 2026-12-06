@@ -195,7 +195,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   return (
     <div className="flex h-dvh overflow-hidden">
       {/* Desktop sidebar */}
-      <aside className={cn("hidden shrink-0 flex-col border-r border-line bg-white lg:flex", collapsed ? "w-0 overflow-hidden border-r-0" : "w-[250px]")}>
+      <aside className={cn("hidden shrink-0 flex-col border-r border-line bg-cream lg:flex", collapsed ? "w-0 overflow-hidden border-r-0" : "w-[250px]")}>
         <div className="flex h-[78px] shrink-0 items-center gap-3 px-5">
           <button onClick={() => setCollapsed(true)} className="text-ink-2 hover:text-ink" aria-label={t("Collapse sidebar")}>
             <PanelLeft size={21} strokeWidth={1.7} />
@@ -203,7 +203,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           <Link href="/sat/" className="flex items-center gap-2.5">
             <Logo />
             <span className="leading-tight">
-              <span className="block text-[18px] font-bold">{BRAND.name}</span>
+              <span className="block font-[family-name:var(--font-display)] text-[21px] leading-none font-extrabold text-navy lowercase">{BRAND.name}</span>
               <span className="block text-[11px] font-semibold text-muted">by {BRAND.org}</span>
             </span>
           </Link>
@@ -217,7 +217,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       {mobileOpen && (
         <div className="fixed inset-0 z-50 lg:hidden">
           <div className="absolute inset-0 bg-black/30" onClick={() => setMobileOpen(false)} />
-          <aside className="absolute inset-y-0 left-0 flex w-[280px] flex-col bg-white">
+          <aside className="absolute inset-y-0 left-0 flex w-[280px] flex-col bg-cream">
             <div className="flex h-16 items-center gap-2.5 px-5"><Logo /><span className="text-[18px] font-bold">{BRAND.name}</span></div>
             <div className="min-h-0 flex-1"><Sidebar onNavigate={() => setMobileOpen(false)} /></div>
           </aside>

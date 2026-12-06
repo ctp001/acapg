@@ -24,8 +24,8 @@ export default function SignupPage() {
 
   if (sent) {
     return (
-      <AuthLayout title={t("Check your email")} subtitle={t("We sent a confirmation link to {email}.", { email })} footer={<Link href="/login/" className="font-medium text-[#e11d48] hover:underline">{t("Back to log in")}</Link>}>
-        <div className="flex items-center gap-3 rounded-2xl bg-[#f5f5f7] p-4 text-[14px] text-[#424245]"><MailCheck className="shrink-0 text-[#e11d48]" /> {t("Open the link in that email to activate your account, then log in.")}</div>
+      <AuthLayout title={t("Check your email")} subtitle={t("We sent a confirmation link to {email}.", { email })} footer={<Link href="/login/" className="font-bold text-navy hover:underline">{t("Back to log in")}</Link>}>
+        <div className="flex items-center gap-3 rounded-2xl border-2 border-[#e6ddd2] bg-white p-4 text-[15px] text-ink-2"><MailCheck className="shrink-0 text-navy" /> {t("Open the link in that email to activate your account, then log in.")}</div>
       </AuthLayout>
     );
   }
@@ -34,7 +34,7 @@ export default function SignupPage() {
     <AuthLayout
       title={t("Create your account")}
       subtitle={t("Free practice tests, problem sets and progress tracking.")}
-      footer={<>{t("Already have an account?")} <Link href="/login/" className="font-medium text-[#e11d48] hover:underline">{t("Log in")}</Link></>}
+      footer={<>{t("Already have an account?")} <Link href="/login/" className="font-bold text-navy hover:underline">{t("Log in")}</Link></>}
     >
       <form
         className="space-y-3.5"

@@ -1,27 +1,20 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useId, useState, type ReactNode } from "react";
-import { ArrowDownRight, Eye, EyeOff } from "lucide-react";
+import { ArrowRight, Eye, EyeOff } from "lucide-react";
 import { BRAND } from "@/lib/brand";
 import { useAuth } from "@/lib/data/auth";
 import { Logo } from "@/components/ui/ui";
 import { LanguageSwitch, t } from "@/lib/i18n";
-import { TiltCard } from "./Iridescent";
-import { DreamScene } from "./DreamScene";
-import "@fontsource/be-vietnam-pro/300.css";
-import "@fontsource/be-vietnam-pro/400.css";
-import "@fontsource/be-vietnam-pro/500.css";
-import "@fontsource/cormorant-garamond/300-italic.css";
-import "@fontsource/cormorant-garamond/400-italic.css";
+import { SnowBand, SummitArt } from "./SummitArt";
 
-/* Editorial auth screens: a soft 3D set behind, an italic serif + grotesk headline, one frosted card. */
+/* Auth screens in a friendly, chunky style: cream page, big two-tone headline,
+   pressable 3D buttons, and a summit illustration on the right. */
 
-const SANS = '"Be Vietnam Pro", system-ui, sans-serif';
-const SERIF = '"Cormorant Garamond", "Times New Roman", serif';
-
-/** Splits a title into an italic serif part and a plain grotesk part: "Welcome back" → ["Welcome", "back"]. */
-function splitHero(title: string): [string, string] {
+/** "Welcome back" → ["Welcome", "back"]: the second half is set in red. */
+function splitTitle(title: string): [string, string] {
   const w = title.split(" ");
   const k = Math.ceil(w.length / 2);
   return [w.slice(0, k).join(" "), w.slice(k).join(" ")];
@@ -29,59 +22,56 @@ function splitHero(title: string): [string, string] {
 
 export function AuthLayout({ title, subtitle, children, footer }: { title: string; subtitle: string; children: ReactNode; footer: ReactNode }) {
   const { demo } = useAuth();
-  const [lead, rest] = splitHero(title);
+  const path = usePathname() ?? "";
+  const onLogin = path.includes("/login");
+  const [lead, rest] = splitTitle(title);
   return (
-    <div className="relative min-h-dvh overflow-hidden text-[#21171c]" style={{ fontFamily: SANS }}>
-      <DreamScene />
-
-      <header className="relative z-10">
-        <div className="mx-auto flex h-16 max-w-[1280px] items-center justify-between px-6">
+    <div className="relative min-h-dvh overflow-hidden bg-cream text-ink">
+      <header className="relative z-10 border-b border-[#efe8dc]">
+        <div className="mx-auto flex h-[76px] max-w-[1240px] items-center justify-between px-6">
           <Link href="/" className="flex items-center gap-2.5">
-            <Logo size={26} />
-            <span className="text-[19px] font-light tracking-[-0.03em]">{BRAND.name.toLowerCase()}</span>
-            <span className="text-[17px] italic opacity-70" style={{ fontFamily: SERIF }}>by {BRAND.org}</span>
+            <Logo size={34} />
+            <span className="font-[family-name:var(--font-display)] text-[28px] leading-none font-extrabold text-navy lowercase">{BRAND.name}</span>
           </Link>
-          <div className="rounded-full bg-white/50 backdrop-blur-md"><LanguageSwitch /></div>
+          <div className="flex items-center gap-4">
+            <LanguageSwitch />
+            <Link href={onLogin ? "/signup/" : "/login/"} className="btn-3d hidden h-11 items-center rounded-2xl bg-navy px-5 font-[family-name:var(--font-display)] text-[17px] font-bold text-white sm:inline-flex">
+              {onLogin ? t("Sign up") : t("Log in")}
+            </Link>
+          </div>
         </div>
       </header>
 
-      <main className="relative z-10 mx-auto grid min-h-[calc(100dvh-64px-56px)] max-w-[1280px] items-center gap-10 px-6 py-8 lg:grid-cols-[1fr_430px] lg:gap-16">
-        <div className="auth-rise text-center lg:text-left">
-          <div className="text-[11px] font-medium tracking-[0.22em] text-[#21171c]/70 uppercase">{BRAND.name} · Digital SAT Prep</div>
-          <h1 className="mt-4 leading-[0.92]">
-            <span className="block text-[clamp(52px,8vw,118px)] font-light tracking-[-0.02em] italic" style={{ fontFamily: SERIF }}>{lead}</span>
-            <span className="block text-[clamp(46px,7vw,104px)] font-medium tracking-[-0.055em]">{rest}</span>
+      <main className="relative z-10 mx-auto flex max-w-[1240px] items-center px-6 pt-10 pb-36 lg:min-h-[calc(100dvh-76px)] lg:pt-12">
+        <section className="auth-rise max-w-[560px]">
+          <h1 className="text-[clamp(46px,6.2vw,88px)] leading-[0.98]">
+            <span>{lead} </span><span className="text-navy">{rest}</span>
           </h1>
-          <p className="mx-auto mt-5 max-w-[380px] text-[16px] leading-relaxed font-light text-[#21171c]/75 lg:mx-0">{t(subtitle)}</p>
-        </div>
-
-        <section className="auth-rise mx-auto w-full max-w-[430px] [animation-delay:120ms]">
-          <TiltCard>
-            <div className="rounded-[28.5px] bg-white/60 p-7 shadow-[0_30px_80px_-24px_rgba(90,30,60,0.45)] backdrop-blur-2xl backdrop-saturate-150 sm:p-9">
-              {demo && (
-                <div className="mb-6 rounded-2xl bg-[#fff7ed]/90 px-4 py-3 text-[13px] leading-relaxed text-[#9a3412]">
-                  {t("Demo mode — accounts are saved only in this browser. Connect Supabase for real accounts.")}
-                </div>
-              )}
-              {children}
+          <p className="mt-5 text-[clamp(18px,1.6vw,22px)] leading-snug text-muted">{t(subtitle)}</p>
+          {demo && (
+            <div className="mt-6 max-w-[440px] rounded-2xl border-2 border-[#f6dfb5] bg-[#fff6e5] px-4 py-3 text-[14px] leading-relaxed text-[#8a5a0b]">
+              {t("Demo mode — accounts are saved only in this browser. Connect Supabase for real accounts.")}
             </div>
-          </TiltCard>
-          <div className="mt-5 text-center text-[14px] text-[#21171c]/80">{footer}</div>
+          )}
+          <div className="mt-8 max-w-[440px]">{children}</div>
+          <div className="mt-6 text-[16px] text-muted">{footer}</div>
         </section>
+
       </main>
 
-      <footer className="relative z-10 mx-auto flex h-14 max-w-[1280px] items-center justify-between gap-4 px-6 text-[12px] text-[#21171c]/70">
-        <nav className="flex gap-5 whitespace-nowrap">
-          <Link href="/privacy/" className="hover:text-[#21171c]">{t("Privacy Policy")}</Link>
-          <Link href="/terms/" className="hover:text-[#21171c]">{t("Terms of Service")}</Link>
-        </nav>
-        <span className="whitespace-nowrap">©{new Date().getFullYear()} {BRAND.org}</span>
-      </footer>
+
+      <SummitArt className="pointer-events-none absolute right-[3%] bottom-[56px] hidden w-[min(44vw,600px)] lg:block xl:right-[6%]" />
+      <SnowBand className="pointer-events-none absolute inset-x-0 bottom-0 h-[110px] w-full" />
+      <nav className="absolute inset-x-0 bottom-4 z-10 flex justify-center gap-5 text-[13px] text-muted">
+        <span>© {new Date().getFullYear()} {BRAND.org}</span>
+        <Link href="/privacy/" className="hover:text-ink">{t("Privacy Policy")}</Link>
+        <Link href="/terms/" className="hover:text-ink">{t("Terms of Service")}</Link>
+      </nav>
     </div>
   );
 }
 
-/** Floating-label field in the style of Apple ID forms. */
+/** Floating-label field: thick rounded border, red focus ring. */
 export function Field({ label, type = "text", value, onChange, autoComplete, placeholder }: { label: string; type?: string; value: string; onChange: (v: string) => void; autoComplete?: string; placeholder?: string }) {
   const id = useId();
   const [show, setShow] = useState(false);
@@ -97,12 +87,12 @@ export function Field({ label, type = "text", value, onChange, autoComplete, pla
           autoComplete={autoComplete}
           placeholder=" "
           required
-          className="peer h-[56px] w-full rounded-2xl border border-white/70 bg-white/80 px-4 pt-5 pb-1.5 text-[17px] text-[#1d1d1f] transition-[border-color,box-shadow] outline-none focus:border-[#21171c]/40 focus:bg-white focus:ring-4 focus:ring-white/60"
+          className="peer h-[58px] w-full rounded-2xl border-2 border-[#e6ddd2] bg-white px-4 pt-5 pb-1.5 text-[17px] text-ink transition-[border-color,box-shadow] outline-none focus:border-navy focus:ring-4 focus:ring-navy/15"
           style={isPassword ? { paddingRight: 48 } : undefined}
         />
         <label
           htmlFor={id}
-          className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-[17px] text-[#86868b] transition-all duration-150 peer-focus:top-[15px] peer-focus:text-[12px] peer-[:not(:placeholder-shown)]:top-[15px] peer-[:not(:placeholder-shown)]:text-[12px]"
+          className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-[17px] text-muted transition-all duration-150 peer-focus:top-[15px] peer-focus:text-[12px] peer-[:not(:placeholder-shown)]:top-[15px] peer-[:not(:placeholder-shown)]:text-[12px]"
         >
           {t(label)}
         </label>
@@ -111,13 +101,13 @@ export function Field({ label, type = "text", value, onChange, autoComplete, pla
             type="button"
             onClick={() => setShow((s) => !s)}
             aria-label={show ? t("Hide password") : t("Show password")}
-            className="absolute top-1/2 right-3 -translate-y-1/2 rounded-full p-1.5 text-[#86868b] hover:bg-black/[0.04] hover:text-[#1d1d1f]"
+            className="absolute top-1/2 right-3 -translate-y-1/2 rounded-full p-1.5 text-muted hover:bg-black/[0.04] hover:text-ink"
           >
             {show ? <EyeOff size={18} /> : <Eye size={18} />}
           </button>
         )}
       </div>
-      {placeholder && <p className="mt-1.5 px-1 text-[12px] text-[#86868b]">{t(placeholder)}</p>}
+      {placeholder && <p className="mt-1.5 px-1 text-[12px] text-muted">{t(placeholder)}</p>}
     </div>
   );
 }
@@ -128,7 +118,7 @@ export function GoogleButton({ onClick, disabled }: { onClick: () => void; disab
       type="button"
       onClick={onClick}
       disabled={disabled}
-      className="flex h-12 w-full items-center justify-center gap-3 rounded-full border border-white/70 bg-white/80 text-[15px] font-medium text-[#1d1d1f] transition-colors hover:bg-white disabled:opacity-50"
+      className="btn-3d btn-3d-light flex h-14 w-full items-center justify-center gap-3 rounded-2xl border-2 border-[#e6ddd2] bg-white text-[16px] font-bold text-ink disabled:opacity-50"
     >
       <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden>
         <path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z" />
@@ -144,10 +134,10 @@ export function GoogleButton({ onClick, disabled }: { onClick: () => void; disab
 /** "or" divider between Google and email sign-in. */
 export function OrDivider() {
   return (
-    <div className="flex items-center gap-4 py-1 text-[13px] text-[#86868b]">
-      <span className="h-px flex-1 bg-[#e5e5ea]" />
+    <div className="flex items-center gap-4 py-1 text-[14px] font-semibold text-muted">
+      <span className="h-0.5 flex-1 rounded bg-[#efe8dc]" />
       {t("or")}
-      <span className="h-px flex-1 bg-[#e5e5ea]" />
+      <span className="h-0.5 flex-1 rounded bg-[#efe8dc]" />
     </div>
   );
 }
@@ -158,16 +148,16 @@ export function AuthSubmit({ busy, children }: { busy?: boolean; children: React
     <button
       type="submit"
       disabled={busy}
-      className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#21171c] text-[15px] font-medium text-white transition-[background-color,transform] hover:bg-[#3a2a31] active:scale-[0.99] disabled:opacity-60"
+      className="btn-3d mt-2 flex h-14 w-full items-center justify-center gap-2 rounded-2xl bg-navy font-[family-name:var(--font-display)] text-[22px] font-extrabold tracking-wide text-white uppercase disabled:opacity-60"
     >
       {busy && <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white" />}
       {children}
-      {!busy && <ArrowDownRight size={16} />}
+      {!busy && <ArrowRight size={20} strokeWidth={3} />}
     </button>
   );
 }
 
 export function FormError({ message }: { message: string | null }) {
   if (!message) return null;
-  return <div className="rounded-2xl bg-[#fff1f2] px-4 py-3 text-[14px] text-[#be123c]" role="alert">{t(message)}</div>;
+  return <div className="rounded-2xl border-2 border-navy/20 bg-[#fff1f2] px-4 py-3 text-[14px] font-semibold text-navy-2" role="alert">{t(message)}</div>;
 }

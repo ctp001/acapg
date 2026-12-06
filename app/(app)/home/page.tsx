@@ -29,7 +29,7 @@ export default function HomePage() {
             </Link>
           )}
         </Card>
-        <Card className="bg-navy p-6 text-white">
+        <Card className="border-navy !bg-navy p-6 text-white">
           <div className="text-[14px] font-semibold text-white/80">{t("Latest estimated score")}</div>
           <div className="mt-3 text-[44px] font-bold">{latest?.totalScore ?? "—"}</div>
           <div className="text-[14px] text-white/70">{latest ? latest.title : t("Take a full test to see your score")}</div>

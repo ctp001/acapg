@@ -16,7 +16,7 @@ export default function ForgotPage() {
     <AuthLayout
       title={t("Reset your password")}
       subtitle={done ? t("If an account exists for {email}, a reset link is on its way.", { email }) : "Enter your email and we’ll send you a reset link."}
-      footer={<Link href="/login/" className="font-medium text-[#e11d48] hover:underline">{t("Back to log in")}</Link>}
+      footer={<Link href="/login/" className="font-bold text-navy hover:underline">{t("Back to log in")}</Link>}
     >
       {!done && (
         <form

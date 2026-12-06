@@ -25,7 +25,7 @@ function LoginForm() {
     <AuthLayout
       title={t("Welcome back")}
       subtitle={t("Log in to continue your SAT prep.")}
-      footer={<>{t("New here?")} <Link href="/signup/" className="font-medium text-[#e11d48] hover:underline">{t("Create an account")}</Link></>}
+      footer={<>{t("New here?")} <Link href="/signup/" className="font-bold text-navy hover:underline">{t("Create an account")}</Link></>}
     >
       <form
         className="space-y-3.5"
@@ -51,7 +51,7 @@ function LoginForm() {
         <Field label={t("Email")} type="email" value={email} onChange={setEmail} autoComplete="email" />
         <Field label={t("Password")} type="password" value={password} onChange={setPassword} autoComplete="current-password" />
         <div className="flex justify-end">
-          <Link href="/forgot/" className="text-[14px] text-[#e11d48] hover:underline">{t("Forgot password?")}</Link>
+          <Link href="/forgot/" className="text-[15px] font-bold text-navy hover:underline">{t("Forgot password?")}</Link>
         </div>
         <FormError message={error} />
         <AuthSubmit busy={busy}>{busy ? t("Logging in…") : t("Log in")}</AuthSubmit>

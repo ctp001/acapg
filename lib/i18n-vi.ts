@@ -438,4 +438,5 @@ export const VI: Record<string, string> = {
   "Print / Save as PDF": "In / Lưu PDF",
   "Name": "Họ tên",
   "Date": "Ngày",
+  "Sign up": "Đăng ký",
 };
