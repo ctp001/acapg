@@ -7,6 +7,7 @@ import { BRAND } from "@/lib/brand";
 import { useAuth } from "@/lib/data/auth";
 import { Logo } from "@/components/ui/ui";
 import { LanguageSwitch, t } from "@/lib/i18n";
+import { IridescentBackdrop, TiltCard } from "./Iridescent";
 
 /* Apple-style auth screens: system typography, generous whitespace, one calm card, pill buttons. */
 
@@ -20,10 +21,11 @@ export function AuthLayout({ title, subtitle, children, footer }: { title: strin
       <div aria-hidden className="pointer-events-none absolute inset-0">
         <div className="absolute -top-40 left-1/2 h-[620px] w-[1100px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(225,29,72,0.16),transparent)] blur-2xl" />
         <div className="absolute -bottom-48 -left-24 h-[480px] w-[620px] rounded-full bg-[radial-gradient(closest-side,rgba(249,115,22,0.10),transparent)] blur-2xl" />
+        <IridescentBackdrop />
       </div>
 
       {/* top bar */}
-      <header className="sticky top-0 z-10 border-b border-black/[0.06] bg-[#f5f5f7]/75 backdrop-blur-xl">
+      <header className="sticky top-0 z-10 border-b border-black/[0.06] bg-white/40 backdrop-blur-xl">
         <div className="mx-auto flex h-12 max-w-[1120px] items-center justify-between px-5">
           <Link href="/" className="flex items-center gap-2">
             <Logo size={24} />
@@ -37,8 +39,9 @@ export function AuthLayout({ title, subtitle, children, footer }: { title: strin
       <main className="relative mx-auto flex min-h-[calc(100dvh-48px)] max-w-[1120px] items-center justify-center px-5 py-12">
         {/* card */}
         <section className="auth-rise mx-auto w-full max-w-[440px] ">
-          <div className="rounded-[28px] bg-white/90 p-8 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_24px_64px_-16px_rgba(0,0,0,0.12)] ring-1 ring-black/[0.05] backdrop-blur sm:p-10">
-            <div className="mb-7 flex justify-center"><Logo size={48} /></div>
+          <TiltCard>
+          <div className="rounded-[28.5px] bg-white/75 p-8 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_30px_80px_-20px_rgba(120,10,40,0.35)] backdrop-blur-2xl backdrop-saturate-150 sm:p-10">
+            <div className="mb-7 flex justify-center"><span className="iri-logo relative overflow-hidden rounded-[12px] shadow-[0_10px_24px_-8px_rgba(185,28,44,0.55)]"><Logo size={52} /></span></div>
             <h1 className="text-center text-[30px] leading-tight font-semibold tracking-[-0.02em]">{t(title)}</h1>
             <p className="mx-auto mt-2 max-w-[320px] text-center text-[15px] leading-snug text-[#6e6e73]">{t(subtitle)}</p>
             {demo && (
@@ -48,8 +51,9 @@ export function AuthLayout({ title, subtitle, children, footer }: { title: strin
             )}
             <div className="mt-8">{children}</div>
           </div>
-          <div className="mt-6 text-center text-[14px] text-[#6e6e73]">{footer}</div>
-          <nav className="mt-10 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[12px] whitespace-nowrap text-[#86868b]">
+          </TiltCard>
+          <div className="mt-6 text-center text-[14px] text-[#3a3a3c]">{footer}</div>
+          <nav className="mt-10 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[12px] whitespace-nowrap text-[#55555a]">
             <span>© {new Date().getFullYear()} {BRAND.org}</span>
             <Link href="/privacy/" className="hover:text-[#1d1d1f]">{t("Privacy Policy")}</Link>
             <Link href="/terms/" className="hover:text-[#1d1d1f]">{t("Terms of Service")}</Link>
