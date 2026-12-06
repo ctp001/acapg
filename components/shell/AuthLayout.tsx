@@ -2,64 +2,81 @@
 
 import Link from "next/link";
 import { useId, useState, type ReactNode } from "react";
-import { Eye, EyeOff } from "lucide-react";
+import { ArrowDownRight, Eye, EyeOff } from "lucide-react";
 import { BRAND } from "@/lib/brand";
 import { useAuth } from "@/lib/data/auth";
 import { Logo } from "@/components/ui/ui";
 import { LanguageSwitch, t } from "@/lib/i18n";
-import { IridescentBackdrop, TiltCard } from "./Iridescent";
+import { TiltCard } from "./Iridescent";
+import { DreamScene } from "./DreamScene";
+import "@fontsource/be-vietnam-pro/300.css";
+import "@fontsource/be-vietnam-pro/400.css";
+import "@fontsource/be-vietnam-pro/500.css";
+import "@fontsource/cormorant-garamond/300-italic.css";
+import "@fontsource/cormorant-garamond/400-italic.css";
 
-/* Apple-style auth screens: system typography, generous whitespace, one calm card, pill buttons. */
+/* Editorial auth screens: a soft 3D set behind, an italic serif + grotesk headline, one frosted card. */
 
-const SYSTEM_FONT = '-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Segoe UI", system-ui, sans-serif';
+const SANS = '"Be Vietnam Pro", system-ui, sans-serif';
+const SERIF = '"Cormorant Garamond", "Times New Roman", serif';
+
+/** Splits a title into an italic serif part and a plain grotesk part: "Welcome back" → ["Welcome", "back"]. */
+function splitHero(title: string): [string, string] {
+  const w = title.split(" ");
+  const k = Math.ceil(w.length / 2);
+  return [w.slice(0, k).join(" "), w.slice(k).join(" ")];
+}
 
 export function AuthLayout({ title, subtitle, children, footer }: { title: string; subtitle: string; children: ReactNode; footer: ReactNode }) {
   const { demo } = useAuth();
+  const [lead, rest] = splitHero(title);
   return (
-    <div className="relative min-h-dvh overflow-hidden bg-[#f5f5f7] text-[#1d1d1f]" style={{ fontFamily: SYSTEM_FONT }}>
-      {/* soft brand glow */}
-      <div aria-hidden className="pointer-events-none absolute inset-0">
-        <div className="absolute -top-40 left-1/2 h-[620px] w-[1100px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(225,29,72,0.16),transparent)] blur-2xl" />
-        <div className="absolute -bottom-48 -left-24 h-[480px] w-[620px] rounded-full bg-[radial-gradient(closest-side,rgba(249,115,22,0.10),transparent)] blur-2xl" />
-        <IridescentBackdrop />
-      </div>
+    <div className="relative min-h-dvh overflow-hidden text-[#21171c]" style={{ fontFamily: SANS }}>
+      <DreamScene />
 
-      {/* top bar */}
-      <header className="sticky top-0 z-10 border-b border-black/[0.06] bg-white/40 backdrop-blur-xl">
-        <div className="mx-auto flex h-12 max-w-[1120px] items-center justify-between px-5">
-          <Link href="/" className="flex items-center gap-2">
-            <Logo size={24} />
-            <span className="text-[15px] font-semibold tracking-tight">{BRAND.name}</span>
-            <span className="text-[12px] text-[#86868b]">by {BRAND.org}</span>
+      <header className="relative z-10">
+        <div className="mx-auto flex h-16 max-w-[1280px] items-center justify-between px-6">
+          <Link href="/" className="flex items-center gap-2.5">
+            <Logo size={26} />
+            <span className="text-[19px] font-light tracking-[-0.03em]">{BRAND.name.toLowerCase()}</span>
+            <span className="text-[17px] italic opacity-70" style={{ fontFamily: SERIF }}>by {BRAND.org}</span>
           </Link>
-          <LanguageSwitch />
+          <div className="rounded-full bg-white/50 backdrop-blur-md"><LanguageSwitch /></div>
         </div>
       </header>
 
-      <main className="relative mx-auto flex min-h-[calc(100dvh-48px)] max-w-[1120px] items-center justify-center px-5 py-12">
-        {/* card */}
-        <section className="auth-rise mx-auto w-full max-w-[440px] ">
+      <main className="relative z-10 mx-auto grid min-h-[calc(100dvh-64px-56px)] max-w-[1280px] items-center gap-10 px-6 py-8 lg:grid-cols-[1fr_430px] lg:gap-16">
+        <div className="auth-rise text-center lg:text-left">
+          <div className="text-[11px] font-medium tracking-[0.22em] text-[#21171c]/70 uppercase">{BRAND.name} · Digital SAT Prep</div>
+          <h1 className="mt-4 leading-[0.92]">
+            <span className="block text-[clamp(52px,8vw,118px)] font-light tracking-[-0.02em] italic" style={{ fontFamily: SERIF }}>{lead}</span>
+            <span className="block text-[clamp(46px,7vw,104px)] font-medium tracking-[-0.055em]">{rest}</span>
+          </h1>
+          <p className="mx-auto mt-5 max-w-[380px] text-[16px] leading-relaxed font-light text-[#21171c]/75 lg:mx-0">{t(subtitle)}</p>
+        </div>
+
+        <section className="auth-rise mx-auto w-full max-w-[430px] [animation-delay:120ms]">
           <TiltCard>
-          <div className="rounded-[28.5px] bg-white/75 p-8 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_30px_80px_-20px_rgba(120,10,40,0.35)] backdrop-blur-2xl backdrop-saturate-150 sm:p-10">
-            <div className="mb-7 flex justify-center"><span className="iri-logo relative overflow-hidden rounded-[12px] shadow-[0_10px_24px_-8px_rgba(185,28,44,0.55)]"><Logo size={52} /></span></div>
-            <h1 className="text-center text-[30px] leading-tight font-semibold tracking-[-0.02em]">{t(title)}</h1>
-            <p className="mx-auto mt-2 max-w-[320px] text-center text-[15px] leading-snug text-[#6e6e73]">{t(subtitle)}</p>
-            {demo && (
-              <div className="mt-6 rounded-2xl bg-[#fff7ed] px-4 py-3 text-[13px] leading-relaxed text-[#9a3412]">
-                {t("Demo mode — accounts are saved only in this browser. Connect Supabase for real accounts.")}
-              </div>
-            )}
-            <div className="mt-8">{children}</div>
-          </div>
+            <div className="rounded-[28.5px] bg-white/60 p-7 shadow-[0_30px_80px_-24px_rgba(90,30,60,0.45)] backdrop-blur-2xl backdrop-saturate-150 sm:p-9">
+              {demo && (
+                <div className="mb-6 rounded-2xl bg-[#fff7ed]/90 px-4 py-3 text-[13px] leading-relaxed text-[#9a3412]">
+                  {t("Demo mode — accounts are saved only in this browser. Connect Supabase for real accounts.")}
+                </div>
+              )}
+              {children}
+            </div>
           </TiltCard>
-          <div className="mt-6 text-center text-[14px] text-[#3a3a3c]">{footer}</div>
-          <nav className="mt-10 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[12px] whitespace-nowrap text-[#55555a]">
-            <span>© {new Date().getFullYear()} {BRAND.org}</span>
-            <Link href="/privacy/" className="hover:text-[#1d1d1f]">{t("Privacy Policy")}</Link>
-            <Link href="/terms/" className="hover:text-[#1d1d1f]">{t("Terms of Service")}</Link>
-          </nav>
+          <div className="mt-5 text-center text-[14px] text-[#21171c]/80">{footer}</div>
         </section>
       </main>
+
+      <footer className="relative z-10 mx-auto flex h-14 max-w-[1280px] items-center justify-between gap-4 px-6 text-[12px] text-[#21171c]/70">
+        <nav className="flex gap-5 whitespace-nowrap">
+          <Link href="/privacy/" className="hover:text-[#21171c]">{t("Privacy Policy")}</Link>
+          <Link href="/terms/" className="hover:text-[#21171c]">{t("Terms of Service")}</Link>
+        </nav>
+        <span className="whitespace-nowrap">©{new Date().getFullYear()} {BRAND.org}</span>
+      </footer>
     </div>
   );
 }
@@ -80,7 +97,7 @@ export function Field({ label, type = "text", value, onChange, autoComplete, pla
           autoComplete={autoComplete}
           placeholder=" "
           required
-          className="peer h-[56px] w-full rounded-2xl border border-[#d2d2d7] bg-white px-4 pt-5 pb-1.5 text-[17px] text-[#1d1d1f] transition-[border-color,box-shadow] outline-none focus:border-[#e11d48] focus:ring-4 focus:ring-[#e11d48]/12"
+          className="peer h-[56px] w-full rounded-2xl border border-white/70 bg-white/80 px-4 pt-5 pb-1.5 text-[17px] text-[#1d1d1f] transition-[border-color,box-shadow] outline-none focus:border-[#21171c]/40 focus:bg-white focus:ring-4 focus:ring-white/60"
           style={isPassword ? { paddingRight: 48 } : undefined}
         />
         <label
@@ -111,7 +128,7 @@ export function GoogleButton({ onClick, disabled }: { onClick: () => void; disab
       type="button"
       onClick={onClick}
       disabled={disabled}
-      className="flex h-12 w-full items-center justify-center gap-3 rounded-full border border-[#d2d2d7] bg-white text-[15px] font-medium text-[#1d1d1f] transition-colors hover:bg-[#f5f5f7] disabled:opacity-50"
+      className="flex h-12 w-full items-center justify-center gap-3 rounded-full border border-white/70 bg-white/80 text-[15px] font-medium text-[#1d1d1f] transition-colors hover:bg-white disabled:opacity-50"
     >
       <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden>
         <path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z" />
@@ -141,10 +158,11 @@ export function AuthSubmit({ busy, children }: { busy?: boolean; children: React
     <button
       type="submit"
       disabled={busy}
-      className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#e11d48] text-[16px] font-medium text-white transition-[background-color,transform] hover:bg-[#be123c] active:scale-[0.99] disabled:opacity-60"
+      className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#21171c] text-[15px] font-medium text-white transition-[background-color,transform] hover:bg-[#3a2a31] active:scale-[0.99] disabled:opacity-60"
     >
       {busy && <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white" />}
       {children}
+      {!busy && <ArrowDownRight size={16} />}
     </button>
   );
 }
