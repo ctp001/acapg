@@ -392,4 +392,9 @@ export const VI: Record<string, string> = {
   "{h} h {m} min · {n} questions": "{h} giờ {m} phút · {n} câu",
   "adaptive Module 2": "Module 2 thích ứng",
   "same Module 2 for everyone": "cùng một Module 2 cho mọi người",
+  "Choose where you are applying to get the matching checklist.": "Chọn nơi bạn nộp hồ sơ để xem danh sách việc cần làm phù hợp.",
+  "steps done": "bước đã xong",
+  "Key dates for autumn 2027 entry": "Mốc thời gian cho kỳ nhập học mùa thu 2027",
+  "Each university can set its own dates. Always confirm on its admissions website.": "Mỗi trường có thể có hạn riêng. Luôn kiểm tra lại trên website tuyển sinh của trường.",
+  "Official websites:": "Website chính thức:",
 };
