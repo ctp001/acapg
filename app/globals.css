@@ -1,11 +1,15 @@
 @import "tailwindcss";
-@import "@fontsource-variable/nunito";
+@import "@fontsource/be-vietnam-pro/400.css";
+@import "@fontsource/be-vietnam-pro/500.css";
+@import "@fontsource/be-vietnam-pro/600.css";
+@import "@fontsource/be-vietnam-pro/700.css";
+@import "@fontsource/be-vietnam-pro/800.css";
 @import "@fontsource/baloo-2/700.css";
 @import "@fontsource/baloo-2/800.css";
 
 @theme {
-  --font-sans: "Nunito Variable", "Nunito", ui-rounded, system-ui, sans-serif;
-  --font-display: "Baloo 2", "Nunito Variable", ui-rounded, system-ui, sans-serif;
+  --font-sans: "Be Vietnam Pro", system-ui, sans-serif;
+  --font-display: "Baloo 2", "Be Vietnam Pro", system-ui, sans-serif;
   --color-cream: #fffcf6;
   --color-ink: #1d1418;
   --color-ink-2: #574549;
@@ -66,7 +70,8 @@ body {
 @media (prefers-reduced-motion: reduce) { .summit-cloud, .summit-flag { animation: none; } }
 
 /* crackd-style chunky type and "pressable" 3D buttons */
-h1, h2 { font-family: var(--font-display); font-weight: 800; letter-spacing: -0.01em; }
+h1, h2 { font-weight: 700; letter-spacing: -0.025em; }
+.font-display { font-family: var(--font-display); font-weight: 800; letter-spacing: -0.01em; }
 .btn-3d { box-shadow: 0 5px 0 var(--btn-edge, #b8182b); transition: transform .08s ease, box-shadow .08s ease, filter .15s; }
 .btn-3d:hover { filter: brightness(1.05); }
 .btn-3d:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--btn-edge, #b8182b); }

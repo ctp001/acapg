@@ -169,6 +169,8 @@ function TopTabs() {
   );
 }
 
+const PAGE_TITLES: Record<string, string> = { "/home/": "Home", "/library/": "Library", "/college-admissions/": "College admissions", "/account/": "Account", "/results/": "Results" };
+
 export function AppShell({ children }: { children: ReactNode }) {
   const { loading, profile, demo } = useAuth();
   const load = useUserData((s) => s.load);
@@ -235,7 +237,7 @@ export function AppShell({ children }: { children: ReactNode }) {
               <PanelLeft size={21} strokeWidth={1.7} />
             </button>
           )}
-          <div className="min-w-0 flex-1">{isSat ? <TopTabs /> : <div className="h-[78px] border-b border-line" />}</div>
+          <div className="min-w-0 flex-1">{isSat ? <TopTabs /> : <div className="flex h-[78px] items-center border-b border-line px-6 text-[20px] font-bold tracking-tight">{t(PAGE_TITLES[path] ?? "")}</div>}</div>
         </div>
         {demo && (
           <div className="flex items-center gap-2 border-b border-warn/20 bg-warn/5 px-6 py-2 text-[13px] text-warn">

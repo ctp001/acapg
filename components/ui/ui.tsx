@@ -11,7 +11,7 @@ export function cn(...p: (string | false | null | undefined)[]) {
 
 type Variant = "primary" | "secondary" | "ghost" | "danger";
 const V: Record<Variant, string> = {
-  primary: "btn-3d bg-navy font-[family-name:var(--font-display)] !font-bold tracking-wide text-white",
+  primary: "btn-3d bg-navy !font-bold text-white",
   secondary: "btn-3d btn-3d-light border-2 border-[#e6ddd2] bg-white text-ink",
   ghost: "text-ink-2 hover:bg-soft",
   danger: "text-bad hover:bg-bad/5",

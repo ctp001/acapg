@@ -44,7 +44,7 @@ export function AuthLayout({ title, subtitle, children, footer }: { title: strin
 
       <main className="relative z-10 mx-auto flex max-w-[1240px] items-center px-6 pt-10 pb-36 lg:min-h-[calc(100dvh-76px)] lg:pt-12">
         <section className="auth-rise max-w-[560px]">
-          <h1 className="text-[clamp(46px,6.2vw,88px)] leading-[0.98]">
+          <h1 className="font-display text-[clamp(46px,6.2vw,88px)] leading-[0.98]">
             <span>{lead} </span><span className="text-navy">{rest}</span>
           </h1>
           <p className="mt-5 text-[clamp(18px,1.6vw,22px)] leading-snug text-muted">{t(subtitle)}</p>
