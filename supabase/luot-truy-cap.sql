@@ -51,6 +51,9 @@ $$;
 revoke all on function public.la_quan_tri() from public;
 revoke all on function public.ghi_luot_truy_cap() from public;
 revoke all on function public.xem_so_khach(integer) from public;
+-- Supabase mặc định cấp quyền gọi hàm mới cho anon: thu lại với hai hàm chỉ dành cho người đã đăng nhập
+revoke execute on function public.la_quan_tri() from anon;
+revoke execute on function public.xem_so_khach(integer) from anon;
 grant execute on function public.ghi_luot_truy_cap() to anon, authenticated;
 grant execute on function public.la_quan_tri() to authenticated;
 grant execute on function public.xem_so_khach(integer) to authenticated;
