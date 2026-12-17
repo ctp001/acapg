@@ -7,7 +7,7 @@ import { useAuth } from "@/lib/data/auth";
 import { BRAND } from "@/lib/brand";
 import { NOM, NOM_NA_TONG_FILE, SEAL } from "@/lib/nom";
 import { AuthCard } from "@/components/shell/AuthCard";
-import { LOGIN_SUBTITLE, LOGIN_TITLE, LoginFooter, LoginForm } from "@/components/shell/LoginForm";
+import { LOGIN_SUBTITLE, LOGIN_TITLE, LoginFooter, LoginForm, authErrorFromUrl } from "@/components/shell/LoginForm";
 import { t } from "@/lib/i18n";
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
@@ -89,6 +89,8 @@ export function Opening({ panel }: { panel?: ReactNode }) {
   const sceneRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [loginOpen, setLoginOpen] = useState(false);
+  // quay về từ Google mà bị lỗi thì mở sẵn thẻ đăng nhập để hiện lỗi
+  useEffect(() => { if (authErrorFromUrl()) setLoginOpen(true); }, []);
   const shown = panel ?? (loginOpen ? (
     <AuthCard title={t(LOGIN_TITLE)} subtitle={t(LOGIN_SUBTITLE)} footer={<LoginFooter />} onClose={() => setLoginOpen(false)}>
       <LoginForm next="/home/" />

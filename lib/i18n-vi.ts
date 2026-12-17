@@ -469,4 +469,14 @@ export const VI: Record<string, string> = {
   "By section": "Theo từng phần",
   "Results": "Kết quả",
   "Logged in": "Đã đăng nhập",
+  // Lỗi đăng nhập từ Supabase/Google
+  "Invalid login credentials": "Sai email hoặc mật khẩu.",
+  "Email not confirmed": "Email này chưa được xác nhận. Mở thư xác nhận trong hộp thư (kể cả mục Spam) rồi đăng nhập lại.",
+  "User already registered": "Email này đã có tài khoản. Hãy đăng nhập.",
+  "email rate limit exceeded": "Hệ thống đã gửi quá nhiều thư xác nhận. Vui lòng thử lại sau ít phút.",
+  "Email rate limit exceeded": "Hệ thống đã gửi quá nhiều thư xác nhận. Vui lòng thử lại sau ít phút.",
+  "Database error saving new user": "Không tạo được tài khoản mới (lỗi cơ sở dữ liệu). Báo quản trị viên ACAPG.",
+  "Signups not allowed for this instance": "Trang đang tạm khoá đăng ký tài khoản mới.",
+  "access_denied": "Bạn đã huỷ đăng nhập bằng Google.",
+  "Error sending confirmation email": "Không gửi được thư xác nhận tới email này. Báo quản trị viên ACAPG.",
 };
