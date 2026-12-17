@@ -12,8 +12,11 @@ export const DANH_HIEU: DanhHieu[] = [
   { id: "si-tu", ten: "Sĩ tử", tenEn: "Candidate", tu: 0, cau: "Có công mài sắt, có ngày nên kim.", nguon: "Tục ngữ" },
   { id: "tu-tai", ten: "Tú tài", tenEn: "Tú tài", tu: 1100, cau: "Văn ôn, võ luyện.", nguon: "Thành ngữ" },
   { id: "cu-nhan", ten: "Cử nhân", tenEn: "Cử nhân", tu: 1250, cau: "Muốn biết phải hỏi, muốn giỏi phải học.", nguon: "Tục ngữ" },
-  { id: "tien-si", ten: "Tiến sĩ", tenEn: "Tiến sĩ", tu: 1400, cau: "Ngọc bất trác, bất thành khí; nhân bất học, bất tri lý.", nguon: "Lễ ký" },
-  { id: "trang-nguyen", ten: "Trạng nguyên", tenEn: "Trạng nguyên", tu: 1500, cau: "Hiền tài là nguyên khí của quốc gia.", nguon: "Văn bia Văn Miếu, Thân Nhân Trung (1442)" },
+  { id: "tien-si", ten: "Tiến sĩ", tenEn: "Tiến sĩ", tu: 1350, cau: "Ngọc bất trác, bất thành khí; nhân bất học, bất tri lý.", nguon: "Lễ ký" },
+  // tam khôi (đệ nhất giáp): Thám hoa, Bảng nhãn, Trạng nguyên
+  { id: "tham-hoa", ten: "Thám hoa", tenEn: "Thám hoa", tu: 1450, cau: "Học thầy không tày học bạn.", nguon: "Tục ngữ" },
+  { id: "bang-nhan", ten: "Bảng nhãn", tenEn: "Bảng nhãn", tu: 1500, cau: "Một chữ cũng là thầy, nửa chữ cũng là thầy.", nguon: "Tục ngữ" },
+  { id: "trang-nguyen", ten: "Trạng nguyên", tenEn: "Trạng nguyên", tu: 1550, cau: "Hiền tài là nguyên khí của quốc gia.", nguon: "Văn bia Văn Miếu, Thân Nhân Trung (1442)" },
 ];
 
 export const danhHieuCua = (diem: number | null): DanhHieu =>

@@ -1,6 +1,8 @@
 /* Hallmark · built: the project · redesign: restyle (app chrome) + polish (opening) · genre: editorial · theme: brand (Thư phòng: giấy dó, mực nâu, son đỏ) · signature: hai quan văn võ triều Nguyễn và nghi thức mài mực – đóng dấu */
 /* Hallmark critique · the opening scene stays; the app keeps every layout and only takes the study's materials: wood, stitched paper, seal, ink */
 
+@import "../opening/fonts/nom-font.css";
+
 :root {
   --tpa-giay: var(--color-cream);
   --tpa-giay-sang: var(--color-white);

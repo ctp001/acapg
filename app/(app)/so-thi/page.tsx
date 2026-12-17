@@ -4,6 +4,7 @@ import { ScrollText } from "lucide-react";
 import { PageTitle } from "@/components/ui/ui";
 import { useUserData } from "@/lib/data/store";
 import { t, tTitle, useLang } from "@/lib/i18n";
+import { SEAL } from "@/lib/nom";
 import { soThi } from "@/lib/khoa-cu";
 import "@/components/thu-phong/thu-phong.css";
 
@@ -21,7 +22,7 @@ export default function SoThiPage() {
           const do_ = i === 0 || luc !== null;
           return (
             <li key={d.id} className={do_ ? "tpa-st-dong tpa-st-dong--do" : "tpa-st-dong"}>
-              <span className={do_ ? "tpa-dau-nho" : "tpa-dau-trong"} lang="vi-Hani" aria-hidden>{do_ ? "學" : ""}</span>
+              <span className={do_ ? "tpa-dau-nho" : "tpa-dau-trong"} lang="vi-Hani" aria-hidden>{do_ ? SEAL.chu : ""}</span>
               <div className="min-w-0">
                 <div className="tpa-st-ten">{lang === "vi" ? d.ten : d.tenEn}</div>
                 <div className="tpa-st-phu">

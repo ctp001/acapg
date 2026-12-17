@@ -203,7 +203,7 @@
 .tp-vao:hover { transform: translateY(-2px); background: var(--tp-sac-19); }
 .tp-phu { color: var(--nau); border-bottom: 1.5px solid currentColor; padding-bottom: 2px; text-shadow: 0 0 12px var(--tp-sac-16); }
 .tp-phu:hover { transform: translateY(-2px); }
-/* ấn 學 để mờ như vết dấu cũ; rê vào (hoặc chọn bằng phím) "Tạo tài khoản" thì đóng xuống đỏ tươi */
+/* ấn 𡨸 để mờ như vết dấu cũ; rê vào (hoặc chọn bằng phím) "Tạo tài khoản" thì đóng xuống đỏ tươi */
 .tp-phu:hover ~ .tp-an, .tp-phu:focus-visible ~ .tp-an { opacity: 1; animation: tp-dong-dau 0.32s cubic-bezier(0.16, 1, 0.3, 1) both; }
 @keyframes tp-dong-dau { from { transform: scale(1.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 .tp-an { position: absolute; right: -58px; top: 50%; translate: 0 -50%; rotate: -8deg; opacity: 0.18; pointer-events: none; display: grid; place-items: center; width: 38px; height: 38px; background: var(--tp-sac-13); color: var(--tp-sac-20); font: 700 24px/1 var(--font-nom); border-radius: 3px; box-shadow: 0 0 0 2px var(--tp-sac-21); }

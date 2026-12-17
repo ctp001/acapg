@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { t, useLang } from "@/lib/i18n";
+import { SEAL } from "@/lib/nom";
 import { DANH_HIEU, danhHieuCua, danhHieuKe, diemCaoNhat, type DanhHieu } from "@/lib/khoa-cu";
 import type { Attempt } from "@/lib/types";
 import { ProgressBar } from "@/components/ui/ui";
@@ -63,7 +64,7 @@ export function BangVang({ attempts, userId }: { attempts: Attempt[]; userId: st
             <div className="tpa-xd-nhan">{t("The name is called")}</div>
             <div id="tpa-xd-ten" className="tpa-xd-ten">{ten(xuong, lang)}</div>
             <blockquote className="tpa-bv-cau" lang="vi">{xuong.cau}<cite>{xuong.nguon}</cite></blockquote>
-            <span className="tpa-xd-an" lang="vi-Hani" aria-hidden>學</span>
+            <span className="tpa-xd-an" lang="vi-Hani" aria-hidden>{SEAL.chu}</span>
             <button type="button" className="tpa-xd-nut" onClick={() => setXuong(null)} autoFocus>{t("Receive the golden board")}</button>
           </div>
         </div>
@@ -78,7 +79,7 @@ export function DauTuan({ xong, tong = 5 }: { xong: number; tong?: number }) {
     <div className="tpa-dau-tuan" role="img" aria-label={t("{n} of {t} seals this week", { n: xong, t: tong })}>
       {Array.from({ length: tong }, (_, i) =>
         i < xong
-          ? <span key={i} className="tpa-dau-nho tpa-dau-tuan-o" lang="vi-Hani" style={{ animationDelay: `${0.15 + i * 0.12}s` }}>學</span>
+          ? <span key={i} className="tpa-dau-nho tpa-dau-tuan-o" lang="vi-Hani" style={{ animationDelay: `${0.15 + i * 0.12}s` }}>{SEAL.chu}</span>
           : <span key={i} className="tpa-dau-trong tpa-dau-tuan-o" />,
       )}
     </div>

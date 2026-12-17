@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useAuth } from "@/lib/data/auth";
 import { t } from "@/lib/i18n";
+import { SEAL } from "@/lib/nom";
 import "@/components/thu-phong/thu-phong.css";
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
@@ -66,12 +67,12 @@ export function useVaoThuPhong(next: string) {
   return { justIn, formRef, stamped };
 }
 
-/** Ấn son 學 đóng lên tờ giấy. */
+/** Ấn son 𡨸 đóng lên tờ giấy. */
 export function DauSon() {
   return (
     <div className="au-dong-an" aria-live="polite">
       <span className="au-dong-an-muc" aria-hidden />
-      <span className="au-dong-an-dau" lang="vi-Hani">學</span>
+      <span className="au-dong-an-dau" lang="vi-Hani">{SEAL.chu}</span>
       <span className="sr-only">{t("Logged in")}</span>
     </div>
   );

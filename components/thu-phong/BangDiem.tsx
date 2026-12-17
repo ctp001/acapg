@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { t } from "@/lib/i18n";
+import { SEAL } from "@/lib/nom";
 import { anh } from "./anh";
 import "./thu-phong.css";
 
@@ -51,7 +52,7 @@ export function BangDiem(props: { total: number; rw: number; math: number } | { 
         <div className="tpa-bd-so tabular">
           {so}
           {full ? <span className="tpa-bd-tran"> / 1600</span> : <span className="tpa-bd-tran">%</span>}
-          <span className="tpa-bd-an" lang="vi-Hani" aria-hidden>學</span>
+          <span className="tpa-bd-an" lang="vi-Hani" aria-hidden>{SEAL.chu}</span>
         </div>
         {full ? (
           <div className="tpa-bd-cac-phan">

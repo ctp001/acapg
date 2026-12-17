@@ -6,6 +6,7 @@ import { COURSE } from "@/lib/content/learn";
 import { useUserData } from "@/lib/data/store";
 import { Card, LinkButton, PageTitle, Pill, ProgressBar, cn } from "@/components/ui/ui";
 import { t } from "@/lib/i18n";
+import { SEAL } from "@/lib/nom";
 import "@/components/thu-phong/thu-phong.css";
 
 export default function CoursePage() {
@@ -44,7 +45,7 @@ export default function CoursePage() {
                     <span className="tpa-muc-luc-ten">{l.title}</span>
                     <span className="tpa-muc-luc-phut tabular">{t("{n} min", { n: l.minutes })}</span>
                     {xong
-                      ? <span className="tpa-dau-nho" lang="vi-Hani" title={t("Done")}>學</span>
+                      ? <span className="tpa-dau-nho" lang="vi-Hani" title={t("Done")}>{SEAL.chu}</span>
                       : <span className="tpa-dau-trong" aria-hidden />}
                     <span className="sr-only">{xong ? t("Done") : t("Not studied yet")}</span>
                     <ChevronDown size={17} className={cn("shrink-0 text-muted transition-transform", isOpen && "rotate-180")} />

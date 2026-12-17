@@ -385,7 +385,7 @@ export function Opening({ panel }: { panel?: ReactNode }) {
             ? <Link href="/home/" className="tp-vao">{t("Enter the study")}</Link>
             : <button type="button" onClick={() => setLoginOpen(true)} className="tp-vao">{t("Enter the study")}</button>}
           <Link href={signedIn ? "/sat/practice-tests/" : "/signup/"} className="tp-phu">{signedIn ? t("Practice tests") : t("Create an account")}</Link>
-          <span className="tp-an" lang="vi-Hani" aria-hidden>{SEAL.hoc}</span>
+          <span className="tp-an" lang="vi-Hani" aria-hidden>{SEAL.chu}</span>
         </nav>
         </>)}
       </main>

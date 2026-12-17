@@ -17,7 +17,7 @@ for p in ["lib/nom.ts", "components/opening/Opening.tsx"]:
     text += open(os.path.join(root, p), encoding="utf-8").read()
 chars = sorted({c for c in text if 0x3400 <= ord(c) <= 0x9FFF or 0x20000 <= ord(c) <= 0x3FFFF})
 print("chữ cần:", "".join(chars))
-for f in glob.glob(os.path.join(out, "nom-*.woff2")):
+for f in glob.glob(os.path.join(out, "nom-[0-9]*.woff2")):
     os.remove(f)
 left, css = set(chars), []
 for f in sorted(glob.glob(os.path.join(src, "*-700-normal.woff2"))):
@@ -34,5 +34,7 @@ for f in sorted(glob.glob(os.path.join(src, "*-700-normal.woff2"))):
     rng = ",".join(f"U+{ord(c):X}" for c in have)
     css.append(f'@font-face {{ font-family: "ACAPG Nom"; font-weight: 400 900; font-display: swap; src: url("./{name}") format("woff2"); unicode-range: {rng}; }}')
 open(os.path.join(out, "nom-font.css"), "w", encoding="utf-8").write(
-    "/* Tạo bởi scripts/build-nom-font.py — bản rút gọn Noto Serif TC (SIL OFL 1.1) */\n" + "\n".join(css) + "\n")
+    "/* Tạo bởi scripts/build-nom-font.py — bản rút gọn Noto Serif TC (SIL OFL 1.1) */\n" + "\n".join(css) + "\n"
+    + '/* 𡨸 (chữ Nôm "chữ") cho con dấu: nét từ Nom Na Tong (MIT, github.com/nomfoundation/font), dựng bằng scripts/thu-phong/nom-chu.py */\n'
+    + '@font-face { font-family: "ACAPG Nom"; font-weight: 400 900; font-display: swap; src: url("./nom-chu.woff2") format("woff2"); unicode-range: U+21A38; }\n')
 print("thiếu:", "".join(sorted(left)) or "không")
