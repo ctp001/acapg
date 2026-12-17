@@ -12,6 +12,7 @@ const IMG = (n: string) => `${BASE}/thu-phong/${n}.webp`;
 
 /* Cảnh vẽ trên khung 3200 × 1440. d = độ sâu (càng lớn càng gần, trôi càng nhanh khi nhìn qua lại). */
 const SW = 3200, SH = 1440;
+const FG_DRIFT = 0.3; // cành tiền cảnh trôi theo máy quay (phần so với lớp bàn)
 type Layer = { n: string; x: number; y: number; w: number; h: number; d: number; sway?: { o: string; a: number; f: number; p: number }; flutter?: number };
 const SCENE: Layer[] = [
   { n: "bg", x: 0, y: 0, w: 3200, h: 1440, d: 0.6 },
@@ -28,21 +29,11 @@ const FG = [
   { n: "fgR", side: "phai", w: 1300, h: 1000, hFrac: 1000 / 1440, sway: { o: "100% 6%", a: 1.4, f: 0.75, p: 2.4 } },
 ] as const;
 
-/* Quạt xếp nhỏ màu nâu mực */
-function Fan({ className }: { className?: string }) {
-  const n = 11, a0 = Math.PI * 1.1, a1 = Math.PI * 1.9, R = 20, r = 4;
-  const st = (a1 - a0) / n;
-  const pt = (a: number, rad: number) => `${(24 + rad * Math.cos(a)).toFixed(2)} ${(24 + rad * Math.sin(a)).toFixed(2)}`;
-  return (
-    <svg viewBox="0 0 48 28" className={className} aria-hidden>
-      {Array.from({ length: n }, (_, i) => {
-        const a = a0 + i * st + st * 0.16, b = a0 + (i + 1) * st - st * 0.16;
-        return <path key={i} d={`M${pt(a, r)}L${pt(a, R)}L${pt(b, R)}L${pt(b, r)}Z`} />;
-      })}
-      <circle cx="24" cy="24" r="2.2" />
-    </svg>
-  );
-}
+/* Câu đối (Nguyễn Công Trứ). Vế trên treo bên phải, vế dưới bên trái — theo lối treo câu đối. */
+const CAU_DOI = [
+  { side: "phai", x: 2315, text: "Đã mang tiếng ở trong trời đất" },
+  { side: "trai", x: 885, text: "Phải có danh gì với núi sông" },
+];
 
 export function Opening() {
   const { profile, loading } = useAuth();
@@ -62,10 +53,12 @@ export function Opening() {
       vw = innerWidth; vh = innerHeight;
       k = Math.max((vh * 1.06) / SH, vw / (SW * 0.7));
       scene.style.width = `${SW * k}px`;
+      scene.style.setProperty("--k", String(k));
       scene.style.height = `${SH * k}px`;
       // nền (d = 0.6) không được lộ mép
       camMax = Math.max(0, (SW * k / 2 - vw / 2) / (0.6 * k)) * 0.92;
       dpr = Math.min(2, devicePixelRatio || 1);
+      root.style.setProperty("--fg-du", `${Math.ceil(camMax * FG_DRIFT * k) + 8}px`);
       cv.width = vw * dpr; cv.height = vh * dpr;
     };
     resize();
@@ -164,9 +157,9 @@ export function Opening() {
       }
       for (const el of fgs) {
         const a = Number(el.dataset.a);
-        el.style.transform = `translate3d(${-cam * 0.42 * k}px,${camY * 0.9}px,0) rotate(${a * wind * (0.55 * Math.sin(t * Number(el.dataset.f) + Number(el.dataset.p)) + 0.45)}deg)`;
+        el.style.transform = `translate3d(${-cam * FG_DRIFT * k}px,${camY * 0.9}px,0) rotate(${a * wind * (0.55 * Math.sin(t * Number(el.dataset.f) + Number(el.dataset.p)) + 0.45)}deg)`;
       }
-      title.style.transform = `translate3d(${-cam * 0.06 * k}px,${camY * -0.2}px,0)`;
+      title.style.transform = `translate3d(${-cam * 0.55 * k}px,${camY * -0.2}px,0)`;
 
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, vw, vh);
@@ -238,7 +231,19 @@ export function Opening() {
             style={{ left: pct(l.x, SW), top: pct(l.y, SH), width: pct(l.w, SW), height: pct(l.h, SH), transformOrigin: l.sway?.o ?? "50% 50%" }}
           >
             <img src={IMG(l.n)} alt="" draggable={false} />
-            {l.n === "bg" && <><i className="tp-nang" /><i className="tp-tia" /></>}
+            {l.n === "bg" && (
+              <>
+                <i className="tp-nang" />
+                <i className="tp-tia" />
+                {CAU_DOI.map((c) => (
+                  <figure key={c.side} className={`tp-doi tp-doi--${c.side}`} style={{ left: pct(c.x, SW) }}>
+                    <span className="tp-doi-day" />
+                    <blockquote>{c.text.split(" ").map((w, i) => <span key={i}>{w}</span>)}</blockquote>
+                    {c.side === "trai" && <figcaption>Nguyễn Công Trứ</figcaption>}
+                  </figure>
+                ))}
+              </>
+            )}
           </div>
         ))}
       </div>
@@ -275,15 +280,9 @@ export function Opening() {
           <h1 className="tp-ten" aria-label="Thư phòng ACAPG">
             <span className="tp-ten-1">Thư</span>
             <span className="tp-ten-2">Phòng</span>
-            <Fan className="tp-quat tp-quat--1" />
-            <Fan className="tp-quat tp-quat--2" />
           </h1>
-          <div className="tp-cot" aria-hidden={false}>
-            <p>Đèn khuya<br />sách mở</p>
-            <Fan className="tp-but" />
-            <p>{BRAND.name}<br />luyện thi<br />SAT</p>
-          </div>
         </div>
+        <p className="tp-kicker">{BRAND.name} · luyện thi Digital SAT</p>
         <p className="tp-dan">Mỗi ngày một trang, mỗi tuần một đề. Ngồi xuống, mài mực, rồi bắt đầu.</p>
         <nav className="tp-nut" aria-label="Bắt đầu">
           <Link href={signedIn ? "/home/" : "/login/"} className="tp-vao">Vào thư phòng <span aria-hidden>→</span></Link>

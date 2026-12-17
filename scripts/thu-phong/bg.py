@@ -91,17 +91,8 @@ Lt, At = LA(s)
 shade = 0.75 + 0.25 * np.clip((xx - bx0) / (bx1 - bx0), 0, 1)
 L = L * (1 - At) + Lt * shade * At
 
-# ---- hanging scroll left of window, faint calligraphy right of window
+# ---- (liễn câu đối được vẽ bằng HTML trên trang, hai bên cửa sổ)
 s, c = canvas()
-sx0, sx1, sy0, sy1 = 790, 970, 175, 880
-gray(c, .32); c.rectangle(sx0 - 10, sy0, sx1 - sx0 + 20, sy1 - sy0); c.fill()
-gray(c, .8); c.rectangle(sx0 + 14, sy0 + 70, sx1 - sx0 - 28, sy1 - sy0 - 150); c.fill()
-gray(c, .18); c.rectangle(sx0 - 22, sy0 - 12, sx1 - sx0 + 44, 16); c.rectangle(sx0 - 26, sy1 - 6, sx1 - sx0 + 52, 20); c.fill()
-gray(c, .2, .8); c.set_line_width(1.5); c.move_to(sx0 + 30, sy0 - 12); c.line_to((sx0 + sx1) / 2, sy0 - 80); c.line_to(sx1 - 30, sy0 - 12); c.stroke()
-g = np.random.RandomState(12)
-for row in range(7):
-    gray(c, .2, .85); glyph(c, (sx0 + sx1) / 2, sy0 + 120 + row * 78, 62, g, .3)
-gray(c, .45, .9); c.rectangle(sx1 - 52, sy1 - 150, 26, 26); c.fill()
 # big faint cursive on right wall
 g = np.random.RandomState(5)
 for col in range(4):
@@ -110,7 +101,7 @@ for col in range(4):
         gray(c, .2, .5); glyph(c, x + g.normal(0, 8), 230 + row * 150 + col * 20, 130, g, 1.2)
 Lt, At = LA(s)
 Lt, At = blurLA(Lt, At, 1.1)
-mask = np.where(xx > 2050, 0.3, 1.0)
+mask = np.where(xx > 2050, 0.16, 1.0)
 At = At * mask
 L = L * (1 - At) + Lt * At
 
