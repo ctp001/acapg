@@ -1,7 +1,7 @@
 "use client";
 
 import {
-  BookOpen, ChevronDown, ClipboardCheck, CircleUserRound, Globe, Home, Landmark, Library, LogOut, PanelLeft, Search, X,
+  BookOpen, ChevronDown, ClipboardCheck, CircleUserRound, Globe, Home, Landmark, Library, LogOut, NotebookPen, PanelLeft, Search, X,
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -15,6 +15,7 @@ import { cn, Logo } from "@/components/ui/ui";
 import { LanguageSwitch } from "@/lib/i18n";
 import { t } from "@/lib/i18n";
 import { InkLoader, useRutMuc } from "@/components/thu-phong/InkLoader";
+import { laQuanTri } from "@/lib/data/luot";
 import { bienAnh } from "@/components/thu-phong/anh";
 
 export const SAT_NAV = [
@@ -75,6 +76,9 @@ function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
   const { signOut } = useAuth();
   const router = useRouter();
   const [satOpen, setSatOpen] = useState(true);
+  // mục "Sổ khách" chỉ hiện với quản trị; dữ liệu vẫn được Supabase chặn với người khác
+  const [quanTri, setQuanTri] = useState(false);
+  useEffect(() => { void laQuanTri().then(setQuanTri); }, []);
   const item = (href: string, label: string, icon: ReactNode) => (
     <Link href={href} onClick={onNavigate} className={cn("tpa-ke-nut flex h-11 items-center gap-3 px-3 text-[16px] text-ink-2", path === href && "tpa-gay")}>
       {icon}
@@ -130,6 +134,7 @@ function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
       </nav>
       <div className="tpa-chan-ke space-y-0.5 px-3 pt-4 pb-3">
         <div className="px-3 pb-2"><LanguageSwitch /></div>
+        {quanTri && item("/so-khach/", "Visitor log", <NotebookPen size={20} strokeWidth={1.7} />)}
         {item("/account/", "Account", <CircleUserRound size={20} strokeWidth={1.7} />)}
         <button
           onClick={async () => {
@@ -171,7 +176,7 @@ function TopTabs() {
   );
 }
 
-const PAGE_TITLES: Record<string, string> = { "/home/": "Home", "/library/": "Library", "/college-admissions/": "College admissions", "/account/": "Account", "/results/": "Results" };
+const PAGE_TITLES: Record<string, string> = { "/home/": "Home", "/library/": "Library", "/college-admissions/": "College admissions", "/account/": "Account", "/results/": "Results", "/so-khach/": "Visitor log" };
 
 export function AppShell({ children }: { children: ReactNode }) {
   const { loading, profile, demo } = useAuth();

@@ -9,7 +9,6 @@ import { NOM, NOM_NA_TONG_FILE, SEAL } from "@/lib/nom";
 import { AuthCard } from "@/components/shell/AuthCard";
 import { LOGIN_SUBTITLE, LOGIN_TITLE, LoginFooter, LoginForm, authErrorFromUrl } from "@/components/shell/LoginForm";
 import { t, useLang } from "@/lib/i18n";
-import { DemLuot } from "@/components/thu-phong/DemLuot";
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const IMG = (n: string) => `${BASE}/thu-phong/${n}.webp`;
@@ -391,7 +390,6 @@ export function Opening({ panel }: { panel?: ReactNode }) {
         </>)}
       </main>
 
-      <DemLuot className="tp-luot" />
       <p className="tp-goi-y" aria-hidden><b className="tp-chuot">{t("Drag or scroll to look around the study")}</b><b className="tp-vuot">{t("Swipe to look around the study")}</b></p>
     </div>
   );

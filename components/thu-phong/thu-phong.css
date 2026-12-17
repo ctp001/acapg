@@ -250,3 +250,20 @@
 .tpa-phong-thi .au-khung { width: min(600px, 100%); padding-inline: 20px; box-sizing: border-box; }
 .au-cuon.tpa-cuon-thi { width: 100%; }
 .tpa-cuon-thi .au-the { max-height: none; }
+
+/* ---------- sổ khách (chỉ quản trị): cột mực theo ngày ---------- */
+.tpa-sk { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: 200px auto; gap: 8px 12px; margin-top: 20px; }
+.tpa-sk-truc { display: flex; flex-direction: column; justify-content: space-between; font: 400 12px/1 var(--tpa-font); color: var(--tpa-chu-phu); text-align: right; }
+.tpa-sk-cot-wrap { position: relative; display: grid; gap: 2px; align-items: end; height: 200px; border-bottom: 1px solid var(--color-line);
+  background: linear-gradient(var(--color-line), var(--color-line)) 0 0 / 100% 1px no-repeat, linear-gradient(var(--color-line), var(--color-line)) 0 50% / 100% 1px no-repeat; }
+.tpa-sk-o { position: relative; height: 100%; display: flex; align-items: flex-end; outline: none; }
+.tpa-sk-cot { width: 100%; height: 100%; border-radius: 4px 4px 0 0; background: var(--tpa-nau); transform-origin: bottom; transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+.tpa-sk-o:hover .tpa-sk-cot, .tpa-sk-o:focus-visible .tpa-sk-cot { background: var(--tpa-nau-dam); }
+.tpa-sk-o:focus-visible { box-shadow: 0 0 0 2px var(--tpa-son); border-radius: 4px; }
+.tpa-sk-goi { position: absolute; bottom: calc(100% + 8px); left: 50%; translate: -50% 0; z-index: 5; width: max-content; max-width: 180px; padding: 8px 12px; border-radius: 8px;
+  background: var(--tpa-chu); color: var(--tpa-giay-sang); font: 400 13px/1.4 var(--tpa-font); pointer-events: none; opacity: 0; transition: opacity 0.15s ease; }
+.tpa-sk-o:hover .tpa-sk-goi, .tpa-sk-o:focus-visible .tpa-sk-goi { opacity: 1; }
+.tpa-sk-o:first-child .tpa-sk-goi { left: 0; translate: 0 0; }
+.tpa-sk-o:last-child .tpa-sk-goi { left: auto; right: 0; translate: 0 0; }
+.tpa-sk-ngay { grid-column: 2; display: flex; justify-content: space-between; font: 400 12px/1 var(--tpa-font); color: var(--tpa-chu-phu); }
+@media (prefers-reduced-motion: reduce) { .tpa-sk-cot, .tpa-sk-goi { transition: none; } }

@@ -227,7 +227,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .tp *, .tp *::after { animation: none !important; transition: none !important; }
-  .tp-canh, .tp-gan, .tp-hoa, .tp-nom span, .tp-kicker, .tp-dan, .tp-nut, .tp-dau, .tp-goi-y, .tp-luot { opacity: 1; }
+  .tp-canh, .tp-gan, .tp-hoa, .tp-nom span, .tp-kicker, .tp-dan, .tp-nut, .tp-dau, .tp-goi-y { opacity: 1; }
 }
 
 @media (max-width: 640px) {
@@ -239,11 +239,6 @@
   .tp-gan--phai { height: 40vh !important; right: -30vw; }
 }
 .tp-goi-y b { font-weight: 400; }
-/* bộ đếm lượt ghé: góc dưới bên trái, chữ nhỏ như dòng ghi chú trên sổ */
-.tp-luot { position: absolute; z-index: 6; left: clamp(20px, 4vw, 48px); bottom: 16px; margin: 0; font: italic 13px var(--tp-chu-than); color: var(--kem); opacity: 0; text-shadow: 0 1px 8px var(--tp-sac-23); }
-.da-mo .tp-luot { animation: tp-hien 1s ease both 3s; }
-[data-the] .tp-luot { opacity: 0 !important; }
-@media (max-width: 640px) { .tp-luot { left: 0; right: 0; bottom: 40px; text-align: center; } }
 .tp-vuot { display: none; }
 @media (pointer: coarse) { .tp-chuot { display: none; } .tp-vuot { display: inline; } }
 
