@@ -251,3 +251,7 @@
 .tp-chu--the { top: 50%; width: auto; }
 .tp-chu--the .au-cuon { animation: tp-mo-cuon 0.9s cubic-bezier(0.3, 0.7, 0.2, 1) both; }
 @keyframes tp-mo-cuon { from { clip-path: inset(0 0 100% 0); opacity: 0.4; } to { clip-path: inset(-40px -40px -40px -40px); opacity: 1; } }
+
+/* khi mở thẻ đăng nhập thì cất câu đối cho cảnh thoáng */
+.tp-doi { transition: opacity 0.6s ease; }
+.co-the .tp-doi { opacity: 0; }

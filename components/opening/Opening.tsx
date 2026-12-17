@@ -232,7 +232,7 @@ export function Opening({ panel }: { panel?: ReactNode }) {
   const pct = (v: number, of: number) => `${(v / of) * 100}%`;
 
   return (
-    <div ref={rootRef} className="tp" lang="vi">
+    <div ref={rootRef} className={shown ? "tp co-the" : "tp"} lang="vi">
       <style>{fontFace}</style>
 
       <div className="tp-canh" ref={sceneRef} aria-hidden>
