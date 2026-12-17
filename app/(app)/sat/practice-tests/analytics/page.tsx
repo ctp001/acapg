@@ -7,7 +7,7 @@ import { useUserData } from "@/lib/data/store";
 import { domainStats, missedQuestions } from "@/lib/stats";
 import { QUESTION_MAP } from "@/lib/content";
 import { Card, EmptyState, LinkButton, PageTitle, Pill } from "@/components/ui/ui";
-import { t } from "@/lib/i18n";
+import { t, tTitle } from "@/lib/i18n";
 
 export default function AnalyticsPage() {
   const { attempts } = useUserData();
@@ -62,7 +62,7 @@ export default function AnalyticsPage() {
             <div className="divide-y divide-line">
               {sorted.map((a) => (
                 <Link key={a.id} href={`/results/?id=${a.id}`} className="flex flex-wrap items-center gap-3 px-6 py-3 hover:bg-soft">
-                  <span className="min-w-0 flex-1 truncate font-semibold">{a.title}</span>
+                  <span className="min-w-0 flex-1 truncate font-semibold">{tTitle(a.title)}</span>
                   <Pill>{a.kind}</Pill>
                   <span className="w-28 text-[14px] text-ink-2">{a.totalScore !== null ? t("{n} est.", { n: a.totalScore }) : t("{c}/{t} correct", { c: a.correct, t: a.total })}</span>
                   <span className="w-32 text-right text-[13px] text-muted">{new Date(a.completedAt).toLocaleDateString()}</span>

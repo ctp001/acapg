@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useLayoutEffect } from "react";
+import { anh } from "./anh";
 import { t } from "@/lib/i18n";
 import "./thu-phong.css";
 
@@ -39,6 +40,23 @@ export function InkLoader({ label }: { label?: string }) {
 
 /** Trang đã sẵn: rút lớp mực mà nghi thức đăng nhập để lại. */
 export function useRutMuc(ready: boolean) {
+  // vừa từ Google trở về: phủ sẵn lớp mực (như lúc vừa đóng dấu) để rút ra khi trang sẵn
+  useLayoutEffect(() => {
+    let ve = false;
+    try { ve = sessionStorage.getItem("tpa.muc-ve") === "1"; sessionStorage.removeItem("tpa.muc-ve"); } catch {}
+    if (!ve || document.querySelector(".tpa-muc") || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const d = 2.4 * Math.hypot(innerWidth / 2, innerHeight / 2);
+    const lop = document.createElement("div");
+    lop.className = "tpa-muc tpa-muc--phu";
+    lop.setAttribute("aria-hidden", "true");
+    const giot = document.createElement("img");
+    giot.src = anh("muc-loang.webp");
+    giot.alt = "";
+    giot.style.cssText = `left:${innerWidth / 2 - d / 2}px;top:${innerHeight / 2 - d / 2}px;width:${d}px;height:${d}px`;
+    lop.appendChild(giot);
+    document.body.appendChild(lop);
+    window.setTimeout(() => lop.remove(), 7000);
+  }, []);
   useEffect(() => {
     if (!ready) return;
     const lop = document.querySelector<HTMLElement>(".tpa-muc");

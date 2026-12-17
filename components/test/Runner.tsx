@@ -18,7 +18,7 @@ import { ReferenceSheet } from "./ReferenceSheet";
 import { anh } from "@/components/thu-phong/anh";
 import { InkLoader } from "@/components/thu-phong/InkLoader";
 import "@/components/thu-phong/thu-phong.css";
-import { t, tModule } from "@/lib/i18n";
+import { t, tModule, tTitle } from "@/lib/i18n";
 
 type Phase = "intro" | "question" | "review" | "break" | "saving";
 
@@ -186,7 +186,7 @@ export function Runner({ spec }: { spec: SessionSpec }) {
       <div className="flex min-h-dvh items-center justify-center bg-[#f8eedb] p-6">
         <div className="w-full max-w-xl rounded-3xl border border-line bg-white p-8 shadow-sm">
           {phase === "break" && <div className="mb-3 inline-flex rounded-full bg-good/10 px-3 py-1 text-[13px] font-bold text-good">{t("Section complete — take a short break if you need one")}</div>}
-          <div className="text-[13px] font-bold tracking-wider text-muted uppercase">{spec.title}</div>
+          <div className="text-[15px] text-muted">{tTitle(spec.title)}</div>
           <h1 className="mt-2 text-[28px] font-bold">{displayTitle}</h1>
           <div className="mt-5 grid grid-cols-2 gap-3">
             <div className="rounded-xl bg-soft p-4"><div className="text-[13px] text-muted">{t("Questions")}</div><div className="text-[22px] font-bold">{questions.length}</div></div>

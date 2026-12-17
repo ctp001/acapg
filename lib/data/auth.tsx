@@ -106,8 +106,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const signInWithGoogle = useCallback(async () => {
     if (isDemoMode) throw new Error("Google sign-in needs Supabase to be configured (see README).");
+    // đánh dấu để khi Google trả về, thư phòng rút mực như lúc đăng nhập bằng email
+    try { sessionStorage.setItem("tpa.muc-ve", "1"); } catch {}
     const { error } = await supabase!.auth.signInWithOAuth({ provider: "google", options: { redirectTo: siteUrl("/home/") } });
-    if (error) throw new Error(error.message);
+    if (error) {
+      try { sessionStorage.removeItem("tpa.muc-ve"); } catch {}
+      throw new Error(error.message);
+    }
   }, []);
 
   const resetPassword = useCallback(async (email: string) => {

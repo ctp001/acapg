@@ -2,16 +2,17 @@ import type { Domain } from "../types";
 import { VOCAB, type VocabWord } from "./vocab";
 
 /** Cover colours for the generated book covers, one per SAT domain. */
+/* màu bìa nhuộm kiểu xưa: chàm, mận, son đất, rêu */
 export const DOMAIN_COVER: Record<Domain | "foundations" | "strategy", string> = {
   foundations: "#2b3a55",
-  "information-ideas": "#2f6fd6",
-  "craft-structure": "#6b3fc4",
-  "expression-ideas": "#d9792b",
-  conventions: "#1f9a5b",
-  algebra: "#2f6fd6",
-  "advanced-math": "#6b3fc4",
-  "data-analysis": "#d9792b",
-  "geometry-trig": "#1f9a5b",
+  "information-ideas": "#2f4a6b",
+  "craft-structure": "#6b2f3a",
+  "expression-ideas": "#9c4a2a",
+  conventions: "#4f6b45",
+  algebra: "#2f4a6b",
+  "advanced-math": "#6b2f3a",
+  "data-analysis": "#9c4a2a",
+  "geometry-trig": "#4f6b45",
   strategy: "#4a260b",
 };
 

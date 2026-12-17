@@ -34,6 +34,11 @@
   --color-good: #3f7a4c;
   --color-bad: #a82a22;
   --color-warn: #a8741a;
+  --color-bia-giay: #f3e6cb;
+  --color-bia-vien: #e9dcc3;
+  --color-bia-chu: #f4ead6;
+  --shadow-bia: 0 6px 16px -6px rgba(0, 0, 0, 0.35);
+  --shadow-to: 0 6px 16px -8px rgba(0, 0, 0, 0.3);
 }
 
 html,

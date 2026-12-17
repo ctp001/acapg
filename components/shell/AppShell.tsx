@@ -161,7 +161,7 @@ function TopTabs() {
           <Link
             key={n.href}
             href={n.href}
-            className={cn("relative shrink-0 pb-6 text-[16px] whitespace-nowrap", active ? "text-ink after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:rounded-full after:bg-ink" : "text-ink-2 hover:text-ink")}
+            className={cn("tpa-tab relative shrink-0 pb-6 text-[16px] whitespace-nowrap", active ? "tpa-tab--chon text-ink" : "text-ink-2 hover:text-ink")}
           >
             {t(n.label)}
           </Link>

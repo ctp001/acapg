@@ -102,7 +102,7 @@ function buildShelves(): Shelf[] {
             ...VOCAB_SETS.map((s) => ({
               key: `v${s.id}`, title: t("Set {n}: {r}", { n: s.id, r: s.label }), search: `${s.label} ${s.words.map((w) => w.word).join(" ")}`,
               meta: t("{n} words", { n: s.words.length }),
-              cover: <SheetCover color="#6b3fc4" title={`${t("SAT vocabulary")} · ${s.label}`} rows={s.words.length > 10 ? 10 : s.words.length} />,
+              cover: <SheetCover color="#6b2f3a" title={`${t("SAT vocabulary")} · ${s.label}`} rows={s.words.length > 10 ? 10 : s.words.length} />,
               actions: [
                 { label: t("Open PDF"), href: `/print/?vocab=${s.id}`, primary: true, icon: PDF_ICON },
                 { label: t("Flashcards"), href: "/sat/vocabulary/", icon: <Layers size={13} /> },

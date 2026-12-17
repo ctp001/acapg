@@ -59,7 +59,6 @@ export default function CollegePage() {
               r.id === region.id ? "border-navy bg-navy text-white" : "border-line bg-white hover:bg-soft",
             )}
           >
-            <span aria-hidden>{r.flag}</span>
             {tx(r.name)}
           </button>
         ))}

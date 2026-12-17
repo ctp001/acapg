@@ -29,6 +29,17 @@ export function tModule(title: string): string {
     .replace("Module 2 (Harder)", t("Module 2 (Harder)"));
 }
 
+/** "Practice Test 1 · Reading and Writing · Module 1" → "Đề thi thử 1, Đọc và Viết, Module 1". */
+export function tTitle(title: string): string {
+  return title
+    .split(" · ")
+    .map((p) => {
+      const m = /^Practice Test (\d+)$/.exec(p);
+      return m ? t("Practice test {n}", { n: m[1] }) : tModule(t(p));
+    })
+    .join(", ");
+}
+
 export const useLang = create<{ lang: Lang; setLang: (l: Lang) => void }>()(
   persist((set) => ({ lang: "vi", setLang: (lang) => set({ lang }) }), { name: "acapg.lang" }),
 );

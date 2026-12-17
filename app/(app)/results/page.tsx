@@ -10,12 +10,14 @@ import { useUserData } from "@/lib/data/store";
 import { DOMAIN_LABEL, QUESTION_MAP, isCorrect } from "@/lib/content";
 import { fmtMinutes, moduleTitle } from "@/lib/stats";
 import { Card, LinkButton, Pill, ProgressBar, Segmented, cn } from "@/components/ui/ui";
-import { t } from "@/lib/i18n";
+import { t, tTitle, useLang } from "@/lib/i18n";
+import { BangDiem } from "@/components/thu-phong/BangDiem";
 
 const LETTERS = ["A", "B", "C", "D"];
 
 function ResultsInner() {
   const id = useSearchParams().get("id");
+  const lang = useLang((s) => s.lang);
   const { attempts, loaded, saved, toggleSaved } = useUserData();
   const [filter, setFilter] = useState<"all" | "wrong" | "right">("all");
   const [open, setOpen] = useState<string | null>(null);
@@ -33,34 +35,19 @@ function ResultsInner() {
   return (
     <div className="space-y-6">
       <div>
-        <div className="text-[14px] font-semibold text-muted">{new Date(a.completedAt).toLocaleString()}</div>
-        <h1 className="text-[28px] font-bold tracking-tight">{a.title}</h1>
+        <div className="text-[14px] font-semibold text-muted">{new Date(a.completedAt).toLocaleString(lang === "vi" ? "vi-VN" : "en-US", { dateStyle: "long", timeStyle: "short" })}</div>
+        <h1 className="text-[28px] font-bold tracking-tight">{tTitle(a.title)}</h1>
       </div>
 
       {a.totalScore !== null ? (
-        <div className="grid gap-4 md:grid-cols-3">
-          <div className="rounded-2xl bg-navy p-6 text-white">
-            <div className="text-[15px] font-semibold">{t("Estimated total score")}</div>
-            <div className="mt-4 text-[44px] leading-none font-bold">{a.totalScore}<span className="text-[16px] font-semibold text-white/80"> / 1600</span></div>
-          </div>
-          <div className="rounded-2xl border border-[#efe0c4] bg-rw-bg p-6">
-            <div className="text-[15px] font-semibold text-rw">{t("Reading & Writing")}</div>
-            <div className="mt-4 text-[36px] leading-none font-bold">{a.rwScore}<span className="text-[15px] text-ink-2"> / 800</span></div>
-          </div>
-          <div className="rounded-2xl border border-[#efe0c4] bg-math-bg p-6">
-            <div className="text-[15px] font-semibold text-math">{t("Math")}</div>
-            <div className="mt-4 text-[36px] leading-none font-bold">{a.mathScore}<span className="text-[15px] text-ink-2"> / 800</span></div>
-          </div>
-          <div className="flex items-start gap-2 text-[13px] text-muted md:col-span-3">
+        <div className="grid gap-4">
+          <BangDiem total={a.totalScore} rw={a.rwScore ?? 0} math={a.mathScore ?? 0} />
+          <div className="flex items-start gap-2 text-[13px] text-muted">
             <Info size={15} className="mt-0.5 shrink-0" /> {t("Scores are estimates: share of correct answers in each section, with the easier Module 2 route capped as on the real test. Official SAT scores use a form-specific scale.")}
           </div>
         </div>
       ) : (
-        <Card className="p-6">
-          <div className="text-[15px] font-semibold text-muted">{t("Accuracy")}</div>
-          <div className="mt-2 text-[40px] font-bold">{Math.round((a.correct / a.total) * 100)}%</div>
-          <div className="text-[14px] text-muted">{t("{c} of {t} correct", { c: a.correct, t: a.total })}</div>
-        </Card>
+        <BangDiem percent={Math.round((a.correct / a.total) * 100)} correct={a.correct} outOf={a.total} />
       )}
 
       <Card className="p-6">
