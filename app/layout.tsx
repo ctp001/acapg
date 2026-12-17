@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     title: TITLE,
     description: DESC,
     url: `${BASE}/`,
-    images: [{ url: `${BASE}/og.jpg`, width: 1200, height: 630, alt: "Thư phòng ACAPG: cửa sổ tròn, câu đối Nguyễn Công Trứ, quan văn và quan võ" }],
+    images: [{ url: `${BASE}/og.jpg`, width: 1200, height: 630, alt: "Thư phòng ACAPG: cửa sổ tròn, đôi câu đối, quan văn và quan võ" }],
   },
   twitter: { card: "summary_large_image", title: TITLE, description: DESC, images: [`${BASE}/og.jpg`] },
 };

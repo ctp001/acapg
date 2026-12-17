@@ -1,4 +1,4 @@
-/* Hallmark · built: the project · redesign: polish · genre: editorial · theme: brand (Thư phòng) · signature: thư phòng vẽ tay, ánh đèn theo giờ, câu đối Nguyễn Công Trứ */
+/* Hallmark · built: the project · redesign: polish · genre: editorial · theme: brand (Thư phòng) · signature: thư phòng vẽ tay, ánh đèn theo giờ, đôi câu đối */
 /* Hallmark critique · the painted room carries the page; type stays quiet, one action, the couplets frame the window */
 @import "@fontsource/grenze-gotisch/600.css";
 @import "@fontsource/grenze-gotisch/700.css";
@@ -300,14 +300,6 @@
   color: var(--tp-sac-34);
 }
 .tp-doi blockquote span { display: block; }
-.tp-doi figcaption {
-  position: absolute;
-  left: calc(var(--u) * 4);
-  bottom: calc(var(--u) * -2);
-  font: 600 calc(var(--u) * 15) / 1 "Noto Serif", serif;
-  color: var(--tp-sac-35);
-  writing-mode: vertical-rl;
-}
 .tp-kicker { margin: clamp(10px, 1.8vh, 18px) 0 0; font: 600 clamp(14px, 1.8vh, 16px) "Noto Serif", serif; color: var(--nau); text-shadow: 0 0 12px var(--tp-sac-16); }
 
 /* thẻ đăng nhập trên cảnh */

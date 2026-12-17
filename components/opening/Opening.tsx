@@ -311,7 +311,6 @@ export function Opening({ panel }: { panel?: ReactNode }) {
                   <figure key={c.side} lang="vi" className={`tp-doi tp-doi--${c.side}`} style={{ left: pct(c.x, SW) }}>
                     <span className="tp-doi-day" />
                     <blockquote>{c.text.split(" ").map((w, i) => <span key={i}>{w}</span>)}</blockquote>
-                    {c.side === "phai" && <figcaption>Nguyễn Công Trứ</figcaption>}
                   </figure>
                 ))}
               </>
