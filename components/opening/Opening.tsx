@@ -352,8 +352,8 @@ export function Opening({ panel }: { panel?: ReactNode }) {
                   <stop offset="1" stopColor="#fff" stopOpacity="0" />
                 </linearGradient>
                 <mask id="tp-but-mask" maskUnits="userSpaceOnUse" x="-80" y="0" width="780" height="310">
-                  <rect className="tp-but-1" x="-860" y="0" width="780" height="160" fill="url(#tp-but-quet)" />
-                  <rect className="tp-but-2" x="-860" y="160" width="780" height="150" fill="url(#tp-but-quet)" />
+                  <rect className="tp-but-1" x="-990" y="0" width="910" height="160" fill="url(#tp-but-quet)" />
+                  <rect className="tp-but-2" x="-990" y="160" width="910" height="150" fill="url(#tp-but-quet)" />
                 </mask>
               </defs>
               <text className="tp-net tp-net-1" x="6" y="146">Thư</text>
