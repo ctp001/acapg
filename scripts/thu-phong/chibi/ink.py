@@ -1,6 +1,6 @@
 """Chibi vẽ nét mực: viền bút lông dày mỏng, tô màu phẳng kiểu màu nước."""
 import sys, math, numpy as np, cv2, cairocffi as cairo
-sys.path.insert(0, __import__('os').path.join(__import__('os').path.dirname(__file__), '..'))
+sys.path.insert(0, '/home/claude/studio')
 from lib import fbm, vnoise, blur
 
 W, H = 660, 720
@@ -137,95 +137,155 @@ def sparkles(p, pts, col="#e8b84a"):
             r = a + k * 0.45
             p.brush([(x + math.cos(r) * 10, y + math.sin(r) * 10), (x + math.cos(r) * 30, y + math.sin(r) * 30)], 5, (0, 0.3), hexc(col))
 
+def ao_dai(p, cx, robe, hem, top=462):
+    """Áo dài/áo thụng triều Nguyễn: cổ đứng thấp, vạt mở chéo sang bên phải người mặc (bên trái người xem), cúc đồng."""
+    p.shape([(cx - 70, top), (cx - 108, top + 58), (cx - 118, top + 138), (cx - 108, top + 204), (cx - 40, top + 216), (cx + 40, top + 216), (cx + 108, top + 204), (cx + 118, top + 138), (cx + 108, top + 58), (cx + 70, top)], robe, 7)
+    p.shape([(cx - 110, top + 180), (cx, top + 194), (cx + 110, top + 180), (cx + 108, top + 206), (cx, top + 218), (cx - 108, top + 206)], hem, 5.5)
+    # standing collar
+    p.shape([(cx - 40, top - 6), (cx + 40, top - 6), (cx + 42, top + 12), (cx, top + 16), (cx - 42, top + 12)], "#f1ede2", 5, gap=False)
+    # diagonal front opening to the wearer's right + brass buttons
+    p.line([(cx - 6, top + 14), (cx - 44, top + 26), (cx - 78, top + 46), (cx - 96, top + 62)], 4.5, taper=(0.05, 0.4))
+    for (bx, by) in ((cx - 4, top + 12), (cx - 40, top + 30), (cx - 74, top + 50)):
+        p.ellipse(bx, by, 5.5, 5.5, "#e2b247", 2.4, n=8)
+
+def bo_tu(p, cx, y, kind):
+    """Bổ tử thời Gia Long: văn quan nhất–tam phẩm thêu hạc nền vàng; võ quan nhất–tam phẩm thêu kỳ lân.
+    Bố cục bổ tử: mặt trời đỏ ở góc trên, mây cuộn, sóng nước và núi đá ở đáy, con vật ở giữa."""
+    W2, Ht = 52, 88
+    p.shape([(cx - W2, y), (cx + W2, y), (cx + W2, y + Ht), (cx - W2, y + Ht)], "#a8762a", 5, gap=False)
+    p.shape([(cx - W2 + 7, y + 7), (cx + W2 - 7, y + 7), (cx + W2 - 7, y + Ht - 7), (cx - W2 + 7, y + Ht - 7)], "#efcc62", 2.4, ink=False)
+    sx = 1 if kind == "hac" else -1            # mặt trời: hạc ngóc về phải, lân ngoảnh về trái
+    p.cc.set_source_rgb(*hexc('#d4412f')); p.cc.arc(cx + sx * 35, y + 16, 6, 0, 7); p.cc.fill()
+    # mây cuộn
+    p.brush(cr([(cx - sx * 36, y + 22), (cx - sx * 30, y + 15), (cx - sx * 22, y + 20), (cx - sx * 26, y + 25)], False), 2.2, (0.1, 0.3), hexc('#7a5a2a'))
+    # sóng + núi đá
+    p.shape([(cx - 10, y + 80), (cx - 4, y + 68), (cx + 4, y + 66), (cx + 10, y + 80)], "#7d9a8c", 2.2, gap=False)
+    for k in range(3):
+        yy = y + 74 + k * 0
+        for dx in (-34, -20, 20, 34):
+            p.brush(cr([(cx + dx - 7, y + 80), (cx + dx - 3, y + 73), (cx + dx + 3, y + 73), (cx + dx + 7, y + 80)], False), 2, (0.1, 0.1), hexc('#3d5290'))
+    if kind == "hac":
+        wh = "#fbf8ef"
+        # cánh trái (sau) và cánh phải (trước) xoè lên, chót cánh đen
+        p.shape([(cx - 8, y + 48), (cx - 26, y + 30), (cx - 40, y + 14), (cx - 26, y + 18), (cx - 6, y + 38)], wh, 2.2)
+        p.shape([(cx - 38, y + 15), (cx - 30, y + 13), (cx - 27, y + 21), (cx - 34, y + 22)], "#2b2522", 1.4, ink=False)
+        p.shape([(cx - 2, y + 46), (cx + 2, y + 26), (cx + 10, y + 12), (cx + 12, y + 26), (cx + 6, y + 44)], wh, 2.2)
+        p.shape([(cx + 8, y + 13), (cx + 12, y + 12), (cx + 12, y + 22), (cx + 7, y + 22)], "#2b2522", 1.4, ink=False)
+        # thân
+        p.ellipse(cx - 2, y + 50, 15, 8, wh, 2.2, rot=-0.25, n=12)
+        # đuôi lông đen
+        p.shape([(cx - 16, y + 52), (cx - 26, y + 58), (cx - 22, y + 50)], "#2b2522", 1.4)
+        # cổ đen cong, đầu trắng, mào đỏ, mỏ dài
+        p.brush(cr([(cx + 10, y + 46), (cx + 18, y + 42), (cx + 22, y + 36), (cx + 26, y + 34)], False), 3.6, (0, 0), hexc('#2b2522'))
+        p.ellipse(cx + 28, y + 33, 4.5, 3.8, wh, 1.6, n=8)
+        p.cc.set_source_rgb(*hexc('#d4412f')); p.cc.arc(cx + 28, y + 29.5, 2.2, 0, 7); p.cc.fill()
+        p.line([(cx + 32, y + 33), (cx + 42, y + 36)], 1.8)
+        # chân dài duỗi về sau
+        p.line([(cx - 8, y + 56), (cx - 24, y + 66)], 1.6); p.line([(cx - 4, y + 57), (cx - 18, y + 69)], 1.6)
+    else:
+        jade, flame = "#5f9a8a", "#d8633a"
+        # đuôi xoè lửa
+        p.shape([(cx - 22, y + 46), (cx - 34, y + 40), (cx - 38, y + 30), (cx - 30, y + 34), (cx - 30, y + 26), (cx - 22, y + 38)], flame, 1.8)
+        # bốn chân, móng guốc
+        for dx in (-16, -8, 8, 16):
+            p.shape([(cx + dx - 3, y + 54), (cx + dx + 3, y + 54), (cx + dx + 3, y + 66), (cx + dx - 3, y + 66)], jade, 1.6, gap=False)
+            p.shape([(cx + dx - 4, y + 65), (cx + dx + 4, y + 65), (cx + dx + 4, y + 70), (cx + dx - 4, y + 70)], "#3a3533", 1.2, gap=False)
+        # thân có vảy
+        p.shape([(cx - 22, y + 46), (cx - 16, y + 38), (cx + 12, y + 37), (cx + 22, y + 42), (cx + 20, y + 56), (cx - 20, y + 56)], jade, 2.2)
+        for (vx, vy) in ((-12, 46), (-4, 44), (4, 46), (12, 46), (-8, 51), (0, 51), (8, 51)):
+            p.brush(cr([(cx + vx - 3, y + vy), (cx + vx, y + vy + 3), (cx + vx + 3, y + vy)], False), 1.2, (0, 0), hexc('#2f6b5e'))
+        # lửa ở khuỷu chân
+        for dx in (-14, 14): p.shape([(cx + dx - 4, y + 56), (cx + dx + 6, y + 58), (cx + dx + 2, y + 62)], flame, 1.2, ink=False)
+        # cổ + đầu ngoảnh lại nhìn mặt trời (góc trái); đầu to kiểu đầu rồng
+        p.shape([(cx + 10, y + 40), (cx + 16, y + 30), (cx + 26, y + 28), (cx + 24, y + 42)], jade, 2)
+        for (mx, my) in ((30, 14), (33, 22), (32, 31), (28, 38)):           # bờm lửa sau gáy
+            p.shape([(cx + mx - 6, y + my - 4), (cx + mx + 6, y + my - 2), (cx + mx - 2, y + my + 5)], flame, 1.4)
+        p.ellipse(cx + 19, y + 23, 12, 10, jade, 2.2, rot=0.15, n=12)
+        p.shape([(cx + 9, y + 19), (cx - 1, y + 22), (cx + 1, y + 28), (cx + 10, y + 29)], jade, 1.8)   # mõm
+        p.shape([(cx + 4, y + 30), (cx + 12, y + 30), (cx + 6, y + 37)], flame, 1.2)                   # râu cằm
+        p.line([(cx + 20, y + 14), (cx + 22, y + 4)], 2.4)                                             # một sừng
+        p.line([(cx + 1, y + 26), (cx + 8, y + 26)], 1.2)                                              # miệng
+        p.cc.set_source_rgb(*hexc('#1e1a18')); p.cc.arc(cx + 14, y + 20, 1.8, 0, 7); p.cc.fill()
+
 def quan_van():
     p = Pen(3); cx, cy = 330, 330
-    robe = "#5a6fae"
+    robe = "#4f67a8"
     for sx in (-1, 1): p.ellipse(cx + sx * 48, 676, 38, 18, "#3a3533", 6)
-    p.shape([(cx - 70, 462), (cx - 108, 520), (cx - 118, 600), (cx - 108, 666), (cx - 40, 678), (cx + 40, 678), (cx + 108, 666), (cx + 118, 600), (cx + 108, 520), (cx + 70, 462)], robe, 7)
-    p.shape([(cx - 110, 642), (cx, 656), (cx + 110, 642), (cx + 108, 668), (cx, 680), (cx - 108, 668)], "#41528a", 5.5)
-    p.shape([(cx - 42, 462), (cx + 20, 534), (cx + 36, 520), (cx - 12, 460)], "#f2f0ea", 5)
-    p.shape([(cx + 42, 462), (cx - 6, 514), (cx - 22, 500), (cx + 12, 460)], "#f2f0ea", 5)
-    p.shape([(cx - 36, 534), (cx + 36, 534), (cx + 36, 592), (cx - 36, 592)], "#d9b45c", 5, gap=False)
-    p.shape([(cx - 27, 541), (cx + 27, 541), (cx + 27, 585), (cx - 27, 585)], "#2f4a7a", 3, ink=False)
-    p.brush([(cx - 15, 577), (cx - 6, 556), (cx + 7, 552), (cx + 15, 562)], 3.2, (0, 0), hexc('#f4ecd8'))
-    p.cc.set_source_rgb(*hexc('#d94b38')); p.cc.arc(cx - 16, 548, 3.5, 0, 7); p.cc.fill()
-    p.shape([(cx - 116, 604), (cx, 616), (cx + 116, 604), (cx + 116, 624), (cx, 636), (cx - 116, 624)], "#b5402f", 5.5)
+    ao_dai(p, cx, robe, "#3d5290")
+    bo_tu(p, cx, 512, "hac")
+    p.shape([(cx - 116, 604), (cx, 616), (cx + 116, 604), (cx + 116, 624), (cx, 636), (cx - 116, 624)], "#a83a2c", 5.5)
     for k in range(-3, 4): p.ellipse(cx + k * 30, 621 - abs(k) * 1.5, 6.5, 6.5, "#e9e2c4", 3, n=8)
-    # arm holding a book against the body (viewer right)
-    p.shape([(cx + 74, 474), (cx + 126, 500), (cx + 142, 570), (cx + 124, 600), (cx + 96, 590), (cx + 92, 540), (cx + 78, 510)], robe, 7)
-    p.shape([(cx + 86, 540), (cx + 158, 528), (cx + 170, 598), (cx + 98, 610)], "#8a4a2e", 6, gap=False)
-    p.shape([(cx + 95, 547), (cx + 152, 537), (cx + 162, 592), (cx + 104, 602)], "#efe3c8", 3, ink=False)
-    p.line([(cx + 128, 532), (cx + 134, 604)], 4)
-    p.ellipse(cx + 108, 596, 17, 15, "#fbe3cf", 5)
-    # hat: flat wings, crown, low brim over the brows
+    # hai tay áo thụng rộng khép vào giữa ngực
     for sx in (-1, 1):
-        p.shape([(cx + sx * 100, 170), (cx + sx * 190, 158), (cx + sx * 246, 156), (cx + sx * 256, 180), (cx + sx * 246, 204), (cx + sx * 190, 204), (cx + sx * 100, 214)], "#4a4643", 6.5)
-    p.shape([(cx - 118, 250), (cx - 122, 140), (cx - 84, 84), (cx, 70), (cx + 84, 84), (cx + 122, 140), (cx + 118, 250)], "#55504c", 7)
+        p.shape([(cx + sx * 74, 474), (cx + sx * 114, 500), (cx + sx * 126, 544), (cx + sx * 104, 590), (cx + sx * 34, 598), (cx + sx * 30, 570), (cx + sx * 86, 560), (cx + sx * 92, 522)], robe, 7)
+    # mũ cánh chuồn triều Nguyễn: thân mã vĩ đen, cánh bịt vàng, bác sơn vàng phía trước
+    for sx in (-1, 1):
+        p.shape([(cx + sx * 100, 172), (cx + sx * 186, 160), (cx + sx * 236, 156), (cx + sx * 246, 180), (cx + sx * 236, 204), (cx + sx * 186, 202), (cx + sx * 100, 214)], "#3f3b39", 6.5)
+        p.ellipse(cx + sx * 244, 180, 14, 25, "#e0aa3e", 5, n=10)
+        p.brush(cr([(cx + sx * 150, 192), (cx + sx * 168, 172), (cx + sx * 192, 176), (cx + sx * 200, 190)], False), 4, (0.1, 0.3), hexc('#e0aa3e'))
+    p.shape([(cx - 118, 250), (cx - 122, 140), (cx - 84, 84), (cx, 70), (cx + 84, 84), (cx + 122, 140), (cx + 118, 250)], "#4a4643", 7)
+    for y in (112, 140, 168): p.brush([(cx - 100, y + 14), (cx, y), (cx + 100, y + 14)], 1.6, (0.1, 0.1), hexc('#6a6460'))
     face(p, cx, cy, "cuoi")
-    p.shape([(cx - 166, 300), (cx - 160, 236), (cx - 86, 206), (cx, 200), (cx + 86, 206), (cx + 160, 236), (cx + 166, 300), (cx + 86, 280), (cx, 276), (cx - 86, 280)], "#4a4643", 7)
-    p.brush([(cx - 98, 134), (cx - 40, 118), (cx + 40, 118), (cx + 98, 134)], 5, (0.15, 0.15), hexc('#f4efe6'))
-    # raised arm with a short writing brush (viewer left)
-    p.shape([(cx - 74, 474), (cx - 120, 470), (cx - 156, 430), (cx - 160, 396), (cx - 130, 390), (cx - 110, 424), (cx - 82, 440)], robe, 7)
-    p.shape([(cx - 176, 452), (cx - 164, 456), (cx - 132, 350), (cx - 144, 346)], "#d8b676", 5, gap=False)
-    p.shape([(cx - 144, 346), (cx - 132, 350), (cx - 126, 322), (cx - 134, 298), (cx - 146, 322)], "#2b2522", 4.5)
-    p.ellipse(cx - 148, 400, 20, 18, "#fbe3cf", 5.5)
+    p.shape([(cx - 166, 300), (cx - 160, 236), (cx - 86, 206), (cx, 200), (cx + 86, 206), (cx + 160, 236), (cx + 166, 300), (cx + 86, 280), (cx, 276), (cx - 86, 280)], "#3f3b39", 7)
+    p.brush(cr([(cx - 156, 288), (cx - 86, 270), (cx, 266), (cx + 86, 270), (cx + 156, 288)], False), 5, (0.05, 0.05), hexc('#e0aa3e'))
+    p.shape([(cx - 46, 236), (cx - 40, 208), (cx - 20, 198), (cx, 168), (cx + 20, 198), (cx + 40, 208), (cx + 46, 236), (cx, 228)], "#e0aa3e", 5)
+    p.ellipse(cx, 212, 9, 9, "#c9402f", 3, n=8)
+    # thẻ hốt ngà dựng thẳng giữa ngực, hai tay chắp cầm phía dưới
+    hw = 12
+    p.shape([(cx - hw, 596), (cx + hw, 596), (cx + hw - 1, 540), (cx + hw - 3, 494), (cx, 484), (cx - hw + 3, 494), (cx - hw + 1, 540)], "#efe6cf", 5)
+    p.brush([(cx - 8, 506), (cx + 8, 506)], 2, (0.1, 0.1), hexc('#b89a62'))
+    p.ellipse(cx - 2, 584, 24, 15, "#fbe3cf", 5.5)
+    p.ellipse(cx + 2, 566, 22, 13, "#fbe3cf", 5.5)
+    p.line([(cx - 12, 572), (cx + 14, 574)], 2.4)
     sparkles(p, [(cx + 186, 120, -0.6)])
     return p.render()
 
 def quan_vo():
     p = Pen(7); cx, cy = 330, 330
-    robe, bronze = "#b84a38", "#c9984f"
-    # đao held upright beside him (viewer left): pole planted, blade high
+    robe = "#b3432f"
+    # đao dựng thẳng bên người (bên trái người xem)
     px = cx - 176
     p.shape([(px - 7, 676), (px + 7, 676), (px + 7, 150), (px - 7, 150)], "#8a5a32", 5, gap=False)
-    p.shape([(px - 8, 156), (px - 30, 110), (px - 26, 52), (px + 2, 10), (px + 4, 60), (px + 16, 110), (px + 8, 156)], "#e6e2d8", 6)
-    p.line([(px - 12, 140), (px - 14, 90), (px - 2, 40)], 3)
-    p.shape([(px - 14, 150), (px + 14, 150), (px + 14, 166), (px - 14, 166)], bronze, 4, gap=False)
+    p.shape([(px - 8, 158), (px - 8, 96), (px - 14, 52), (px - 30, 22), (px + 4, 34), (px + 36, 70), (px + 50, 112), (px + 40, 146), (px + 10, 160)], "#e6e2d8", 6)
+    p.line([(px - 1, 150), (px - 1, 98), (px - 6, 60), (px - 16, 38)], 3)
+    p.ellipse(px + 20, 130, 5, 5, "#c9984f", 2.4, n=8)
+    p.shape([(px - 14, 150), (px + 14, 150), (px + 14, 166), (px - 14, 166)], "#c9984f", 4, gap=False)
     for k in range(4):
         p.brush(cr([(px + 4, 168), (px + 18 + k * 5, 190), (px + 12 + k * 8, 226)], False), 6, (0, 0.4), hexc('#d6463a'))
-    # boots
-    p.ellipse(cx - 50, 676, 40, 18, "#3a3533", 6); p.ellipse(cx + 50, 676, 40, 18, "#3a3533", 6)
-    # body
-    p.shape([(cx - 72, 462), (cx - 112, 520), (cx - 122, 600), (cx - 110, 662), (cx - 40, 672), (cx + 40, 672), (cx + 110, 662), (cx + 122, 600), (cx + 112, 520), (cx + 72, 462)], robe, 7)
-    for i, x in enumerate(range(-96, 97, 32)):
-        p.shape([(cx + x - 16, 604), (cx + x + 16, 604), (cx + x + 14, 658), (cx + x, 666), (cx + x - 14, 658)], bronze if i % 2 else "#b88740", 4.5, gap=False)
-    p.shape([(cx - 64, 478), (cx + 64, 478), (cx + 76, 536), (cx + 64, 596), (cx - 64, 596), (cx - 76, 536)], bronze, 6.5)
-    for row in range(4):
-        for col in range(-3, 4):
-            x = cx + col * 19 + (9 if row % 2 else 0); y = 494 + row * 24
-            if abs(x - cx) < 64: p.brush([(x - 8, y), (x, y + 7), (x + 8, y)], 2.3, (0, 0))
-    p.ellipse(cx, 534, 24, 24, "#f2e4b8", 5); p.ellipse(cx, 534, 12, 12, "#e3c47a", 3); p.soft(cx - 8, 526, 9, 9, (1, 1, 1, .9))
-    p.shape([(cx - 118, 592), (cx, 604), (cx + 118, 592), (cx + 118, 612), (cx, 624), (cx - 118, 612)], "#6e2a1e", 5.5)
-    p.ellipse(cx, 614, 15, 15, "#e6b552", 4.5)
+    # boots + leg wraps (xà cạp)
     for sx in (-1, 1):
-        p.shape([(cx + sx * 46, 468), (cx + sx * 104, 452), (cx + sx * 142, 490), (cx + sx * 122, 520), (cx + sx * 66, 506)], bronze, 6)
-    # right arm (viewer left) grips the pole firmly at chest height
-    p.shape([(cx - 92, 494), (cx - 130, 512), (cx - 162, 500), (cx - 170, 470), (cx - 140, 458), (cx - 104, 470)], robe, 6.5)
+        p.shape([(cx + sx * 50 - 22, 640), (cx + sx * 50 + 22, 640), (cx + sx * 50 + 20, 668), (cx + sx * 50 - 20, 668)], "#e8e1cf", 4, gap=False)
+        p.line([(cx + sx * 50 - 20, 650), (cx + sx * 50 + 20, 658)], 2.6)
+        p.ellipse(cx + sx * 50, 676, 40, 18, "#3a3533", 6)
+    ao_dai(p, cx, robe, "#8e3226")
+    bo_tu(p, cx, 512, "lan")
+    # đai lưng
+    p.shape([(cx - 118, 600), (cx, 612), (cx + 118, 600), (cx + 118, 622), (cx, 634), (cx - 118, 622)], "#5a2a1c", 5.5)
+    for k in range(-3, 4): p.shape([(cx + k * 30 - 7, 612 - abs(k) * 1.5), (cx + k * 30 + 7, 612 - abs(k) * 1.5), (cx + k * 30 + 7, 626 - abs(k) * 1.5), (cx + k * 30 - 7, 626 - abs(k) * 1.5)], "#e2b247", 2.6, gap=False)
+    # tay phải nắm cán đao, tay trái chống hông
+    p.shape([(cx - 78, 482), (cx - 130, 506), (cx - 162, 496), (cx - 170, 466), (cx - 140, 456), (cx - 100, 466)], robe, 6.5)
     p.ellipse(cx - 176, 474, 21, 24, "#fbe3cf", 5.5)
     p.line([(cx - 192, 466), (cx - 160, 468)], 3); p.line([(cx - 192, 480), (cx - 160, 482)], 3)
-    # left fist on the hip
-    p.shape([(cx + 92, 494), (cx + 136, 520), (cx + 146, 566), (cx + 120, 584), (cx + 100, 560), (cx + 96, 524)], robe, 6.5)
+    p.shape([(cx + 78, 482), (cx + 136, 520), (cx + 146, 566), (cx + 120, 584), (cx + 100, 560), (cx + 96, 524)], robe, 6.5)
     p.ellipse(cx + 116, 586, 19, 17, "#fbe3cf", 5)
-    # helmet: side flaps, dome, low brim, plume
-    for sx in (-1, 1):
-        p.shape([(cx + sx * 150, 270), (cx + sx * 176, 340), (cx + sx * 170, 398), (cx + sx * 144, 392), (cx + sx * 138, 300)], bronze, 6)
-    p.shape([(cx - 40, 96), (cx - 76, 50), (cx - 128, 30), (cx - 170, 44), (cx - 120, 56), (cx - 84, 84), (cx - 34, 116)], "#d0473a", 6)
     face(p, cx, cy, "nghiem")
-    p.shape([(cx - 168, 300), (cx - 164, 196), (cx - 100, 128), (cx, 110), (cx + 100, 128), (cx + 164, 196), (cx + 168, 300), (cx + 90, 278), (cx, 272), (cx - 90, 278)], bronze, 7)
-    p.shape([(cx - 166, 284), (cx - 90, 260), (cx, 254), (cx + 90, 260), (cx + 166, 284), (cx + 166, 304), (cx + 90, 282), (cx, 276), (cx - 90, 282), (cx - 166, 304)], "#7a2c20", 5)
-    p.brush([(cx - 104, 176), (cx - 62, 148), (cx - 20, 138)], 7, (0.2, 0.3), hexc('#f4e6c4'))
-    p.ellipse(cx, 108, 18, 14, "#e6b552", 5)
+    # khăn vấn chữ nhân: vòng khăn quấn ôm đầu, thấp và dẹt; hai lớp khăn bắt chéo hình chữ 人 giữa trán
+    p.shape([(cx - 170, 300), (cx - 176, 238), (cx - 146, 186), (cx - 80, 160), (cx, 154), (cx + 80, 160), (cx + 146, 186), (cx + 176, 238), (cx + 170, 300), (cx + 90, 282), (cx, 278), (cx - 90, 282)], "#7a2a22", 7)
+    for y in (200, 240):
+        p.brush(cr([(cx - 168, y + 44), (cx - 92, y + 14), (cx, y + 8), (cx + 92, y + 14), (cx + 168, y + 44)], False), 3, (0.05, 0.05), hexc('#46170f'))
+    p.shape([(cx - 18, 166), (cx + 8, 162), (cx - 58, 284), (cx - 86, 280)], "#93372b", 4.5, gap=False)
+    p.shape([(cx - 8, 162), (cx + 18, 166), (cx + 86, 280), (cx + 58, 284)], "#86302a", 4.5, gap=False)
     return p.render()
 
 def to_bgr(img): return np.dstack([img[..., 2], img[..., 1], img[..., 0], img[..., 3]])
 
 if __name__ == '__main__':
     A, B = quan_van(), quan_vo()
-    cv2.imwrite('van3.png', A); cv2.imwrite('vo3.png', B)
+    cv2.imwrite('/home/claude/studio/chibi/van3.png', A); cv2.imwrite('/home/claude/studio/chibi/vo3.png', B)
     sheet = np.full((H + 40, W * 2 + 20, 3), (226, 240, 247), np.float32)
     sheet += (fbm(W * 2 + 20, H + 40, 60, 2, 3)[..., None] - .5) * 14
     def put(img, x, y):
         h, w = img.shape[:2]; a = img[..., 3:4] / 255
         sheet[y:y+h, x:x+w] = sheet[y:y+h, x:x+w] * (1 - a) + img[..., :3] * a
     put(A, 0, 10); put(B, W + 20, 10)
-    cv2.imwrite('sheet3.png', sheet.astype(np.uint8))
+    cv2.imwrite('/home/claude/studio/chibi/sheet3.png', sheet.astype(np.uint8))
