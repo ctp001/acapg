@@ -1,0 +1,4 @@
+/* Tạo bởi scripts/build-nom-font.py — bản rút gọn Noto Serif TC (SIL OFL 1.1) */
+@font-face { font-family: "ACAPG Nom"; font-weight: 400 900; font-display: swap; src: url("./nom-0.woff2") format("woff2"); unicode-range: U+623F; }
+@font-face { font-family: "ACAPG Nom"; font-weight: 400 900; font-display: swap; src: url("./nom-1.woff2") format("woff2"); unicode-range: U+66F8; }
+@font-face { font-family: "ACAPG Nom"; font-weight: 400 900; font-display: swap; src: url("./nom-2.woff2") format("woff2"); unicode-range: U+5B78; }

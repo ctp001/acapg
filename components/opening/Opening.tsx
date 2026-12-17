@@ -1,0 +1,298 @@
+"use client";
+
+import "./opening.css";
+import Link from "next/link";
+import { useEffect, useRef, type CSSProperties } from "react";
+import { useAuth } from "@/lib/data/auth";
+import { BRAND } from "@/lib/brand";
+import { NOM, NOM_NA_TONG_FILE, SEAL } from "@/lib/nom";
+
+const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+const IMG = (n: string) => `${BASE}/thu-phong/${n}.webp`;
+
+/* Cảnh vẽ trên khung 3200 × 1440. d = độ sâu (càng lớn càng gần, trôi càng nhanh khi nhìn qua lại). */
+const SW = 3200, SH = 1440;
+type Layer = { n: string; x: number; y: number; w: number; h: number; d: number; sway?: { o: string; a: number; f: number; p: number }; flutter?: number };
+const SCENE: Layer[] = [
+  { n: "bg", x: 0, y: 0, w: 3200, h: 1440, d: 0.6 },
+  { n: "midL", x: 430, y: 30, w: 460, h: 834, d: 0.72, sway: { o: "0% 28%", a: 1.1, f: 0.9, p: 0 } },
+  { n: "midR", x: 1883, y: 20, w: 917, h: 587, d: 0.72, sway: { o: "100% 12%", a: 1.0, f: 0.8, p: 1.7 } },
+  { n: "table", x: 823, y: 915, w: 1354, h: 521, d: 0.86 },
+  { n: "paperC", x: 2380, y: 489, w: 366, h: 271, d: 0.92, flutter: 0.9 },
+  { n: "paperB", x: 934, y: 826, w: 526, h: 394, d: 0.95, flutter: 0.6 },
+  { n: "paperA", x: 2132, y: 640, w: 651, h: 569, d: 1.05, flutter: 1.0 },
+];
+/* Cành mai tiền cảnh, neo theo mép màn hình (mờ vì gần mắt). */
+const FG = [
+  { n: "fgL", side: "trai", w: 1100, h: 1440, hFrac: 1, sway: { o: "12% 100%", a: 1.6, f: 0.7, p: 0.6 } },
+  { n: "fgR", side: "phai", w: 1300, h: 1000, hFrac: 1000 / 1440, sway: { o: "100% 6%", a: 1.4, f: 0.75, p: 2.4 } },
+] as const;
+
+/* Quạt xếp nhỏ màu nâu mực */
+function Fan({ className }: { className?: string }) {
+  const n = 11, a0 = Math.PI * 1.1, a1 = Math.PI * 1.9, R = 20, r = 4;
+  const st = (a1 - a0) / n;
+  const pt = (a: number, rad: number) => `${(24 + rad * Math.cos(a)).toFixed(2)} ${(24 + rad * Math.sin(a)).toFixed(2)}`;
+  return (
+    <svg viewBox="0 0 48 28" className={className} aria-hidden>
+      {Array.from({ length: n }, (_, i) => {
+        const a = a0 + i * st + st * 0.16, b = a0 + (i + 1) * st - st * 0.16;
+        return <path key={i} d={`M${pt(a, r)}L${pt(a, R)}L${pt(b, R)}L${pt(b, r)}Z`} />;
+      })}
+      <circle cx="24" cy="24" r="2.2" />
+    </svg>
+  );
+}
+
+export function Opening() {
+  const { profile, loading } = useAuth();
+  const rootRef = useRef<HTMLDivElement>(null);
+  const sceneRef = useRef<HTMLDivElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+
+  useEffect(() => {
+    const root = rootRef.current!, scene = sceneRef.current!, cv = canvasRef.current!;
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const layers = [...scene.querySelectorAll<HTMLElement>("[data-d]")];
+    const fgs = [...root.querySelectorAll<HTMLElement>("[data-fg]")];
+    const title = root.querySelector<HTMLElement>(".tp-chu")!;
+
+    let vw = 0, vh = 0, k = 1, camMax = 0, dpr = 1;
+    const resize = () => {
+      vw = innerWidth; vh = innerHeight;
+      k = Math.max((vh * 1.06) / SH, vw / (SW * 0.7));
+      scene.style.width = `${SW * k}px`;
+      scene.style.height = `${SH * k}px`;
+      // nền (d = 0.6) không được lộ mép
+      camMax = Math.max(0, (SW * k / 2 - vw / 2) / (0.6 * k)) * 0.92;
+      dpr = Math.min(2, devicePixelRatio || 1);
+      cv.width = vw * dpr; cv.height = vh * dpr;
+    };
+    resize();
+    addEventListener("resize", resize);
+
+    /* ---- nhìn qua lại: kéo, lăn chuột, phím, rê chuột ---- */
+    let base = 0, baseT = 0, mx = 0, my = 0, cam = 0, camY = 0, lastInput = -1e9, gust = 0;
+    const clamp = (v: number) => Math.max(-camMax, Math.min(camMax, v));
+    let drag: { x: number; b: number; id: number } | null = null;
+    const onDown = (e: PointerEvent) => {
+      if ((e.target as Element).closest("a,button")) return;
+      drag = { x: e.clientX, b: baseT, id: e.pointerId };
+      root.setPointerCapture(e.pointerId);
+      root.classList.add("dang-keo");
+    };
+    let lastX = 0, lastT = 0;
+    const onMove = (e: PointerEvent) => {
+      mx = (e.clientX / vw - 0.5) * 2; my = (e.clientY / vh - 0.5) * 2;
+      const now = performance.now();
+      if (lastT) gust = Math.min(1.6, gust + Math.abs(e.clientX - lastX) / Math.max(8, now - lastT) * 0.05);
+      lastX = e.clientX; lastT = now;
+      if (drag && e.pointerId === drag.id) { baseT = clamp(drag.b - (e.clientX - drag.x) / k * 1.3); lastInput = now; }
+    };
+    const onUp = (e: PointerEvent) => { if (drag && e.pointerId === drag.id) { drag = null; root.classList.remove("dang-keo"); } };
+    const onWheel = (e: WheelEvent) => {
+      if (e.ctrlKey) return;
+      e.preventDefault();
+      const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+      baseT = clamp(baseT + d / k * 0.9); lastInput = performance.now();
+      gust = Math.min(1.6, gust + Math.abs(d) * 0.002);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "ArrowLeft") { baseT = clamp(baseT - camMax * 0.35); lastInput = performance.now(); }
+      if (e.key === "ArrowRight") { baseT = clamp(baseT + camMax * 0.35); lastInput = performance.now(); }
+    };
+    root.addEventListener("pointerdown", onDown);
+    addEventListener("pointermove", onMove);
+    addEventListener("pointerup", onUp);
+    addEventListener("pointercancel", onUp);
+    root.addEventListener("wheel", onWheel, { passive: false });
+    addEventListener("keydown", onKey);
+
+    /* ---- cánh mai bay và bụi nắng ---- */
+    const ctx = cv.getContext("2d")!;
+    const sprite = (blur: number) => {
+      const c = document.createElement("canvas"); c.width = c.height = 64;
+      const g = c.getContext("2d")!;
+      g.filter = blur ? `blur(${blur}px)` : "none";
+      g.translate(32, 32);
+      const grd = g.createRadialGradient(-6, -2, 1, 0, 0, 22);
+      grd.addColorStop(0, "#fffdf6"); grd.addColorStop(0.7, "#f4ead6"); grd.addColorStop(1, "#d9c6a4");
+      g.fillStyle = grd;
+      g.beginPath(); g.ellipse(0, 0, 20, 14, 0, 0, Math.PI * 2); g.fill();
+      g.globalCompositeOperation = "destination-out";
+      g.beginPath(); g.ellipse(22, 0, 6, 4, 0, 0, Math.PI * 2); g.fill();
+      return c;
+    };
+    const sharp = sprite(0), soft = sprite(5);
+    type Petal = { x: number; y: number; z: number; vx: number; vy: number; r: number; vr: number; f: number; vf: number };
+    const many = vw < 700 ? 34 : 70;
+    const spawn = (p: Partial<Petal> = {}): Petal => ({
+      x: Math.random() * vw, y: Math.random() * vh, z: 0.35 + Math.random() * 1.35,
+      vx: 0, vy: 0, r: Math.random() * 6.3, vr: (Math.random() - 0.5) * 2, f: Math.random() * 6.3, vf: 1.5 + Math.random() * 2.5, ...p,
+    });
+    const petals = Array.from({ length: many }, () => spawn());
+    const motes = Array.from({ length: 36 }, () => ({ x: Math.random(), y: Math.random(), s: 0.6 + Math.random() * 1.6, p: Math.random() * 6.3 }));
+
+    /* ---- vòng lặp ---- */
+    let raf = 0, t0 = performance.now(), prev = t0;
+    const frame = (now: number) => {
+      const dt = Math.min(0.05, (now - prev) / 1000); prev = now;
+      const t = (now - t0) / 1000;
+      // khi không ai chạm, máy quay tự đưa qua lại thật chậm
+      const idle = now - lastInput > 5000;
+      if (idle && !reduced) baseT += (Math.sin(t * 0.07) * camMax * 0.55 - baseT) * Math.min(1, dt * 0.25);
+      base += (baseT - base) * (1 - Math.exp(-dt / 0.35));
+      const target = clamp(base + (reduced ? 0 : mx * camMax * 0.22));
+      cam += (target - cam) * (1 - Math.exp(-dt / 0.45));
+      camY += ((reduced ? 0 : my * 14) - camY) * (1 - Math.exp(-dt / 0.5));
+      gust *= Math.exp(-dt * 0.8);
+      const wind = reduced ? 0 : 0.55 + 0.22 * Math.sin(t * 0.43) + 0.14 * Math.sin(t * 1.27 + 1) + 0.09 * Math.sin(t * 2.9) + gust;
+
+      const sx0 = vw / 2 - (SW / 2) * k, sy0 = vh / 2 - (SH / 2) * k - camY * 0.4;
+      scene.style.transform = `translate3d(${sx0}px,${sy0}px,0)`;
+      for (const el of layers) {
+        const d = Number(el.dataset.d);
+        let tr = `translate3d(${-cam * d * k}px,${camY * (d - 0.6) * 1.4}px,0)`;
+        const a = Number(el.dataset.a || 0);
+        if (a) tr += ` rotate(${a * wind * (0.55 * Math.sin(t * Number(el.dataset.f) + Number(el.dataset.p)) + 0.45)}deg)`;
+        const fl = Number(el.dataset.fl || 0);
+        if (fl) {
+          const w = fl * wind;
+          tr += ` translateY(${Math.sin(t * 1.3 + fl * 4) * 10 * w}px) rotate(${Math.sin(t * 1.9 + fl * 7) * 2.4 * w}deg) skewX(${Math.sin(t * 2.7 + fl) * 3 * w}deg) scaleY(${1 + Math.sin(t * 3.3 + fl * 2) * 0.025 * w})`;
+        }
+        el.style.transform = tr;
+      }
+      for (const el of fgs) {
+        const a = Number(el.dataset.a);
+        el.style.transform = `translate3d(${-cam * 0.42 * k}px,${camY * 0.9}px,0) rotate(${a * wind * (0.55 * Math.sin(t * Number(el.dataset.f) + Number(el.dataset.p)) + 0.45)}deg)`;
+      }
+      title.style.transform = `translate3d(${-cam * 0.06 * k}px,${camY * -0.2}px,0)`;
+
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, vw, vh);
+      if (!reduced) {
+        // bụi nắng quanh khung cửa
+        ctx.globalCompositeOperation = "lighter";
+        for (const m of motes) {
+          m.y -= dt * 0.006 * m.s; m.x += dt * 0.004 * wind;
+          if (m.y < 0) m.y = 1; if (m.x > 1) m.x = 0;
+          const x = vw * (0.3 + m.x * 0.4) - cam * 0.6 * k * 0.4, y = vh * (0.1 + m.y * 0.7);
+          ctx.globalAlpha = 0.18 + 0.18 * Math.sin(t * 1.3 + m.p);
+          ctx.fillStyle = "#fff4d6";
+          ctx.beginPath(); ctx.arc(x, y, m.s, 0, 6.3); ctx.fill();
+        }
+        ctx.globalCompositeOperation = "source-over";
+        for (const p of petals) {
+          const z = p.z;
+          p.vx += ((wind * 90 + 18) * z - p.vx) * dt * 0.9;
+          p.vy += ((22 + 14 * Math.sin(t * 0.8 + p.f)) * z - p.vy) * dt * 0.9;
+          p.x += (p.vx + Math.sin(t * 1.7 + p.f) * 14 * z) * dt;
+          p.y += p.vy * dt;
+          p.r += p.vr * dt * (0.5 + wind); p.f += p.vf * dt;
+          const px = p.x - cam * k * (z - 0.6) * 0.5;
+          if (px > vw + 60 || p.y > vh + 60) Object.assign(p, spawn(Math.random() < 0.6 ? { x: -40 + cam * k * (p.z - 0.6) * 0.5, y: Math.random() * vh * 0.8 } : { y: -30 }));
+          const size = 5 + z * 9;
+          ctx.save();
+          ctx.translate(px, p.y); ctx.rotate(p.r); ctx.scale(1, 0.25 + 0.75 * Math.abs(Math.cos(p.f)));
+          ctx.globalAlpha = z > 1.3 ? 0.55 : 0.85;
+          ctx.drawImage(z > 1.3 ? soft : sharp, -size, -size, size * 2, size * 2);
+          ctx.restore();
+        }
+        ctx.globalAlpha = 1;
+      }
+      raf = requestAnimationFrame(frame);
+    };
+    raf = requestAnimationFrame(frame);
+    requestAnimationFrame(() => root.classList.add("da-mo"));
+
+    return () => {
+      cancelAnimationFrame(raf);
+      removeEventListener("resize", resize);
+      root.removeEventListener("pointerdown", onDown);
+      removeEventListener("pointermove", onMove);
+      removeEventListener("pointerup", onUp);
+      removeEventListener("pointercancel", onUp);
+      root.removeEventListener("wheel", onWheel);
+      removeEventListener("keydown", onKey);
+    };
+  }, []);
+
+  const signedIn = !loading && !!profile;
+  const fontFace = `@font-face{font-family:"Nom Na Tong";src:local("Nom Na Tong"),local("NomNaTong-Regular")${NOM_NA_TONG_FILE ? `,url("${BASE}${NOM_NA_TONG_FILE}") format("truetype")` : ""};font-display:swap}`;
+  const pct = (v: number, of: number) => `${(v / of) * 100}%`;
+
+  return (
+    <div ref={rootRef} className="tp" lang="vi">
+      <style>{fontFace}</style>
+
+      <div className="tp-canh" ref={sceneRef} aria-hidden>
+        {SCENE.map((l) => (
+          <div
+            key={l.n}
+            data-d={l.d}
+            data-a={l.sway?.a}
+            data-f={l.sway?.f}
+            data-p={l.sway?.p}
+            data-fl={l.flutter}
+            className={`tp-lop tp-lop--${l.n}`}
+            style={{ left: pct(l.x, SW), top: pct(l.y, SH), width: pct(l.w, SW), height: pct(l.h, SH), transformOrigin: l.sway?.o ?? "50% 50%" }}
+          >
+            <img src={IMG(l.n)} alt="" draggable={false} />
+            {l.n === "bg" && <><i className="tp-nang" /><i className="tp-tia" /></>}
+          </div>
+        ))}
+      </div>
+
+      <canvas ref={canvasRef} className="tp-hoa" aria-hidden />
+
+      {FG.map((f) => (
+        <div
+          key={f.n}
+          data-fg
+          data-a={f.sway.a}
+          data-f={f.sway.f}
+          data-p={f.sway.p}
+          className={`tp-gan tp-gan--${f.side}`}
+          style={{ height: `${f.hFrac * 104}vh`, aspectRatio: `${f.w} / ${f.h}`, transformOrigin: f.sway.o } as CSSProperties}
+          aria-hidden
+        >
+          <img src={IMG(f.n)} alt="" draggable={false} />
+        </div>
+      ))}
+
+      <div className="tp-mo-anh" aria-hidden />
+
+      <header className="tp-dau">
+        <span className="tp-hieu">{BRAND.name}<small>by {BRAND.org}</small></span>
+        {!signedIn && <Link href="/login/" className="tp-lien">Đăng nhập</Link>}
+      </header>
+
+      <main className="tp-chu">
+        <div className="tp-tua">
+          <div className="tp-nom" lang="vi-Hani" title={NOM.thuPhong.quoc}>
+            {[...NOM.thuPhong.han].map((c, i) => <span key={i} style={{ "--i": i } as CSSProperties}>{c}</span>)}
+          </div>
+          <h1 className="tp-ten" aria-label="Thư phòng ACAPG">
+            <span className="tp-ten-1">Thư</span>
+            <span className="tp-ten-2">Phòng</span>
+            <Fan className="tp-quat tp-quat--1" />
+            <Fan className="tp-quat tp-quat--2" />
+          </h1>
+          <div className="tp-cot" aria-hidden={false}>
+            <p>Đèn khuya<br />sách mở</p>
+            <Fan className="tp-but" />
+            <p>{BRAND.name}<br />luyện thi<br />SAT</p>
+          </div>
+        </div>
+        <p className="tp-dan">Mỗi ngày một trang, mỗi tuần một đề. Ngồi xuống, mài mực, rồi bắt đầu.</p>
+        <nav className="tp-nut" aria-label="Bắt đầu">
+          <Link href={signedIn ? "/home/" : "/login/"} className="tp-vao">Vào thư phòng <span aria-hidden>→</span></Link>
+          <Link href={signedIn ? "/sat/practice-tests/" : "/signup/"} className="tp-phu">{signedIn ? "Đề thi thử" : "Tạo tài khoản"}</Link>
+          <span className="tp-an" lang="vi-Hani" aria-hidden>{SEAL.hoc}</span>
+        </nav>
+      </main>
+
+      <p className="tp-goi-y" aria-hidden><span>‹</span> <b className="tp-chuot">kéo hoặc lăn chuột</b><b className="tp-vuot">vuốt</b> để nhìn quanh thư phòng <span>›</span></p>
+    </div>
+  );
+}
