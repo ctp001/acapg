@@ -98,7 +98,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const { data, error } = await supabase!.auth.signUp({
       email,
       password,
-      options: { data: { full_name: fullName }, emailRedirectTo: siteUrl("/sat/") },
+      options: { data: { full_name: fullName }, emailRedirectTo: siteUrl("/home/") },
     });
     if (error) throw new Error(error.message);
     return { needsConfirmation: !data.session };
@@ -106,7 +106,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const signInWithGoogle = useCallback(async () => {
     if (isDemoMode) throw new Error("Google sign-in needs Supabase to be configured (see README).");
-    const { error } = await supabase!.auth.signInWithOAuth({ provider: "google", options: { redirectTo: siteUrl("/sat/") } });
+    const { error } = await supabase!.auth.signInWithOAuth({ provider: "google", options: { redirectTo: siteUrl("/home/") } });
     if (error) throw new Error(error.message);
   }, []);
 

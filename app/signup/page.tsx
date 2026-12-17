@@ -19,7 +19,7 @@ export default function SignupPage() {
   const [sent, setSent] = useState(false);
 
   useEffect(() => {
-    if (!loading && profile) router.replace("/sat/");
+    if (!loading && profile) router.replace("/home/");
   }, [loading, profile, router]);
 
   if (sent) {

@@ -87,7 +87,7 @@
 .tp-dau { position: absolute; z-index: 6; inset: 0 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 22px clamp(20px, 4vw, 48px); color: var(--kem); }
 .tp-hieu { font: 600 15px/1 "Noto Serif", serif; letter-spacing: 0.32em; text-transform: uppercase; text-shadow: 0 1px 8px rgba(40, 20, 5, 0.6); }
 .tp-hieu small { margin-left: 10px; font-size: 10px; letter-spacing: 0.3em; opacity: 0.8; }
-.tp-lien { font-size: 14px; color: var(--kem); text-decoration: none; border-bottom: 1px solid rgba(246, 236, 216, 0.5); padding-bottom: 2px; text-shadow: 0 1px 8px rgba(40, 20, 5, 0.6); }
+.tp-lien { font: 14px "Noto Serif", serif; cursor: pointer; background: none; color: var(--kem); text-decoration: none; border-bottom: 1px solid rgba(246, 236, 216, 0.5); padding-bottom: 2px; text-shadow: 0 1px 8px rgba(40, 20, 5, 0.6); }
 
 .tp-chu {
   position: absolute;
@@ -132,7 +132,7 @@
 .tp-dan { margin: clamp(14px, 2.6vh, 26px) 0 0; font: italic 400 clamp(15px, 2vh, 18px)/1.6 "Noto Serif", serif; color: var(--nau-dam); text-shadow: 0 0 16px rgba(255, 249, 232, 0.95); max-width: 460px; }
 .tp-nut { position: relative; display: flex; align-items: center; gap: 22px; margin-top: clamp(14px, 2.6vh, 26px); }
 .tp-vao, .tp-phu { font: 600 16px "Noto Serif", serif; text-decoration: none; transition: transform 0.25s ease, color 0.25s, background-color 0.25s; }
-.tp-vao { color: var(--kem); background: var(--nau); padding: 11px 22px; box-shadow: 0 8px 20px rgba(74, 38, 11, 0.28), inset 0 0 0 1px rgba(255, 236, 200, 0.25); }
+.tp-vao { cursor: pointer; border: 0; color: var(--kem); background: var(--nau); padding: 11px 22px; box-shadow: 0 8px 20px rgba(74, 38, 11, 0.28), inset 0 0 0 1px rgba(255, 236, 200, 0.25); }
 .tp-vao:hover { transform: translateY(-2px); background: #7d4516; }
 .tp-vao span { display: inline-block; transition: translate 0.25s; }
 .tp-vao:hover span { translate: 4px 0; }
@@ -246,3 +246,8 @@
   writing-mode: vertical-rl;
 }
 .tp-kicker { margin: clamp(10px, 1.8vh, 18px) 0 0; font: 600 clamp(12px, 1.5vh, 14px) "Noto Serif", serif; letter-spacing: 0.3em; text-transform: uppercase; color: var(--nau); text-shadow: 0 0 12px rgba(255, 249, 232, 0.95); }
+
+/* thẻ đăng nhập trên cảnh */
+.tp-chu--the { top: 50%; width: auto; }
+.tp-chu--the .au-cuon { animation: tp-mo-cuon 0.9s cubic-bezier(0.3, 0.7, 0.2, 1) both; }
+@keyframes tp-mo-cuon { from { clip-path: inset(0 0 100% 0); opacity: 0.4; } to { clip-path: inset(-40px -40px -40px -40px); opacity: 1; } }

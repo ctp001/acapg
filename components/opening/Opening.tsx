@@ -2,10 +2,13 @@
 
 import "./opening.css";
 import Link from "next/link";
-import { useEffect, useRef, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { useAuth } from "@/lib/data/auth";
 import { BRAND } from "@/lib/brand";
 import { NOM, NOM_NA_TONG_FILE, SEAL } from "@/lib/nom";
+import { AuthCard } from "@/components/shell/AuthCard";
+import { LOGIN_SUBTITLE, LOGIN_TITLE, LoginFooter, LoginForm } from "@/components/shell/LoginForm";
+import { t } from "@/lib/i18n";
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const IMG = (n: string) => `${BASE}/thu-phong/${n}.webp`;
@@ -29,17 +32,29 @@ const FG = [
   { n: "fgR", side: "phai", w: 1300, h: 1000, hFrac: 1000 / 1440, sway: { o: "100% 6%", a: 1.4, f: 0.75, p: 2.4 } },
 ] as const;
 
-/* Câu đối (Nguyễn Công Trứ). Vế trên treo bên phải, vế dưới bên trái — theo lối treo câu đối. */
+/* Câu đối (Nguyễn Công Trứ). Vế trên bên trái để đọc xuôi từ trái sang phải. */
 const CAU_DOI = [
-  { side: "phai", x: 2315, text: "Đã mang tiếng ở trong trời đất" },
-  { side: "trai", x: 885, text: "Phải có danh gì với núi sông" },
+  { side: "trai", x: 885, text: "Đã mang tiếng ở trong trời đất" },
+  { side: "phai", x: 2315, text: "Phải có danh gì với núi sông" },
 ];
 
-export function Opening() {
+/**
+ * Cảnh thư phòng. `panel` (thẻ đăng nhập/đăng ký…) thay cho chữ tiêu đề; ở trang mở đầu,
+ * bấm "Vào thư phòng" khi chưa đăng nhập thì mở thẻ đăng nhập ngay trên cảnh.
+ */
+export function Opening({ panel }: { panel?: ReactNode }) {
   const { profile, loading } = useAuth();
   const rootRef = useRef<HTMLDivElement>(null);
   const sceneRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const [loginOpen, setLoginOpen] = useState(false);
+  const shown = panel ?? (loginOpen ? (
+    <AuthCard title={t(LOGIN_TITLE)} subtitle={t(LOGIN_SUBTITLE)} footer={<LoginFooter />} onClose={() => setLoginOpen(false)}>
+      <LoginForm next="/home/" />
+    </AuthCard>
+  ) : null);
+  const panelOn = useRef(false);
+  panelOn.current = !!shown;
 
   useEffect(() => {
     const root = rootRef.current!, scene = sceneRef.current!, cv = canvasRef.current!;
@@ -69,7 +84,7 @@ export function Opening() {
     const clamp = (v: number) => Math.max(-camMax, Math.min(camMax, v));
     let drag: { x: number; b: number; id: number } | null = null;
     const onDown = (e: PointerEvent) => {
-      if ((e.target as Element).closest("a,button")) return;
+      if ((e.target as Element).closest("a,button,input,label,textarea,select,.au-cuon")) return;
       drag = { x: e.clientX, b: baseT, id: e.pointerId };
       root.setPointerCapture(e.pointerId);
       root.classList.add("dang-keo");
@@ -84,13 +99,15 @@ export function Opening() {
     };
     const onUp = (e: PointerEvent) => { if (drag && e.pointerId === drag.id) { drag = null; root.classList.remove("dang-keo"); } };
     const onWheel = (e: WheelEvent) => {
-      if (e.ctrlKey) return;
+      if (e.ctrlKey || (e.target as Element).closest(".au-cuon")) return;
       e.preventDefault();
       const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
       baseT = clamp(baseT + d / k * 0.9); lastInput = performance.now();
       gust = Math.min(1.6, gust + Math.abs(d) * 0.002);
     };
     const onKey = (e: KeyboardEvent) => {
+      if ((e.target as Element).closest?.("input,textarea,select")) return;
+      if (e.key === "Escape") setLoginOpen(false);
       if (e.key === "ArrowLeft") { baseT = clamp(baseT - camMax * 0.35); lastInput = performance.now(); }
       if (e.key === "ArrowRight") { baseT = clamp(baseT + camMax * 0.35); lastInput = performance.now(); }
     };
@@ -133,7 +150,7 @@ export function Opening() {
       const t = (now - t0) / 1000;
       // khi không ai chạm, máy quay tự đưa qua lại thật chậm
       const idle = now - lastInput > 5000;
-      if (idle && !reduced) baseT += (Math.sin(t * 0.07) * camMax * 0.55 - baseT) * Math.min(1, dt * 0.25);
+      if (idle && !reduced) baseT += (Math.sin(t * 0.07) * camMax * (panelOn.current ? 0.3 : 0.55) - baseT) * Math.min(1, dt * 0.25);
       base += (baseT - base) * (1 - Math.exp(-dt / 0.35));
       const target = clamp(base + (reduced ? 0 : mx * camMax * 0.22));
       cam += (target - cam) * (1 - Math.exp(-dt / 0.45));
@@ -159,7 +176,7 @@ export function Opening() {
         const a = Number(el.dataset.a);
         el.style.transform = `translate3d(${-cam * FG_DRIFT * k}px,${camY * 0.9}px,0) rotate(${a * wind * (0.55 * Math.sin(t * Number(el.dataset.f) + Number(el.dataset.p)) + 0.45)}deg)`;
       }
-      title.style.transform = `translate3d(${-cam * 0.55 * k}px,${camY * -0.2}px,0)`;
+      title.style.transform = panelOn.current ? "none" : `translate3d(${-cam * 0.55 * k}px,${camY * -0.2}px,0)`;
 
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, vw, vh);
@@ -239,7 +256,7 @@ export function Opening() {
                   <figure key={c.side} className={`tp-doi tp-doi--${c.side}`} style={{ left: pct(c.x, SW) }}>
                     <span className="tp-doi-day" />
                     <blockquote>{c.text.split(" ").map((w, i) => <span key={i}>{w}</span>)}</blockquote>
-                    {c.side === "trai" && <figcaption>Nguyễn Công Trứ</figcaption>}
+                    {c.side === "phai" && <figcaption>Nguyễn Công Trứ</figcaption>}
                   </figure>
                 ))}
               </>
@@ -269,10 +286,11 @@ export function Opening() {
 
       <header className="tp-dau">
         <span className="tp-hieu">{BRAND.name}<small>by {BRAND.org}</small></span>
-        {!signedIn && <Link href="/login/" className="tp-lien">Đăng nhập</Link>}
+        {!signedIn && !shown && <button type="button" onClick={() => setLoginOpen(true)} className="tp-lien">Đăng nhập</button>}
       </header>
 
-      <main className="tp-chu">
+      <main className={shown ? "tp-chu tp-chu--the" : "tp-chu"}>
+        {shown ?? (<>
         <div className="tp-tua">
           <div className="tp-nom" lang="vi-Hani" title={NOM.thuPhong.quoc}>
             {[...NOM.thuPhong.han].map((c, i) => <span key={i} style={{ "--i": i } as CSSProperties}>{c}</span>)}
@@ -285,10 +303,13 @@ export function Opening() {
         <p className="tp-kicker">{BRAND.name} · luyện thi Digital SAT</p>
         <p className="tp-dan">Mỗi ngày một trang, mỗi tuần một đề. Ngồi xuống, mài mực, rồi bắt đầu.</p>
         <nav className="tp-nut" aria-label="Bắt đầu">
-          <Link href={signedIn ? "/home/" : "/login/"} className="tp-vao">Vào thư phòng <span aria-hidden>→</span></Link>
+          {signedIn
+            ? <Link href="/home/" className="tp-vao">Vào thư phòng <span aria-hidden>→</span></Link>
+            : <button type="button" onClick={() => setLoginOpen(true)} className="tp-vao">Vào thư phòng <span aria-hidden>→</span></button>}
           <Link href={signedIn ? "/sat/practice-tests/" : "/signup/"} className="tp-phu">{signedIn ? "Đề thi thử" : "Tạo tài khoản"}</Link>
           <span className="tp-an" lang="vi-Hani" aria-hidden>{SEAL.hoc}</span>
         </nav>
+        </>)}
       </main>
 
       <p className="tp-goi-y" aria-hidden><span>‹</span> <b className="tp-chuot">kéo hoặc lăn chuột</b><b className="tp-vuot">vuốt</b> để nhìn quanh thư phòng <span>›</span></p>
