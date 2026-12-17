@@ -3,7 +3,7 @@ import sys, math, numpy as np, cv2, cairocffi as cairo
 sys.path.insert(0, '/home/claude/studio')
 from lib import fbm, vnoise, blur
 
-W, H = 660, 720
+W, H = 660, 790
 def hexc(h): h = h.lstrip('#'); return tuple(int(h[i:i+2], 16) / 255 for i in (0, 2, 4))
 INK = hexc('#231d1a')
 
@@ -24,7 +24,7 @@ class Pen:
     def __init__(s, seed=1):
         s.cs = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); s.cc = cairo.Context(s.cs)
         s.kc = s.cc  # one layer: each shape's ink sits on its own fill, later shapes cover it
-        s.cc.set_antialias(cairo.ANTIALIAS_BEST)
+        s.cc.set_antialias(cairo.ANTIALIAS_BEST); s.cc.translate(0, 60)
         s.rng = np.random.RandomState(seed)
 
     def brush(s, pts, w=6.5, taper=(0.3, 0.3), col=INK, ctx=None):
@@ -240,18 +240,20 @@ def quan_van():
     sparkles(p, [(cx + 186, 120, -0.6)])
     return p.render()
 
+RAISE = 0
 def quan_vo():
     p = Pen(7); cx, cy = 330, 330
     robe = "#b3432f"
+    R = RAISE
     # đao dựng thẳng bên người (bên trái người xem)
     px = cx - 176
-    p.shape([(px - 7, 676), (px + 7, 676), (px + 7, 150), (px - 7, 150)], "#8a5a32", 5, gap=False)
-    p.shape([(px - 8, 158), (px - 8, 96), (px - 14, 52), (px - 30, 22), (px + 4, 34), (px + 36, 70), (px + 50, 112), (px + 40, 146), (px + 10, 160)], "#e6e2d8", 6)
-    p.line([(px - 1, 150), (px - 1, 98), (px - 6, 60), (px - 16, 38)], 3)
-    p.ellipse(px + 20, 130, 5, 5, "#c9984f", 2.4, n=8)
-    p.shape([(px - 14, 150), (px + 14, 150), (px + 14, 166), (px - 14, 166)], "#c9984f", 4, gap=False)
+    p.shape([(px - 7, 676 - R), (px + 7, 676 - R), (px + 7, 150 - R), (px - 7, 150 - R)], "#8a5a32", 5, gap=False)
+    p.shape([(px - 8, 158 - R), (px - 8, 96 - R), (px - 14, 52 - R), (px - 30, 22 - R), (px + 4, 34 - R), (px + 36, 70 - R), (px + 50, 112 - R), (px + 40, 146 - R), (px + 10, 160 - R)], "#e6e2d8", 6)
+    p.line([(px - 1, 150 - R), (px - 1, 98 - R), (px - 6, 60 - R), (px - 16, 38 - R)], 3)
+    p.ellipse(px + 20, 130 - R, 5, 5, "#c9984f", 2.4, n=8)
+    p.shape([(px - 14, 150 - R), (px + 14, 150 - R), (px + 14, 166 - R), (px - 14, 166 - R)], "#c9984f", 4, gap=False)
     for k in range(4):
-        p.brush(cr([(px + 4, 168), (px + 18 + k * 5, 190), (px + 12 + k * 8, 226)], False), 6, (0, 0.4), hexc('#d6463a'))
+        p.brush(cr([(px + 4, 168 - R), (px + 18 + k * 5, 190 - R), (px + 12 + k * 8, 226 - R)], False), 6, (0, 0.4), hexc('#d6463a'))
     # boots + leg wraps (xà cạp)
     for sx in (-1, 1):
         p.shape([(cx + sx * 50 - 22, 640), (cx + sx * 50 + 22, 640), (cx + sx * 50 + 20, 668), (cx + sx * 50 - 20, 668)], "#e8e1cf", 4, gap=False)
@@ -263,9 +265,9 @@ def quan_vo():
     p.shape([(cx - 118, 600), (cx, 612), (cx + 118, 600), (cx + 118, 622), (cx, 634), (cx - 118, 622)], "#5a2a1c", 5.5)
     for k in range(-3, 4): p.shape([(cx + k * 30 - 7, 612 - abs(k) * 1.5), (cx + k * 30 + 7, 612 - abs(k) * 1.5), (cx + k * 30 + 7, 626 - abs(k) * 1.5), (cx + k * 30 - 7, 626 - abs(k) * 1.5)], "#e2b247", 2.6, gap=False)
     # tay phải nắm cán đao, tay trái chống hông
-    p.shape([(cx - 78, 482), (cx - 130, 506), (cx - 162, 496), (cx - 170, 466), (cx - 140, 456), (cx - 100, 466)], robe, 6.5)
-    p.ellipse(cx - 176, 474, 21, 24, "#fbe3cf", 5.5)
-    p.line([(cx - 192, 466), (cx - 160, 468)], 3); p.line([(cx - 192, 480), (cx - 160, 482)], 3)
+    p.shape([(cx - 78, 482), (cx - 130, 506 - R * 0.6), (cx - 162, 496 - R), (cx - 170, 466 - R), (cx - 140, 456 - R), (cx - 100, 466 - R * 0.5)], robe, 6.5)
+    p.ellipse(cx - 176, 474 - R, 21, 24, "#fbe3cf", 5.5)
+    p.line([(cx - 192, 466 - R), (cx - 160, 468 - R)], 3); p.line([(cx - 192, 480 - R), (cx - 160, 482 - R)], 3)
     p.shape([(cx + 78, 482), (cx + 136, 520), (cx + 146, 566), (cx + 120, 584), (cx + 100, 560), (cx + 96, 524)], robe, 6.5)
     p.ellipse(cx + 116, 586, 19, 17, "#fbe3cf", 5)
     face(p, cx, cy, "nghiem")

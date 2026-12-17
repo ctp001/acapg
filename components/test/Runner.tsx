@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRightFromLine, Bookmark, Calculator, ChevronDown, ChevronUp, ChevronsLeftRight, Clock, Highlighter, Loader2, LogOut, MapPin, Sigma, StickyNote } from "lucide-react";
+import { ArrowRightFromLine, Bookmark, Calculator, ChevronDown, ChevronUp, ChevronsLeftRight, Clock, Highlighter, LogOut, MapPin, Sigma, StickyNote } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Attempt, ModuleResult } from "@/lib/types";
@@ -15,9 +15,24 @@ import { CB_BLUE, DashedRule, Figure, Passage, QuestionView } from "./QuestionVi
 import { DesmosCalculator } from "./DesmosCalculator";
 import { HighlightPassage, type Highlight } from "./HighlightPassage";
 import { ReferenceSheet } from "./ReferenceSheet";
+import { anh } from "@/components/thu-phong/anh";
+import { InkLoader } from "@/components/thu-phong/InkLoader";
+import "@/components/thu-phong/thu-phong.css";
 import { t, tModule } from "@/lib/i18n";
 
 type Phase = "intro" | "question" | "review" | "break" | "saving";
+
+/** Quan võ đứng canh giờ cạnh đồng hồ; còn ít thời gian thì giơ đao lên. */
+function QuanCanhGio({ gap }: { gap: boolean }) {
+  return (
+    <span className={cn("tpa-canh-gio", gap && "tpa-canh-gio--gap")} aria-hidden>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={anh("quan-vo-canh.webp")} alt="" />
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={anh("quan-vo-canh-dung.webp")} alt="" className="tpa-canh-gio-dung" />
+    </span>
+  );
+}
 
 export function Runner({ spec }: { spec: SessionSpec }) {
   const router = useRouter();
@@ -163,7 +178,7 @@ export function Runner({ spec }: { spec: SessionSpec }) {
   const lowTime = spec.timed && secondsLeft < 300;
 
   if (phase === "saving") {
-    return <div className="flex h-dvh items-center justify-center gap-2 text-muted"><Loader2 className="animate-spin" /> {t("Scoring and saving your results…")}</div>;
+    return <InkLoader label={t("Scoring and saving your results…")} />;
   }
 
   if (phase === "intro" || phase === "break") {
@@ -218,6 +233,7 @@ export function Runner({ spec }: { spec: SessionSpec }) {
             </div>
           </div>
           <div className="absolute left-1/2 flex -translate-x-1/2 flex-col items-center gap-1">
+            <QuanCanhGio gap={lowTime && !timerHidden} />
             {!timerHidden ? (
               <span className={cn("tabular text-[22px] font-bold", lowTime && "text-[#a82a22]")}>{String(mm).padStart(2, "0")}:{String(ss).padStart(2, "0")}</span>
             ) : (

@@ -2,7 +2,8 @@
 
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useMemo, type ReactNode } from "react";
-import { Loader2, Printer, X } from "lucide-react";
+import { Printer, X } from "lucide-react";
+import { InkLoader } from "@/components/thu-phong/InkLoader";
 import type { Question } from "@/lib/types";
 import { DOMAINS, LISTED_MODULES, PRACTICE_TESTS, QUESTIONS, questionsFor } from "@/lib/content";
 import { COURSE, GUIDES } from "@/lib/content/learn";
@@ -189,7 +190,7 @@ function PrintInner() {
     if (doc) document.title = `${doc.title}${keyOnly ? ` · ${t("Answer key")}` : ""} · ${BRAND.name}`;
   }, [doc, keyOnly]);
 
-  if (loading || !profile) return <div className="flex h-screen items-center justify-center"><Loader2 className="animate-spin text-muted" /></div>;
+  if (loading || !profile) return <InkLoader />;
   if (!doc) return <div className="p-10 text-center text-[15px] text-muted">{t("This document could not be found.")}</div>;
 
   let n = 0;

@@ -9,6 +9,8 @@ import { fullTests, weeklyPlan } from "@/lib/stats";
 import { DOMAINS, PRACTICE_TESTS } from "@/lib/content";
 import { COURSE } from "@/lib/content/learn";
 import { Card, ProgressBar, cn } from "@/components/ui/ui";
+import { bienAnh, gioTrongNgay } from "@/components/thu-phong/anh";
+import "@/components/thu-phong/thu-phong.css";
 import { t, useLang } from "@/lib/i18n";
 
 /* Score bands used on the plan bar (approximate, based on recent SAT score distributions). */
@@ -50,12 +52,14 @@ function Greeting({ name }: { name: string }) {
   const locale = lang === "vi" ? "vi-VN" : "en-US";
   const date = now.toLocaleDateString(locale, { weekday: "long", day: "numeric", month: "long" });
   const time = now.toLocaleTimeString(locale, { hour: "numeric", minute: "2-digit" });
+  const gio = gioTrongNgay(now);
   return (
-    <Card className="flex items-center gap-4 p-5 sm:p-6">
-      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-soft text-navy"><Icon size={22} /></div>
-      <div className="min-w-0">
+    <Card className="tpa-chao flex items-center gap-4 p-5 sm:p-6">
+      <div data-gio={gio} className="tpa-chao-canh" style={bienAnh({ "--tpa-anh-canh": "canh-chao.webp" })} aria-hidden><span className="tpa-chao-den" /></div>
+      <div className="tpa-chao-chu flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-soft text-navy"><Icon size={22} /></div>
+      <div className="tpa-chao-chu min-w-0">
         <h1 className="truncate text-[24px] leading-tight sm:text-[28px]">{t(key, { name })}</h1>
-        <div className="mt-0.5 text-[15px] text-muted first-letter:uppercase">{date} · {time}</div>
+        <div className="mt-0.5 text-[15px] text-muted first-letter:uppercase">{date}, {time}</div>
       </div>
     </Card>
   );

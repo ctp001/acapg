@@ -29,6 +29,7 @@ export const VI: Record<string, string> = {
   "Collapse sidebar": "Thu gọn thanh bên",
   "Open sidebar": "Mở thanh bên",
   "Loading…": "Đang tải…",
+  "Grinding ink…": "Đang mài mực…",
   "Demo mode: accounts and progress are stored only in this browser. Add Supabase keys to enable real sign-in (see README).":
     "Chế độ demo: tài khoản và tiến độ chỉ lưu trên trình duyệt này. Thêm khóa Supabase để bật đăng nhập thật (xem README).",
 

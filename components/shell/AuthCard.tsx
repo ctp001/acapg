@@ -25,6 +25,10 @@ function Quan({ ai }: { ai: "van" | "vo" }) {
         <img src={`${BASE}/thu-phong/quan-${ai}.webp`} alt="" draggable={false} />
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={`${BASE}/thu-phong/quan-${ai}-nham.webp`} alt="" draggable={false} className="au-nham" />
+        {ai === "vo" && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={`${BASE}/thu-phong/quan-vo-dung.webp`} alt="" draggable={false} className="au-dung" />
+        )}
       </div>
     </div>
   );

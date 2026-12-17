@@ -1,9 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import logoSrc from "./logo.png";
+
+const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 import type { ButtonHTMLAttributes, ReactNode } from "react";
 import { t } from "@/lib/i18n";
+import "@/components/thu-phong/thu-phong.css";
 
 export function cn(...p: (string | false | null | undefined)[]) {
   return p.filter(Boolean).join(" ");
@@ -74,8 +76,8 @@ export function Segmented<T extends string>({ value, onChange, options, classNam
 export function ProgressBar({ value, tone = "navy" }: { value: number; tone?: "navy" | "rw" | "math" | "good" }) {
   const color = { navy: "bg-navy", rw: "bg-rw", math: "bg-math", good: "bg-good" }[tone];
   return (
-    <div className="h-2 overflow-hidden rounded-full bg-soft">
-      <div className={cn("h-full rounded-full transition-[width]", color)} style={{ width: `${Math.round(Math.max(0, Math.min(1, value)) * 100)}%` }} />
+    <div className="tpa-net">
+      <div className={cn("tpa-net-muc", color)} style={{ transform: `scaleX(${Math.max(0, Math.min(1, value))})` }} />
     </div>
   );
 }
@@ -94,7 +96,10 @@ export function Pill({ children, tone = "neutral" }: { children: ReactNode; tone
 
 export function EmptyState({ icon, title, body, action }: { icon?: ReactNode; title: string; body?: string; action?: ReactNode }) {
   return (
-    <div className="flex flex-col items-start gap-2 rounded-2xl border border-line bg-[#fbf4e4] p-8">
+    <div className="tpa-thay rounded-2xl border border-line bg-[#fbf4e4] p-8">
+      {/* quan văn làm thầy đồ: chỗ trống nào cũng có người nhắc bài */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <div className="tpa-thay-hinh" aria-hidden><img src={`${BASE}/thu-phong/quan-van.webp`} alt="" /></div>
       {icon && <div className="text-navy">{icon}</div>}
       <div className="text-[18px] font-bold">{t(title)}</div>
       {body && <p className="max-w-lg text-[14px] text-muted">{t(body)}</p>}
@@ -103,7 +108,8 @@ export function EmptyState({ icon, title, body, action }: { icon?: ReactNode; ti
   );
 }
 
+/** Logo GCH in như ấn son (giữ nguyên hình; bản gốc màu hồng vẫn ở ./logo.png). */
 export function Logo({ size = 34 }: { size?: number }) {
   // eslint-disable-next-line @next/next/no-img-element
-  return <img src={logoSrc.src} width={size} height={size} alt="" className="rounded-[10px]" />;
+  return <img src={`${BASE}/thu-phong/an-gch.webp`} width={size} height={size} alt="" className="tpa-an" />;
 }

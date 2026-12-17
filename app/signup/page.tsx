@@ -1,16 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { MailCheck } from "lucide-react";
 import { useAuth } from "@/lib/data/auth";
 import { AuthLayout, AuthSubmit, Field, FormError, GoogleButton, OrDivider } from "@/components/shell/AuthLayout";
 import { t } from "@/lib/i18n";
+import { DauSon, useVaoThuPhong } from "@/components/shell/VaoThuPhong";
 
 export default function SignupPage() {
-  const { signUp, signInWithGoogle, profile, loading, demo } = useAuth();
-  const router = useRouter();
+  const { signUp, signInWithGoogle, demo } = useAuth();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -18,9 +17,7 @@ export default function SignupPage() {
   const [error, setError] = useState<string | null>(null);
   const [sent, setSent] = useState(false);
 
-  useEffect(() => {
-    if (!loading && profile) router.replace("/home/");
-  }, [loading, profile, router]);
+  const { justIn, formRef, stamped } = useVaoThuPhong("/home/");
 
   if (sent) {
     return (
@@ -36,16 +33,20 @@ export default function SignupPage() {
       subtitle={t("Free practice tests, problem sets and progress tracking.")}
       footer={<>{t("Already have an account?")} <Link href="/login/" className="font-bold text-navy hover:underline">{t("Log in")}</Link></>}
     >
+      {stamped && <DauSon />}
       <form
+        ref={formRef}
         className="space-y-3.5"
         onSubmit={async (e) => {
           e.preventDefault();
           setBusy(true);
           setError(null);
           try {
+            justIn.current = true;
             const { needsConfirmation } = await signUp(name.trim(), email.trim(), password);
-            if (needsConfirmation) setSent(true);
+            if (needsConfirmation) { justIn.current = false; setSent(true); }
           } catch (err) {
+            justIn.current = false;
             setError(err instanceof Error ? err.message : "Could not create the account.");
           } finally {
             setBusy(false);

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useMemo } from "react";
-import { Loader2 } from "lucide-react";
+import { InkLoader } from "@/components/thu-phong/InkLoader";
 import { useAuth } from "@/lib/data/auth";
 import { useUserData } from "@/lib/data/store";
 import { resolveSession } from "@/lib/session";
@@ -29,7 +29,7 @@ function TestInner() {
     [loaded, params],
   );
 
-  if (loading || !profile || !loaded) return <div className="flex h-dvh items-center justify-center text-muted"><Loader2 className="animate-spin" /></div>;
+  if (loading || !profile || !loaded) return <InkLoader />;
   if (!spec) {
     return (
       <div className="flex h-dvh flex-col items-center justify-center gap-3 text-center">

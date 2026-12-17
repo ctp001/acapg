@@ -367,19 +367,19 @@ export function Opening({ panel }: { panel?: ReactNode }) {
             </svg>
           </h1>
         </div>
-        <p className="tp-kicker">{BRAND.name} · luyện thi Digital SAT</p>
+        <p className="tp-kicker">Luyện thi Digital SAT</p>
         <p className="tp-dan">Mỗi ngày một trang, mỗi tuần một đề. Ngồi xuống, mài mực, rồi bắt đầu.</p>
         <nav className="tp-nut" aria-label="Bắt đầu">
           {signedIn
-            ? <Link href="/home/" className="tp-vao">Vào thư phòng <span aria-hidden>→</span></Link>
-            : <button type="button" onClick={() => setLoginOpen(true)} className="tp-vao">Vào thư phòng <span aria-hidden>→</span></button>}
+            ? <Link href="/home/" className="tp-vao">Vào thư phòng</Link>
+            : <button type="button" onClick={() => setLoginOpen(true)} className="tp-vao">Vào thư phòng</button>}
           <Link href={signedIn ? "/sat/practice-tests/" : "/signup/"} className="tp-phu">{signedIn ? "Đề thi thử" : "Tạo tài khoản"}</Link>
           <span className="tp-an" lang="vi-Hani" aria-hidden>{SEAL.hoc}</span>
         </nav>
         </>)}
       </main>
 
-      <p className="tp-goi-y" aria-hidden><span>‹</span> <b className="tp-chuot">kéo hoặc lăn chuột</b><b className="tp-vuot">vuốt</b> để nhìn quanh thư phòng <span>›</span></p>
+      <p className="tp-goi-y" aria-hidden><b className="tp-chuot">Kéo hoặc lăn chuột</b><b className="tp-vuot">Vuốt</b> để nhìn quanh thư phòng</p>
     </div>
   );
 }

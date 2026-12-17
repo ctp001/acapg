@@ -1,7 +1,7 @@
 "use client";
 
 import {
-  BookOpen, ChevronDown, ClipboardCheck, CircleUserRound, Globe, Home, Landmark, Library, Loader2, LogOut, PanelLeft, Search, X,
+  BookOpen, ChevronDown, ClipboardCheck, CircleUserRound, Globe, Home, Landmark, Library, LogOut, PanelLeft, Search, X,
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -14,6 +14,8 @@ import { VOCAB } from "@/lib/content/vocab";
 import { cn, Logo } from "@/components/ui/ui";
 import { LanguageSwitch } from "@/lib/i18n";
 import { t } from "@/lib/i18n";
+import { InkLoader, useRutMuc } from "@/components/thu-phong/InkLoader";
+import { bienAnh } from "@/components/thu-phong/anh";
 
 export const SAT_NAV = [
   { href: "/sat/", label: "Overview" },
@@ -49,7 +51,7 @@ function SearchBox() {
   }, [q]);
   return (
     <div className="relative">
-      <label className="flex h-11 items-center gap-2 rounded-xl bg-soft px-3 text-muted focus-within:ring-2 focus-within:ring-navy/15">
+      <label className="tpa-o-tim flex h-11 items-center gap-2 rounded-lg px-3 text-ink-2 focus-within:ring-2 focus-within:ring-navy/25">
         <Search size={17} />
         <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("Search")} className="w-full bg-transparent text-[15px] text-ink outline-none placeholder:text-faint" />
         {q && <button onClick={() => setQ("")} aria-label={t("Clear")}><X size={15} /></button>}
@@ -74,7 +76,7 @@ function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
   const router = useRouter();
   const [satOpen, setSatOpen] = useState(true);
   const item = (href: string, label: string, icon: ReactNode) => (
-    <Link href={href} onClick={onNavigate} className={cn("flex h-11 items-center gap-3 rounded-xl px-3 text-[16px] text-ink-2 hover:bg-soft", path === href && "bg-soft text-ink")}>
+    <Link href={href} onClick={onNavigate} className={cn("tpa-ke-nut flex h-11 items-center gap-3 px-3 text-[16px] text-ink-2", path === href && "tpa-gay")}>
       {icon}
       {t(label)}
     </Link>
@@ -88,8 +90,8 @@ function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
         {item("/home/", "Home", <Home size={20} strokeWidth={1.7} />)}
         {item("/library/", "Library", <Library size={20} strokeWidth={1.7} />)}
         {item("/college-admissions/", "College admissions", <Landmark size={20} strokeWidth={1.7} />)}
-        <div className="mt-5 mb-2 px-3 text-[16px] font-bold text-ink">{t("All programs")}</div>
-        <button onClick={() => setSatOpen((o) => !o)} className="flex h-11 w-full items-center gap-3 rounded-xl px-3 text-[16px] font-semibold text-ink hover:bg-soft">
+        <div className="tpa-tam-ke mt-5 mb-3 px-3 text-[16px] font-bold text-ink">{t("All programs")}</div>
+        <button onClick={() => setSatOpen((o) => !o)} className="tpa-ke-nut flex h-11 w-full items-center gap-3 px-3 text-[16px] font-semibold text-ink">
           <ClipboardCheck size={20} strokeWidth={1.7} />
           {t("SAT")}
           <ChevronDown size={17} className={cn("ml-auto text-ink-2 transition-transform", !satOpen && "-rotate-90")} />
@@ -105,8 +107,8 @@ function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
                     href={n.href}
                     onClick={onNavigate}
                     className={cn(
-                      "flex h-10 items-center rounded-xl pl-[52px] text-[15px] hover:bg-soft",
-                      active ? "bg-soft font-semibold text-ink" : inGroup ? "font-bold text-ink" : "text-ink-2",
+                      "tpa-ke-nut flex h-10 items-center pl-[52px] text-[15px]",
+                      active ? "tpa-gay font-semibold" : inGroup ? "font-bold text-ink" : "text-ink-2",
                     )}
                   >
                     {t(n.label)}
@@ -114,7 +116,7 @@ function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
                   {n.children && inGroup && (
                     <div className="mt-0.5 space-y-0.5">
                       {n.children.map((c) => (
-                        <Link key={c.href} href={c.href} onClick={onNavigate} className={cn("flex h-9 items-center rounded-xl pl-[66px] text-[14px] hover:bg-soft", path === c.href ? "bg-soft font-bold text-ink" : "text-muted")}>
+                        <Link key={c.href} href={c.href} onClick={onNavigate} className={cn("tpa-ke-nut flex h-9 items-center pl-[66px] text-[14px]", path === c.href ? "tpa-gay font-bold" : "text-muted")}>
                           {t(c.label)}
                         </Link>
                       ))}
@@ -126,7 +128,7 @@ function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
           </div>
         )}
       </nav>
-      <div className="space-y-0.5 border-t border-line px-3 py-3">
+      <div className="tpa-chan-ke space-y-0.5 px-3 pt-4 pb-3">
         <div className="px-3 pb-2"><LanguageSwitch /></div>
         {item("/account/", "Account", <CircleUserRound size={20} strokeWidth={1.7} />)}
         <button
@@ -135,12 +137,12 @@ function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
             useUserData.getState().reset();
             router.replace("/login/");
           }}
-          className="flex h-11 w-full items-center gap-3 rounded-xl px-3 text-[16px] text-ink-2 hover:bg-soft"
+          className="tpa-ke-nut flex h-11 w-full items-center gap-3 px-3 text-[16px] text-ink-2"
         >
           <LogOut size={20} strokeWidth={1.7} />
           {t("Log out")}
         </button>
-        <a href={BRAND.website} target="_blank" rel="noreferrer" className="flex h-10 items-center gap-3 rounded-xl px-3 text-[14px] text-muted hover:bg-soft">
+        <a href={BRAND.website} target="_blank" rel="noreferrer" className="tpa-ke-nut flex h-10 items-center gap-3 px-3 text-[14px] text-muted">
           <Globe size={18} strokeWidth={1.7} />
           {t("{name} website", { name: BRAND.name })}
         </a>
@@ -184,11 +186,11 @@ export function AppShell({ children }: { children: ReactNode }) {
     if (profile) void load(profile.id);
   }, [loading, profile, router, path, load]);
 
+  useRutMuc(!loading && !!profile);
+
   if (loading || !profile) {
     return (
-      <div className="flex h-dvh items-center justify-center gap-2 text-muted">
-        <Loader2 className="animate-spin" size={18} /> {t("Loading…")}
-      </div>
+      <InkLoader />
     );
   }
 
@@ -197,13 +199,13 @@ export function AppShell({ children }: { children: ReactNode }) {
   return (
     <div className="flex h-dvh overflow-hidden">
       {/* Desktop sidebar */}
-      <aside className={cn("hidden shrink-0 flex-col border-r border-line bg-cream lg:flex", collapsed ? "w-0 overflow-hidden border-r-0" : "w-[250px]")}>
+      <aside style={bienAnh({ "--tpa-anh-go": "go.webp" })} className={cn("tpa-ke hidden shrink-0 flex-col lg:flex", collapsed ? "w-0 overflow-hidden" : "w-[250px]")}>
         <div className="flex h-[78px] shrink-0 items-center gap-3 px-5">
           <button onClick={() => setCollapsed(true)} className="text-ink-2 hover:text-ink" aria-label={t("Collapse sidebar")}>
             <PanelLeft size={21} strokeWidth={1.7} />
           </button>
           <Link href="/sat/" className="flex items-center gap-2.5">
-            <Logo />
+            <Logo size={36} />
             <span className="leading-tight">
               <span className="block font-[family-name:var(--font-display)] text-[21px] leading-none font-extrabold text-navy lowercase">{BRAND.name}</span>
               <span className="block text-[11px] font-semibold text-muted">by {BRAND.org}</span>
@@ -219,8 +221,8 @@ export function AppShell({ children }: { children: ReactNode }) {
       {mobileOpen && (
         <div className="fixed inset-0 z-50 lg:hidden">
           <div className="absolute inset-0 bg-black/30" onClick={() => setMobileOpen(false)} />
-          <aside className="absolute inset-y-0 left-0 flex w-[280px] flex-col bg-cream">
-            <div className="flex h-16 items-center gap-2.5 px-5"><Logo /><span className="text-[18px] font-bold">{BRAND.name}</span></div>
+          <aside style={bienAnh({ "--tpa-anh-go": "go.webp" })} className="tpa-ke absolute inset-y-0 left-0 flex w-[280px] flex-col">
+            <div className="flex h-16 items-center gap-2.5 px-5"><Logo size={36} /><span className="text-[18px] font-bold">{BRAND.name}</span></div>
             <div className="min-h-0 flex-1"><Sidebar onNavigate={() => setMobileOpen(false)} /></div>
           </aside>
         </div>
