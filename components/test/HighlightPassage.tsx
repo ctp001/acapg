@@ -58,7 +58,7 @@ export function HighlightPassage({ text, highlights, onChange, enabled }: { text
 
   return (
     <div ref={box} className="relative" onMouseUp={onMouseUp}>
-      <div className="passage text-[17px] leading-[1.75] text-[#1a1a1a]">
+      <div className="passage text-[17px] leading-[1.75] text-[#2b1a0c]">
         {blocks.map((b, bi) => {
           if (b.kind === "table") return <PassageTable key={`t${bi}`} rows={b.rows} />;
           const pi = b.index;
@@ -83,7 +83,7 @@ export function HighlightPassage({ text, highlights, onChange, enabled }: { text
         })}
       </div>
       {pending && (
-        <div className="absolute z-20 flex -translate-x-1/2 -translate-y-full items-center gap-1 rounded-lg bg-[#1a1a1a] p-1 shadow-lg" style={{ left: pending.x, top: pending.y - 6 }}>
+        <div className="absolute z-20 flex -translate-x-1/2 -translate-y-full items-center gap-1 rounded-lg bg-[#2b1a0c] p-1 shadow-lg" style={{ left: pending.x, top: pending.y - 6 }}>
           <button
             onMouseDown={(e) => e.preventDefault()}
             onClick={() => {

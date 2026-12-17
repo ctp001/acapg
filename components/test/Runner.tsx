@@ -168,7 +168,7 @@ export function Runner({ spec }: { spec: SessionSpec }) {
 
   if (phase === "intro" || phase === "break") {
     return (
-      <div className="flex min-h-dvh items-center justify-center bg-[#fdf6f6] p-6">
+      <div className="flex min-h-dvh items-center justify-center bg-[#f8eedb] p-6">
         <div className="w-full max-w-xl rounded-3xl border border-line bg-white p-8 shadow-sm">
           {phase === "break" && <div className="mb-3 inline-flex rounded-full bg-good/10 px-3 py-1 text-[13px] font-bold text-good">{t("Section complete — take a short break if you need one")}</div>}
           <div className="text-[13px] font-bold tracking-wider text-muted uppercase">{spec.title}</div>
@@ -198,12 +198,12 @@ export function Runner({ spec }: { spec: SessionSpec }) {
       ? t("Section {s}, Module {m}: {name}", { s: sectionNo, m: mod.number, name: t(mod.section === "rw" ? "Reading and Writing" : "Math") })
       : displayTitle;
   const showPassagePane = mod.section === "rw" ? !!(q?.passage || q?.image) : calcOpen;
-  const toolBtn = "flex flex-col items-center gap-1 px-3 text-[14px] text-[#1a1a1a] hover:opacity-70";
+  const toolBtn = "flex flex-col items-center gap-1 px-3 text-[14px] text-[#2b1a0c] hover:opacity-70";
 
   return (
-    <div className="flex h-dvh flex-col bg-white text-[#1a1a1a]">
+    <div className="flex h-dvh flex-col bg-white text-[#2b1a0c]">
       {/* Header */}
-      <header className="relative shrink-0 bg-[#eff0f7]">
+      <header className="relative shrink-0 bg-[#efe5cf]">
         <div className="flex h-[76px] items-center px-6">
           <div className="flex min-w-0 items-center gap-5">
             <div className="hidden items-center gap-2.5 border-r border-[#c9c9d6] pr-5 md:flex">
@@ -219,11 +219,11 @@ export function Runner({ spec }: { spec: SessionSpec }) {
           </div>
           <div className="absolute left-1/2 flex -translate-x-1/2 flex-col items-center gap-1">
             {!timerHidden ? (
-              <span className={cn("tabular text-[22px] font-bold", lowTime && "text-[#c13145]")}>{String(mm).padStart(2, "0")}:{String(ss).padStart(2, "0")}</span>
+              <span className={cn("tabular text-[22px] font-bold", lowTime && "text-[#a82a22]")}>{String(mm).padStart(2, "0")}:{String(ss).padStart(2, "0")}</span>
             ) : (
               <Clock size={22} />
             )}
-            <button onClick={() => setTimerHidden((h) => !h)} className="rounded-full border-[1.5px] border-[#1a1a1a] px-4 text-[14px] leading-6">
+            <button onClick={() => setTimerHidden((h) => !h)} className="rounded-full border-[1.5px] border-[#2b1a0c] px-4 text-[14px] leading-6">
               {t(timerHidden ? "Show" : "Hide")}
             </button>
           </div>
@@ -255,7 +255,7 @@ export function Runner({ spec }: { spec: SessionSpec }) {
               <span>{t("Exit")}</span>
             </button>
             {phase !== "review" && (
-              <button onClick={() => { flushTime(); setPhase("review"); }} className={cn(toolBtn, "text-[#c13145]")}>
+              <button onClick={() => { flushTime(); setPhase("review"); }} className={cn(toolBtn, "text-[#a82a22]")}>
                 <ArrowRightFromLine size={19} />
                 <span>{t("Next Module")}</span>
               </button>
@@ -264,7 +264,7 @@ export function Runner({ spec }: { spec: SessionSpec }) {
         </div>
         <DashedRule />
         {directionsOpen && (
-          <div className="absolute top-[82px] left-6 z-30 max-w-xl rounded-xl border border-[#d9d9e3] bg-white p-5 text-[15px] leading-relaxed shadow-2xl">
+          <div className="absolute top-[82px] left-6 z-30 max-w-xl rounded-xl border border-[#dccaa6] bg-white p-5 text-[15px] leading-relaxed shadow-2xl">
             {mod.section === "rw"
               ? t("The questions in this section address a number of important reading and writing skills. Each question includes one or more passages, which may include a table or graph. Read each passage and question carefully, and then choose the best answer to the question based on the passage(s).")
               : t("The questions in this section address a number of important math skills. Unless otherwise indicated, all variables and expressions represent real numbers, figures are drawn to scale, and all figures lie in a plane. For student-produced responses, enter only one answer; fractions and decimals are both accepted.")}
@@ -283,8 +283,8 @@ export function Runner({ spec }: { spec: SessionSpec }) {
                 <div className="mb-5 flex flex-wrap items-center gap-6 border-b border-[#ddd] pb-4 text-[15px]">
                   <span className="font-bold">{headerTitle}</span>
                   <span className="ml-auto flex items-center gap-1.5"><MapPin size={15} /> {t("Current")}</span>
-                  <span className="flex items-center gap-1.5"><span className="h-4 w-4 border border-dashed border-[#1a1a1a]" /> {t("Unanswered")}</span>
-                  <span className="flex items-center gap-1.5"><Bookmark size={15} className="text-[#c13145]" fill="currentColor" /> {t("For Review")}</span>
+                  <span className="flex items-center gap-1.5"><span className="h-4 w-4 border border-dashed border-[#2b1a0c]" /> {t("Unanswered")}</span>
+                  <span className="flex items-center gap-1.5"><Bookmark size={15} className="text-[#a82a22]" fill="currentColor" /> {t("For Review")}</span>
                 </div>
                 <NavGrid questions={questions} answers={answers} marked={marked} current={-1} onPick={go} />
               </div>
@@ -309,7 +309,7 @@ export function Runner({ spec }: { spec: SessionSpec }) {
                         onChange={(h) => setHighlights((all) => ({ ...all, [q.id]: h }))}
                       />
                       {notesOpen && (
-                        <div className="mt-8 rounded-xl border border-[#d9d9e3] bg-[#fffbea] p-4">
+                        <div className="mt-8 rounded-xl border border-[#dccaa6] bg-[#fffbea] p-4">
                           <div className="mb-2 flex items-center gap-2 text-[14px] font-semibold"><StickyNote size={15} /> {t("Notes for question {n}", { n: qIdx + 1 })}</div>
                           <textarea
                             value={notes[q.id] ?? ""}
@@ -328,7 +328,7 @@ export function Runner({ spec }: { spec: SessionSpec }) {
                 </div>
                 {showPassagePane && (
                   <div
-                    className="relative w-[5px] shrink-0 cursor-col-resize bg-[#b8b8b8]"
+                    className="relative w-[5px] shrink-0 cursor-col-resize bg-[#bfa98a]"
                     onPointerDown={(e) => {
                       e.preventDefault();
                       const rect = bodyRef.current!.getBoundingClientRect();
@@ -340,7 +340,7 @@ export function Runner({ spec }: { spec: SessionSpec }) {
                     role="separator"
                     aria-orientation="vertical"
                   >
-                    <span className="absolute top-1/2 left-1/2 flex h-10 w-6 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-md bg-[#1a1a1a] text-white">
+                    <span className="absolute top-1/2 left-1/2 flex h-10 w-6 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-md bg-[#2b1a0c] text-white">
                       <ChevronsLeftRight size={14} />
                     </span>
                   </div>
@@ -383,11 +383,11 @@ export function Runner({ spec }: { spec: SessionSpec }) {
       </div>
 
       {/* Footer */}
-      <footer className="relative shrink-0 bg-[#eff0f7]">
+      <footer className="relative shrink-0 bg-[#efe5cf]">
         <DashedRule />
         <div className="flex h-[76px] items-center px-6">
           <span className="hidden text-[16px] font-semibold sm:block">{profile?.fullName}</span>
-          <button onClick={() => setNavOpen((o) => !o)} className="absolute left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-md bg-[#1a1a1a] px-5 py-2.5 text-[17px] text-white">
+          <button onClick={() => setNavOpen((o) => !o)} className="absolute left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-md bg-[#2b1a0c] px-5 py-2.5 text-[17px] text-white">
             {phase === "review" ? t("Review") : t("Question {i} of {n}", { i: qIdx + 1, n: questions.length })}
             <ChevronDown size={18} className={cn("transition-transform", navOpen && "rotate-180")} />
           </button>
@@ -443,11 +443,11 @@ function NavGrid({ questions, answers, marked, current, onPick }: { questions: {
           onClick={() => onPick(i)}
           className={cn(
             "relative flex h-10 items-center justify-center rounded-md border text-[14px] font-bold",
-            answers[x.id] ? "border-[#324dc7] bg-[#324dc7] text-white" : "border-dashed border-[#1a1a1a] text-[#324dc7]",
+            answers[x.id] ? "border-[#6b3a12] bg-[#6b3a12] text-white" : "border-dashed border-[#2b1a0c] text-[#6b3a12]",
           )}
         >
           {i + 1}
-          {marked.has(x.id) && <Bookmark size={13} className="absolute -top-1.5 -right-1.5 text-[#c13145]" fill="currentColor" />}
+          {marked.has(x.id) && <Bookmark size={13} className="absolute -top-1.5 -right-1.5 text-[#a82a22]" fill="currentColor" />}
           {i === current && <MapPin size={13} className="absolute -top-3.5 left-1/2 -translate-x-1/2 text-ink" />}
         </button>
       ))}

@@ -6,31 +6,40 @@
 @import "@fontsource/be-vietnam-pro/800.css";
 @import "@fontsource/baloo-2/700.css";
 @import "@fontsource/baloo-2/800.css";
+@import "@fontsource/noto-serif/400.css";
+@import "@fontsource/noto-serif/600.css";
+@import "@fontsource/noto-serif/700.css";
+@import "@fontsource/noto-serif/400-italic.css";
+@import "@fontsource/grenze-gotisch/700.css";
 
+/* Thư phòng: giấy dó, mực nâu, son đỏ */
 @theme {
-  --font-sans: "Be Vietnam Pro", system-ui, sans-serif;
-  --font-display: "Baloo 2", "Be Vietnam Pro", system-ui, sans-serif;
-  --color-cream: #fffcf6;
-  --color-ink: #1d1418;
-  --color-ink-2: #574549;
-  --color-muted: #806b70;
-  --color-faint: #b09ea2;
-  --color-line: #f1e3e4;
-  --color-soft: #fbf1f1;
-  --color-navy: #e2263a;
-  --color-navy-2: #b8182b;
-  --color-rw: #e0475b;
-  --color-rw-bg: #fdedef;
-  --color-math: #e06a3a;
-  --color-math-bg: #fef1ea;
-  --color-good: #1c9a62;
-  --color-bad: #d64545;
-  --color-warn: #c77c10;
+  --font-sans: "Noto Serif", Georgia, serif;
+  --font-ui: "Be Vietnam Pro", system-ui, sans-serif;
+  --font-display: "Grenze Gotisch", "Noto Serif", Georgia, serif;
+  --color-white: #fffaf0;
+  --color-cream: #f6eedd;
+  --color-ink: #2b1a0c;
+  --color-ink-2: #5a3f26;
+  --color-muted: #86684a;
+  --color-faint: #b49c7c;
+  --color-line: #e4d5b8;
+  --color-soft: #efe3c9;
+  --color-navy: #6b3a12;
+  --color-navy-2: #4a260b;
+  --color-rw: #a82a22;
+  --color-rw-bg: #f5e2d6;
+  --color-math: #3f6b4f;
+  --color-math-bg: #e2eadc;
+  --color-good: #3f7a4c;
+  --color-bad: #a82a22;
+  --color-warn: #a8741a;
 }
 
 html,
 body {
-  background: var(--color-cream);
+  background-color: var(--color-cream);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.42 0 0 0 0 0.3 0 0 0 0 0.16 0 0 0 0.07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   color: var(--color-ink);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
@@ -42,13 +51,13 @@ body {
 
 .scroll-thin {
   scrollbar-width: thin;
-  scrollbar-color: #ecd3d6 transparent;
+  scrollbar-color: #dccaa6 transparent;
 }
 .scroll-thin::-webkit-scrollbar {
   width: 8px;
 }
 .scroll-thin::-webkit-scrollbar-thumb {
-  background: #ecd3d6;
+  background: #dccaa6;
   border-radius: 8px;
 }
 
@@ -70,9 +79,15 @@ body {
 @media (prefers-reduced-motion: reduce) { .summit-cloud, .summit-flag { animation: none; } }
 
 /* crackd-style chunky type and "pressable" 3D buttons */
-h1, h2 { font-weight: 700; letter-spacing: -0.025em; }
-.font-display { font-family: var(--font-display); font-weight: 800; letter-spacing: -0.01em; }
-.btn-3d { box-shadow: 0 5px 0 var(--btn-edge, #b8182b); transition: transform .08s ease, box-shadow .08s ease, filter .15s; }
+h1, h2 { font-weight: 700; letter-spacing: 0; }
+h1 { font-family: var(--font-display); letter-spacing: 0.005em; }
+.font-display { font-family: var(--font-display); font-weight: 700; letter-spacing: 0.01em; }
+.btn-3d { box-shadow: 0 4px 0 var(--btn-edge, #3a1d07); transition: transform .08s ease, box-shadow .08s ease, filter .15s; }
 .btn-3d:hover { filter: brightness(1.05); }
-.btn-3d:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--btn-edge, #b8182b); }
-.btn-3d-light { --btn-edge: #e6ddd2; }
+.btn-3d:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--btn-edge, #3a1d07); }
+.btn-3d-light { --btn-edge: #d8c59f; }
+
+/* cánh mai rơi trên các trang trong */
+@keyframes mai-roi { 0% { transform: translate(0, -20px) rotate(0); opacity: 0; } 10% { opacity: .8; } 100% { transform: translate(-140px, 105vh) rotate(540deg); opacity: .8; } }
+.mai-roi i { position: absolute; top: 0; width: 10px; height: 7px; border-radius: 70% 0 70% 0; background: linear-gradient(135deg, #fffdf6, #e6d6b6); animation: mai-roi 18s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .mai-roi { display: none; } }

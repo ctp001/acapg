@@ -1,0 +1,39 @@
+@import "../opening/fonts/nom-font.css";
+.au-canh {
+  position: absolute; z-index: 0; top: -40px; right: -60px;
+  width: min(760px, 60vw); opacity: 0.9; pointer-events: none;
+  transform-origin: 100% 0; animation: au-lay 9s ease-in-out infinite;
+}
+@keyframes au-lay { 0%, 100% { rotate: 0deg; } 50% { rotate: -1.6deg; } }
+.au-nom {
+  writing-mode: vertical-rl; flex: none; margin-top: 8px;
+  font: 700 28px/1 "Nom Na Tong", "ACAPG Nom", "Noto Serif TC", serif; letter-spacing: 0.08em;
+  color: var(--color-navy); border: 2px solid var(--color-navy); padding: 8px 5px;
+  outline: 1px solid rgba(107, 58, 18, 0.45); outline-offset: 3px;
+}
+.au-tranh { position: relative; align-items: flex-start; justify-content: center; gap: 18px; }
+.au-buc {
+  position: relative; flex: none; width: min(380px, 30vw);
+  padding: 18px 16px 26px; background: #8c6238;
+  box-shadow: 0 22px 44px rgba(60, 32, 10, 0.28);
+}
+.au-buc img { display: block; width: 100%; height: auto; box-shadow: inset 0 0 0 1px rgba(0,0,0,.2); }
+.au-buc::before, .au-buc::after, .au-lien::before, .au-lien::after {
+  content: ""; position: absolute; left: -16px; right: -16px; height: 14px; border-radius: 7px;
+  background: linear-gradient(180deg, #6b4220, #2e1a0a); box-shadow: 0 3px 5px rgba(30, 15, 5, .35);
+}
+.au-buc::before, .au-lien::before { top: -10px; }
+.au-buc::after, .au-lien::after { bottom: -12px; }
+.au-an { position: absolute; right: 30px; bottom: 44px; width: 38px; height: 38px; display: grid; place-items: center; background: #a82a22; color: #f8e9d6; font: 700 24px/1 "ACAPG Nom", "Noto Serif TC", serif; rotate: -6deg; border-radius: 2px; }
+.au-lien {
+  position: relative; flex: none; margin: 40px 0 0; width: 72px; height: 430px;
+  padding: 26px 6px 22px; box-sizing: border-box;
+  background: linear-gradient(180deg, #f3e6cb, #eadab8); border: 6px solid #8c6238; border-top-width: 12px; border-bottom-width: 16px;
+  box-shadow: 0 14px 26px rgba(60, 32, 10, 0.22);
+  transform-origin: 50% -30px; animation: au-lien 7s ease-in-out infinite;
+}
+.au-lien:last-child { animation-delay: -3s; }
+@keyframes au-lien { 0%, 100% { rotate: -0.8deg; } 50% { rotate: 0.8deg; } }
+.au-lien blockquote { margin: 0; height: 100%; display: flex; flex-direction: column; justify-content: space-between; align-items: center; font: 700 25px/1 "Grenze Gotisch", serif; color: #3d2208; }
+.au-lien figcaption { position: absolute; right: 2px; bottom: 2px; writing-mode: vertical-rl; font-size: 9px; color: #7a4f28; }
+@media (prefers-reduced-motion: reduce) { .au-canh, .au-lien { animation: none; } }

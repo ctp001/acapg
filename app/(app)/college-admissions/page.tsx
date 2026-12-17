@@ -101,7 +101,7 @@ export default function CollegePage() {
               const k = `${region.id}:${s.id}`;
               return (
                 <label key={k} className="flex cursor-pointer items-start gap-3 py-2">
-                  <input type="checkbox" checked={done.has(k)} onChange={() => toggle(k)} className="mt-1 h-4 w-4 shrink-0 accent-[#b91c2c]" />
+                  <input type="checkbox" checked={done.has(k)} onChange={() => toggle(k)} className="mt-1 h-4 w-4 shrink-0 accent-[#4a260b]" />
                   <span>
                     <span className={cn("text-[15px]", done.has(k) && "text-muted line-through")}>{tx(s.text)}</span>
                     {s.note && <span className="mt-0.5 block text-[13px] text-muted">{tx(s.note)}</span>}

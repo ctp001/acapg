@@ -105,7 +105,7 @@ function TargetEditor({ value, onSave, onClose }: { value: number; onSave: (n: n
         ))}
       </div>
       <div className="mt-4 flex items-center gap-4">
-        <input type="range" min={800} max={1600} step={10} value={v} onChange={(e) => setV(Number(e.target.value))} className="flex-1 accent-[#e2263a]" aria-label={t("Target score")} />
+        <input type="range" min={800} max={1600} step={10} value={v} onChange={(e) => setV(Number(e.target.value))} className="flex-1 accent-[#6b3a12]" aria-label={t("Target score")} />
         <div className="w-[120px] text-right"><span className="text-[28px] font-bold tabular">{v}</span>{band && <div className="text-[13px] font-semibold text-navy">{t(band.label)}</div>}</div>
       </div>
       <div className="mt-3 flex gap-2">
@@ -123,7 +123,7 @@ function PlanBar({ target, current }: { target: number; current: number | null }
       <div className="relative h-14">
         <div className="absolute inset-x-0 bottom-2 flex h-2.5 gap-1">
           {BANDS.map((b, i) => (
-            <div key={b.label} className="flex-1 rounded-full" style={{ background: `rgba(226,38,58,${0.12 + i * 0.1})` }} />
+            <div key={b.label} className="flex-1 rounded-full" style={{ background: `rgba(107,58,18,${0.14 + i * 0.12})` }} />
           ))}
         </div>
         {current !== null && (

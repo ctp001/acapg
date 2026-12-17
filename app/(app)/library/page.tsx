@@ -62,7 +62,7 @@ function buildShelves(): Shelf[] {
           kicker: "SAT", title: "Full tests",
           items: PRACTICE_TESTS.map((pt) => ({
             key: pt.id, title: t(pt.title), search: `${pt.title} ${t(pt.title)}`, meta: t("{n} questions · with answer key", { n: testQs(pt.id) }),
-            cover: <SheetCover color="#b91c2c" title={`${t(pt.title)} · ${t("Full test")}`} rows={11} />,
+            cover: <SheetCover color="#4a260b" title={`${t(pt.title)} · ${t("Full test")}`} rows={11} />,
             actions: [
               { label: t("Open PDF"), href: `/print/?test=${pt.id}`, primary: true, icon: PDF_ICON },
               { label: t("Answer key"), href: `/print/?test=${pt.id}&key=1`, icon: PDF_ICON },
@@ -73,7 +73,7 @@ function buildShelves(): Shelf[] {
           kicker: "SAT", title: "Practice modules",
           items: LISTED_MODULES.map((m) => ({
             key: m.id, title: `${t(m.testTitle)} · ${tModule(m.title)}`, search: `${m.testTitle} ${m.title}`, meta: t("{n} questions · {m} min", { n: m.questionIds.length, m: m.minutes }),
-            cover: <SheetCover color={m.section === "rw" ? "#e0475b" : "#e06a3a"} title={`${t(m.testTitle)} · ${tModule(m.title)}`} />,
+            cover: <SheetCover color={m.section === "rw" ? "#a82a22" : "#3f6b4f"} title={`${t(m.testTitle)} · ${tModule(m.title)}`} />,
             actions: [
               { label: t("Open PDF"), href: `/print/?module=${m.id}`, primary: true, icon: PDF_ICON },
               { label: t("Answer key"), href: `/print/?module=${m.id}&key=1`, icon: PDF_ICON },
@@ -140,7 +140,7 @@ function buildShelves(): Shelf[] {
 function refItem(r: (typeof REFERENCE_SHEETS)[number]): Item {
   return {
     key: r.id, title: r.title, search: `${r.title} ${r.subtitle}`, meta: r.subtitle,
-    cover: <SheetCover color={r.section === "math" ? "#e06a3a" : "#e0475b"} title={r.title} />,
+    cover: <SheetCover color={r.section === "math" ? "#3f6b4f" : "#a82a22"} title={r.title} />,
     actions: [{ label: t("Open PDF"), href: `/print/?ref=${r.id}`, primary: true, icon: PDF_ICON }],
   };
 }

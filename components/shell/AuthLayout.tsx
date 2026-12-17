@@ -6,18 +6,28 @@ import { useId, useState, type ReactNode } from "react";
 import { ArrowRight, Eye, EyeOff } from "lucide-react";
 import { BRAND } from "@/lib/brand";
 import { useAuth } from "@/lib/data/auth";
-import { Logo } from "@/components/ui/ui";
 import { LanguageSwitch, t } from "@/lib/i18n";
-import { SnowBand, SummitArt } from "./SummitArt";
+import "./auth.css";
 
-/* Auth screens in a friendly, chunky style: cream page, big two-tone headline,
-   pressable 3D buttons, and a summit illustration on the right. */
+/* Auth screens in the "thư phòng" style: paper page, gothic headline, brown ink,
+   a hanging painting of the study between a pair of couplet scrolls. */
 
-/** "Welcome back" → ["Welcome", "back"]: the second half is set in red. */
+const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
+/** "Welcome back" → ["Welcome", "back"]: the second half is set in brown. */
 function splitTitle(title: string): [string, string] {
   const w = title.split(" ");
   const k = Math.ceil(w.length / 2);
   return [w.slice(0, k).join(" "), w.slice(k).join(" ")];
+}
+
+function Lien({ text, author }: { text: string; author?: string }) {
+  return (
+    <figure className="au-lien">
+      <blockquote>{text.split(" ").map((w, i) => <span key={i}>{w}</span>)}</blockquote>
+      {author && <figcaption>{author}</figcaption>}
+    </figure>
+  );
 }
 
 export function AuthLayout({ title, subtitle, children, footer }: { title: string; subtitle: string; children: ReactNode; footer: ReactNode }) {
@@ -26,42 +36,57 @@ export function AuthLayout({ title, subtitle, children, footer }: { title: strin
   const onLogin = path.includes("/login");
   const [lead, rest] = splitTitle(title);
   return (
-    <div className="relative min-h-dvh overflow-hidden bg-cream text-ink">
-      <header className="relative z-10 border-b border-[#efe8dc]">
-        <div className="mx-auto flex h-[76px] max-w-[1240px] items-center justify-between px-6">
-          <Link href="/" className="flex items-center gap-2.5">
-            <Logo size={34} />
-            <span className="font-[family-name:var(--font-display)] text-[28px] leading-none font-extrabold text-navy lowercase">{BRAND.name}</span>
+    <div className="au relative min-h-dvh overflow-hidden text-ink">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={`${BASE}/thu-phong/fgR.webp`} alt="" aria-hidden className="au-canh" />
+      <div className="mai-roi pointer-events-none absolute inset-0 z-[1]" aria-hidden>
+        {Array.from({ length: 10 }, (_, i) => <i key={i} style={{ left: `${8 + i * 9.5}%`, animationDelay: `${-i * 1.9}s`, animationDuration: `${15 + (i % 4) * 3}s` }} />)}
+      </div>
+
+      <header className="relative z-10 border-b border-line/80">
+        <div className="mx-auto flex h-[72px] max-w-[1240px] items-center justify-between px-6">
+          <Link href="/" className="flex items-baseline gap-2.5">
+            <span className="font-display text-[30px] leading-none text-navy">{BRAND.name}</span>
+            <span className="text-[11px] tracking-[0.3em] text-muted uppercase">by {BRAND.org}</span>
           </Link>
           <div className="flex items-center gap-4">
             <LanguageSwitch />
-            <Link href={onLogin ? "/signup/" : "/login/"} className="btn-3d hidden h-11 items-center rounded-2xl bg-navy px-5 font-[family-name:var(--font-display)] text-[17px] font-bold text-white sm:inline-flex">
+            <Link href={onLogin ? "/signup/" : "/login/"} className="btn-3d hidden h-10 items-center rounded-md bg-navy px-5 text-[15px] font-semibold text-cream sm:inline-flex">
               {onLogin ? t("Sign up") : t("Log in")}
             </Link>
           </div>
         </div>
       </header>
 
-      <main className="relative z-10 mx-auto flex max-w-[1240px] items-center px-6 pt-10 pb-36 lg:min-h-[calc(100dvh-76px)] lg:pt-12">
-        <section className="auth-rise max-w-[560px]">
-          <h1 className="font-display text-[clamp(46px,6.2vw,88px)] leading-[0.98]">
-            <span>{lead} </span><span className="text-navy">{rest}</span>
-          </h1>
-          <p className="mt-5 text-[clamp(18px,1.6vw,22px)] leading-snug text-muted">{t(subtitle)}</p>
+      <main className="relative z-10 mx-auto grid max-w-[1240px] items-center gap-10 px-6 pt-10 pb-24 lg:min-h-[calc(100dvh-72px)] lg:grid-cols-[minmax(0,1fr)_minmax(0,560px)] lg:pt-6">
+        <section className="auth-rise max-w-[520px]">
+          <div className="flex items-start gap-4">
+            <span className="au-nom" lang="vi-Hani" title="thư phòng">書房</span>
+            <h1 className="text-[clamp(56px,7vw,96px)] leading-[0.82]">
+              <span>{lead} </span><span className="text-navy">{rest}</span>
+            </h1>
+          </div>
+          <p className="mt-5 text-[clamp(17px,1.5vw,20px)] leading-snug text-ink-2 italic">{t(subtitle)}</p>
           {demo && (
-            <div className="mt-6 max-w-[440px] rounded-2xl border-2 border-[#f6dfb5] bg-[#fff6e5] px-4 py-3 text-[14px] leading-relaxed text-[#8a5a0b]">
+            <div className="mt-6 max-w-[440px] rounded-md border border-warn/30 bg-warn/10 px-4 py-3 text-[14px] leading-relaxed text-warn">
               {t("Demo mode — accounts are saved only in this browser. Connect Supabase for real accounts.")}
             </div>
           )}
           <div className="mt-8 max-w-[440px]">{children}</div>
-          <div className="mt-6 text-[16px] text-muted">{footer}</div>
+          <div className="mt-6 text-[15px] text-muted">{footer}</div>
         </section>
 
+        <aside className="au-tranh hidden lg:flex" aria-hidden>
+          <Lien text="Phải có danh gì với núi sông" />
+          <div className="au-buc">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={`${BASE}/thu-phong/auth.webp`} alt="" />
+            <span className="au-an">學</span>
+          </div>
+          <Lien text="Đã mang tiếng ở trong trời đất" />
+        </aside>
       </main>
 
-
-      <SummitArt className="pointer-events-none absolute right-[3%] bottom-[56px] hidden w-[min(44vw,600px)] lg:block xl:right-[6%]" />
-      <SnowBand className="pointer-events-none absolute inset-x-0 bottom-0 h-[110px] w-full" />
       <nav className="absolute inset-x-0 bottom-4 z-10 flex justify-center gap-5 text-[13px] text-muted">
         <span>© {new Date().getFullYear()} {BRAND.org}</span>
         <Link href="/privacy/" className="hover:text-ink">{t("Privacy Policy")}</Link>
@@ -87,7 +112,7 @@ export function Field({ label, type = "text", value, onChange, autoComplete, pla
           autoComplete={autoComplete}
           placeholder=" "
           required
-          className="peer h-[58px] w-full rounded-2xl border-2 border-[#e6ddd2] bg-white px-4 pt-5 pb-1.5 text-[17px] text-ink transition-[border-color,box-shadow] outline-none focus:border-navy focus:ring-4 focus:ring-navy/15"
+          className="peer h-[56px] w-full rounded-md border border-[#d6c29c] bg-white px-4 pt-5 pb-1.5 text-[17px] text-ink transition-[border-color,box-shadow] outline-none focus:border-navy focus:ring-4 focus:ring-navy/10"
           style={isPassword ? { paddingRight: 48 } : undefined}
         />
         <label
@@ -118,7 +143,7 @@ export function GoogleButton({ onClick, disabled }: { onClick: () => void; disab
       type="button"
       onClick={onClick}
       disabled={disabled}
-      className="btn-3d btn-3d-light flex h-14 w-full items-center justify-center gap-3 rounded-2xl border-2 border-[#e6ddd2] bg-white text-[16px] font-bold text-ink disabled:opacity-50"
+      className="btn-3d btn-3d-light flex h-13 w-full items-center justify-center gap-3 rounded-md border border-[#d6c29c] bg-white py-3.5 text-[16px] font-semibold text-ink disabled:opacity-50"
     >
       <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden>
         <path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z" />
@@ -135,9 +160,9 @@ export function GoogleButton({ onClick, disabled }: { onClick: () => void; disab
 export function OrDivider() {
   return (
     <div className="flex items-center gap-4 py-1 text-[14px] font-semibold text-muted">
-      <span className="h-0.5 flex-1 rounded bg-[#efe8dc]" />
+      <span className="h-px flex-1 bg-[#d6c29c]" />
       {t("or")}
-      <span className="h-0.5 flex-1 rounded bg-[#efe8dc]" />
+      <span className="h-px flex-1 bg-[#d6c29c]" />
     </div>
   );
 }
@@ -148,7 +173,7 @@ export function AuthSubmit({ busy, children }: { busy?: boolean; children: React
     <button
       type="submit"
       disabled={busy}
-      className="btn-3d mt-2 flex h-14 w-full items-center justify-center gap-2 rounded-2xl bg-navy font-[family-name:var(--font-display)] text-[22px] font-extrabold tracking-wide text-white uppercase disabled:opacity-60"
+      className="btn-3d mt-2 flex h-14 w-full items-center justify-center gap-2 rounded-md bg-navy font-display text-[26px] tracking-wide text-cream disabled:opacity-60"
     >
       {busy && <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white" />}
       {children}
@@ -159,5 +184,5 @@ export function AuthSubmit({ busy, children }: { busy?: boolean; children: React
 
 export function FormError({ message }: { message: string | null }) {
   if (!message) return null;
-  return <div className="rounded-2xl border-2 border-navy/20 bg-[#fff1f2] px-4 py-3 text-[14px] font-semibold text-navy-2" role="alert">{t(message)}</div>;
+  return <div className="rounded-md border border-bad/25 bg-bad/5 px-4 py-3 text-[14px] font-semibold text-bad" role="alert">{t(message)}</div>;
 }

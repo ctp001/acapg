@@ -12,7 +12,7 @@ export function cn(...p: (string | false | null | undefined)[]) {
 type Variant = "primary" | "secondary" | "ghost" | "danger";
 const V: Record<Variant, string> = {
   primary: "btn-3d bg-navy !font-bold text-white",
-  secondary: "btn-3d btn-3d-light border-2 border-[#e6ddd2] bg-white text-ink",
+  secondary: "btn-3d btn-3d-light border-2 border-[#dccaa6] bg-white text-ink",
   ghost: "text-ink-2 hover:bg-soft",
   danger: "text-bad hover:bg-bad/5",
 };
@@ -94,7 +94,7 @@ export function Pill({ children, tone = "neutral" }: { children: ReactNode; tone
 
 export function EmptyState({ icon, title, body, action }: { icon?: ReactNode; title: string; body?: string; action?: ReactNode }) {
   return (
-    <div className="flex flex-col items-start gap-2 rounded-2xl border border-line bg-[#fffafa] p-8">
+    <div className="flex flex-col items-start gap-2 rounded-2xl border border-line bg-[#fbf4e4] p-8">
       {icon && <div className="text-navy">{icon}</div>}
       <div className="text-[18px] font-bold">{t(title)}</div>
       {body && <p className="max-w-lg text-[14px] text-muted">{t(body)}</p>}

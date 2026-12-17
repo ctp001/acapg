@@ -25,7 +25,7 @@ export default function SignupPage() {
   if (sent) {
     return (
       <AuthLayout title={t("Check your email")} subtitle={t("We sent a confirmation link to {email}.", { email })} footer={<Link href="/login/" className="font-bold text-navy hover:underline">{t("Back to log in")}</Link>}>
-        <div className="flex items-center gap-3 rounded-2xl border-2 border-[#e6ddd2] bg-white p-4 text-[15px] text-ink-2"><MailCheck className="shrink-0 text-navy" /> {t("Open the link in that email to activate your account, then log in.")}</div>
+        <div className="flex items-center gap-3 rounded-2xl border-2 border-[#dccaa6] bg-white p-4 text-[15px] text-ink-2"><MailCheck className="shrink-0 text-navy" /> {t("Open the link in that email to activate your account, then log in.")}</div>
       </AuthLayout>
     );
   }

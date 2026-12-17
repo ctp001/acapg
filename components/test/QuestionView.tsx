@@ -10,11 +10,11 @@ export { Figure } from "./rich";
 
 const LETTERS = ["A", "B", "C", "D"];
 /** College Board–style accent used inside the test interface */
-export const CB_BLUE = "#324dc7";
+export const CB_BLUE = "#6b3a12";
 
 export function Passage({ text }: { text: string }) {
   return (
-    <div className="passage text-[17px] leading-[1.75] text-[#1a1a1a]">
+    <div className="passage text-[17px] leading-[1.75] text-[#2b1a0c]">
       {parseBlocks(text).map((b, i) =>
         b.kind === "table" ? <PassageTable key={i} rows={b.rows} /> : <p key={i}><Underlined text={b.text} under={b.under} /></p>,
       )}
@@ -24,7 +24,7 @@ export function Passage({ text }: { text: string }) {
 
 /** Long black dashes used by Bluebook to separate the header, body and footer. */
 export function DashedRule({ className }: { className?: string }) {
-  return <div className={cn("h-[3px] w-full", className)} style={{ backgroundImage: "repeating-linear-gradient(90deg,#1a1a1a 0 22px,transparent 22px 30px)" }} />;
+  return <div className={cn("h-[3px] w-full", className)} style={{ backgroundImage: "repeating-linear-gradient(90deg,#2b1a0c 0 22px,transparent 22px 30px)" }} />;
 }
 
 export interface QuestionViewProps {
@@ -50,12 +50,12 @@ export function QuestionView(p: QuestionViewProps) {
   return (
     <div>
       {/* Question bar */}
-      <div className="flex items-stretch bg-[#f0f0f0]">
-        <span className="flex w-10 items-center justify-center bg-[#1a1a1a] text-[17px] font-bold text-white">{p.index + 1}</span>
-        <button onClick={p.onToggleMark} className={cn("flex items-center gap-2 px-4 py-2.5 text-[16px]", p.marked ? "font-semibold text-[#c13145]" : "text-[#1a1a1a]")}>
+      <div className="flex items-stretch bg-[#efe3c9]">
+        <span className="flex w-10 items-center justify-center bg-[#2b1a0c] text-[17px] font-bold text-white">{p.index + 1}</span>
+        <button onClick={p.onToggleMark} className={cn("flex items-center gap-2 px-4 py-2.5 text-[16px]", p.marked ? "font-semibold text-[#a82a22]" : "text-[#2b1a0c]")}>
           <Bookmark size={20} strokeWidth={1.8} fill={p.marked ? "currentColor" : "none"} /> {t("Mark for Review")}
         </button>
-        <button onClick={p.onToggleSave} title={t("Save to your Saved list")} className={cn("flex items-center px-2 text-[13px] underline-offset-2 hover:underline", p.saved ? "font-semibold text-[#c13145]" : "text-[#555]")}>
+        <button onClick={p.onToggleSave} title={t("Save to your Saved list")} className={cn("flex items-center px-2 text-[13px] underline-offset-2 hover:underline", p.saved ? "font-semibold text-[#a82a22]" : "text-[#555]")}>
           {t(p.saved ? "Saved" : "Save")}
         </button>
         {q.type === "mcq" && (
@@ -63,7 +63,7 @@ export function QuestionView(p: QuestionViewProps) {
             onClick={p.onToggleEliminator}
             title={t("Answer eliminator")}
             className="my-1.5 mr-2 ml-auto flex h-9 w-11 items-center justify-center rounded-md border text-[13px] font-bold line-through"
-            style={p.eliminatorOn ? { background: CB_BLUE, borderColor: CB_BLUE, color: "#fff" } : { borderColor: "#1a1a1a", color: "#1a1a1a" }}
+            style={p.eliminatorOn ? { background: CB_BLUE, borderColor: CB_BLUE, color: "#fff" } : { borderColor: "#2b1a0c", color: "#2b1a0c" }}
           >
             ABC
           </button>
@@ -71,7 +71,7 @@ export function QuestionView(p: QuestionViewProps) {
       </div>
       <DashedRule className="opacity-90" />
 
-      <div className="mt-7 text-[18px] leading-relaxed whitespace-pre-line text-[#1a1a1a]">{q.prompt}</div>
+      <div className="mt-7 text-[18px] leading-relaxed whitespace-pre-line text-[#2b1a0c]">{q.prompt}</div>
 
       {q.type === "mcq" ? (
         <div className="mt-7 space-y-4">
@@ -86,26 +86,26 @@ export function QuestionView(p: QuestionViewProps) {
                 <button
                   disabled={p.reveal}
                   onClick={() => p.onAnswer(String(i))}
-                  className={cn("relative flex min-h-[64px] flex-1 items-center gap-4 rounded-[10px] bg-white px-4 py-3 text-left text-[18px] text-[#1a1a1a]", out && "opacity-50")}
+                  className={cn("relative flex min-h-[64px] flex-1 items-center gap-4 rounded-[10px] bg-white px-4 py-3 text-left text-[18px] text-[#2b1a0c]", out && "opacity-50")}
                   style={{ boxShadow: `inset 0 0 0 ${selected || isRight || isWrong ? 3 : 1.5}px ${border}` }}
                 >
                   <span
                     className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-[1.5px] text-[15px] font-semibold"
-                    style={selected || isRight || isWrong ? { background: border, borderColor: border, color: "#fff" } : { borderColor: "#1a1a1a" }}
+                    style={selected || isRight || isWrong ? { background: border, borderColor: border, color: "#fff" } : { borderColor: "#2b1a0c" }}
                   >
                     {LETTERS[i]}
                   </span>
                   <span className={cn(out && "line-through")}>{c}</span>
-                  {out && <span className="pointer-events-none absolute inset-x-2 top-1/2 h-[2px] bg-[#1a1a1a]" />}
+                  {out && <span className="pointer-events-none absolute inset-x-2 top-1/2 h-[2px] bg-[#2b1a0c]" />}
                 </button>
                 {p.eliminatorOn && !p.reveal && (
                   <button onClick={() => p.onToggleEliminate(i)} className="w-12 text-center" aria-label={`${t("Answer eliminator")} ${LETTERS[i]}`}>
                     {p.eliminated.has(i) ? (
                       <span className="text-[14px] font-semibold underline">{t("Undo")}</span>
                     ) : (
-                      <span className="relative inline-flex h-7 w-7 items-center justify-center rounded-full border-[1.5px] border-[#1a1a1a] text-[13px] font-semibold">
+                      <span className="relative inline-flex h-7 w-7 items-center justify-center rounded-full border-[1.5px] border-[#2b1a0c] text-[13px] font-semibold">
                         {LETTERS[i]}
-                        <span className="absolute inset-x-[-5px] top-1/2 h-[1.5px] bg-[#1a1a1a]" />
+                        <span className="absolute inset-x-[-5px] top-1/2 h-[1.5px] bg-[#2b1a0c]" />
                       </span>
                     )}
                   </button>
@@ -121,11 +121,11 @@ export function QuestionView(p: QuestionViewProps) {
             disabled={p.reveal}
             onChange={(e) => p.onAnswer(e.target.value.slice(0, 6))}
             inputMode="decimal"
-            className="h-14 w-52 rounded-lg border-[1.5px] border-[#1a1a1a] px-4 text-[20px] outline-none focus:border-[3px]"
+            className="h-14 w-52 rounded-lg border-[1.5px] border-[#2b1a0c] px-4 text-[20px] outline-none focus:border-[3px]"
             style={{ borderColor: p.answer ? CB_BLUE : undefined }}
             aria-label={t("Your answer")}
           />
-          <div className="mt-3 text-[16px] text-[#1a1a1a]">
+          <div className="mt-3 text-[16px] text-[#2b1a0c]">
             {t("Answer preview:")} <span className="font-semibold">{p.answer ? (normaliseGridIn(p.answer) === null ? t("invalid entry") : p.answer) : ""}</span>
           </div>
           <div className="mt-2 max-w-md text-[13px] text-[#555]">{t("Enter up to 5 characters (6 for negatives). Fractions like 3/4 or decimals like .75 are accepted.")}</div>
@@ -134,7 +134,7 @@ export function QuestionView(p: QuestionViewProps) {
       )}
 
       {p.reveal && (
-        <div className="mt-7 rounded-xl bg-[#f4f4f6] p-4 text-[16px] leading-relaxed">
+        <div className="mt-7 rounded-xl bg-[#f3e9d4] p-4 text-[16px] leading-relaxed">
           <div className="mb-1 font-bold">{t("Explanation")}</div>
           {q.explanation}
         </div>

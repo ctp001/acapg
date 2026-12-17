@@ -15,8 +15,8 @@ import { t } from "@/lib/i18n";
 function ScoreCard({ tone, title, value, max, bestValue, note }: { tone: "navy" | "rw" | "math"; title: string; value: number | null; max: number; bestValue: number | null; note: string }) {
   const styles = {
     navy: { box: "bg-navy text-white border-navy", title: "text-white", dash: "bg-white", sub: "text-white/90", note: "text-white/85" },
-    rw: { box: "bg-rw-bg border-[#f8d5da]", title: "text-rw", dash: "bg-ink", sub: "text-ink-2", note: "text-muted" },
-    math: { box: "bg-math-bg border-[#fbdccd]", title: "text-math", dash: "bg-ink", sub: "text-ink-2", note: "text-muted" },
+    rw: { box: "bg-rw-bg border-[#efe0c4]", title: "text-rw", dash: "bg-ink", sub: "text-ink-2", note: "text-muted" },
+    math: { box: "bg-math-bg border-[#efe0c4]", title: "text-math", dash: "bg-ink", sub: "text-ink-2", note: "text-muted" },
   }[tone];
   return (
     <div className={cn("rounded-2xl border p-5", styles.box)}>
@@ -74,7 +74,7 @@ export default function OverviewPage() {
         <div className="flex flex-wrap items-start gap-4">
           <div className="flex h-[52px] w-[52px] items-center justify-center rounded-xl bg-navy text-white"><Target size={28} strokeWidth={1.8} /></div>
           <h2 className="mt-1 text-[26px] font-bold tracking-tight">{t("Personalized study plan")}</h2>
-          <button onClick={() => setPlanOpen((o) => !o)} className="ml-auto flex h-12 items-center gap-2 rounded-xl border border-line bg-[#fdf6f6] px-4 text-[15px] text-ink-2 hover:bg-soft">
+          <button onClick={() => setPlanOpen((o) => !o)} className="ml-auto flex h-12 items-center gap-2 rounded-xl border border-line bg-[#f8eedb] px-4 text-[15px] text-ink-2 hover:bg-soft">
             <CircleCheck size={18} /> {t("{done}/5 steps this week", { done })} <ArrowDown size={16} className={cn("transition-transform", planOpen && "rotate-180")} />
           </button>
         </div>
@@ -131,7 +131,7 @@ export default function OverviewPage() {
                   data={history}
                   max={mode === "modules" ? 100 : series === "total" ? 1600 : 800}
                   unit={mode === "modules" ? "%" : ""}
-                  color={series === "rw" ? "#e0475b" : series === "math" ? "#e06a3a" : "#b91c2c"}
+                  color={series === "rw" ? "#a82a22" : series === "math" ? "#3f6b4f" : "#4a260b"}
                 />
               ) : (
                 <div className="py-6">

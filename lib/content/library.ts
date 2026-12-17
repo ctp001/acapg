@@ -12,7 +12,7 @@ export const DOMAIN_COVER: Record<Domain | "foundations" | "strategy", string> =
   "advanced-math": "#6b3fc4",
   "data-analysis": "#d9792b",
   "geometry-trig": "#1f9a5b",
-  strategy: "#b91c2c",
+  strategy: "#4a260b",
 };
 
 /* ------------------------------------------------------------------ */

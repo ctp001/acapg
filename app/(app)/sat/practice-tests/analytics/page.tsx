@@ -40,12 +40,12 @@ export default function AnalyticsPage() {
             <div className="mt-4 h-[300px]">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={data} margin={{ top: 8, right: 8, bottom: 40, left: 0 }}>
-                  <CartesianGrid stroke="#f5e9ea" vertical={false} />
-                  <XAxis dataKey="name" tick={{ fill: "#806b70", fontSize: 11 }} interval={0} angle={-20} textAnchor="end" tickLine={false} />
-                  <YAxis domain={[0, 100]} tick={{ fill: "#806b70", fontSize: 12 }} tickFormatter={(v) => `${v}%`} tickLine={false} axisLine={false} width={44} />
-                  <Tooltip formatter={(v, _n, p) => [`${v}% (${t("{n} questions", { n: (p.payload as { n: number }).n })})`, t("Accuracy")]} contentStyle={{ borderRadius: 12, border: "1px solid #f1e3e4", fontSize: 13 }} />
+                  <CartesianGrid stroke="#efe0c4" vertical={false} />
+                  <XAxis dataKey="name" tick={{ fill: "#86684a", fontSize: 11 }} interval={0} angle={-20} textAnchor="end" tickLine={false} />
+                  <YAxis domain={[0, 100]} tick={{ fill: "#86684a", fontSize: 12 }} tickFormatter={(v) => `${v}%`} tickLine={false} axisLine={false} width={44} />
+                  <Tooltip formatter={(v, _n, p) => [`${v}% (${t("{n} questions", { n: (p.payload as { n: number }).n })})`, t("Accuracy")]} contentStyle={{ borderRadius: 12, border: "1px solid #e4d5b8", fontSize: 13 }} />
                   <Bar dataKey="pct" radius={[6, 6, 0, 0]} isAnimationActive={false}>
-                    {data.map((d) => <Cell key={d.name} fill={d.section === "rw" ? "#e0475b" : "#e06a3a"} />)}
+                    {data.map((d) => <Cell key={d.name} fill={d.section === "rw" ? "#a82a22" : "#3f6b4f"} />)}
                   </Bar>
                 </BarChart>
               </ResponsiveContainer>

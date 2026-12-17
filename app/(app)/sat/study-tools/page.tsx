@@ -44,7 +44,7 @@ function TargetCalculator() {
     <Card className="p-6">
       <div className="flex items-center gap-2 text-[17px] font-bold"><Calculator size={18} /> {t("Target accuracy")}</div>
       <label className="mt-4 block text-[14px] text-ink-2">{t("Target total score:")} <b className="text-ink">{target}</b></label>
-      <input type="range" min={400} max={1600} step={10} value={target} onChange={(e) => setTarget(Number(e.target.value))} className="mt-2 w-full accent-[#b91c2c]" />
+      <input type="range" min={400} max={1600} step={10} value={target} onChange={(e) => setTarget(Number(e.target.value))} className="mt-2 w-full accent-[#4a260b]" />
       <div className="mt-4 grid grid-cols-2 gap-3 text-center">
         <div className="rounded-xl bg-rw-bg p-3"><div className="text-[12px] text-rw">{t("R&W (of 54)")}</div><div className="text-[24px] font-bold">≈ {Math.ceil(share * 54)}</div></div>
         <div className="rounded-xl bg-math-bg p-3"><div className="text-[12px] text-math">{t("Math (of 44)")}</div><div className="text-[24px] font-bold">≈ {Math.ceil(share * 44)}</div></div>

@@ -49,11 +49,11 @@ export function PassageTable({ rows }: { rows: string[][] }) {
     <div className="my-4 overflow-x-auto">
       <table className="w-full border-collapse text-[15px] leading-snug">
         <thead>
-          <tr>{head.map((c, i) => <th key={i} className="border border-[#9a9a9a] bg-[#f2f2f2] px-3 py-2 text-left font-semibold">{c}</th>)}</tr>
+          <tr>{head.map((c, i) => <th key={i} className="border border-[#9c8466] bg-[#f1e6cf] px-3 py-2 text-left font-semibold">{c}</th>)}</tr>
         </thead>
         <tbody>
           {body.map((r, ri) => (
-            <tr key={ri}>{r.map((c, i) => <td key={i} className="border border-[#9a9a9a] px-3 py-1.5">{c}</td>)}</tr>
+            <tr key={ri}>{r.map((c, i) => <td key={i} className="border border-[#9c8466] px-3 py-1.5">{c}</td>)}</tr>
           ))}
         </tbody>
       </table>

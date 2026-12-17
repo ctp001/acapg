@@ -43,11 +43,11 @@ function ResultsInner() {
             <div className="text-[15px] font-semibold">{t("Estimated total score")}</div>
             <div className="mt-4 text-[44px] leading-none font-bold">{a.totalScore}<span className="text-[16px] font-semibold text-white/80"> / 1600</span></div>
           </div>
-          <div className="rounded-2xl border border-[#f8d5da] bg-rw-bg p-6">
+          <div className="rounded-2xl border border-[#efe0c4] bg-rw-bg p-6">
             <div className="text-[15px] font-semibold text-rw">{t("Reading & Writing")}</div>
             <div className="mt-4 text-[36px] leading-none font-bold">{a.rwScore}<span className="text-[15px] text-ink-2"> / 800</span></div>
           </div>
-          <div className="rounded-2xl border border-[#fbdccd] bg-math-bg p-6">
+          <div className="rounded-2xl border border-[#efe0c4] bg-math-bg p-6">
             <div className="text-[15px] font-semibold text-math">{t("Math")}</div>
             <div className="mt-4 text-[36px] leading-none font-bold">{a.mathScore}<span className="text-[15px] text-ink-2"> / 800</span></div>
           </div>
@@ -99,7 +99,7 @@ function ResultsInner() {
                   <ChevronDown size={17} className={cn("text-muted transition-transform", isOpen && "rotate-180")} />
                 </button>
                 {isOpen && (
-                  <div className="space-y-3 bg-[#fffafa] px-6 py-5 text-[15px] leading-relaxed">
+                  <div className="space-y-3 bg-[#fbf4e4] px-6 py-5 text-[15px] leading-relaxed">
                     {q.image && <Figure src={q.image} />}
                     {q.passage && <div className="rounded-xl bg-white p-4 ring-1 ring-line"><Passage text={q.passage} /></div>}
                     <div className="font-semibold whitespace-pre-line">{q.prompt}</div>
