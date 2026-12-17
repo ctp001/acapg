@@ -1,4 +1,4 @@
-:HL["/acapg/_next/static/chunks/0ngf_8034al6b.css","style"]
+:HL["/acapg/_next/static/chunks/1nq9lskfsoh5t.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"/_not-found","h":96,"c":"$Q2"}]]
-0:{"b":"UA9s70db-oWmwwqesy3q9","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"KWueAqna2O5Bd4hF5ydPR","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
