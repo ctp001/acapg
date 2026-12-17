@@ -379,6 +379,8 @@ export const VI: Record<string, string> = {
   "Digital SAT prep": "Luyện thi Digital SAT",
   "A page a day, a test a week. Sit down, grind the ink, and begin.": "Mỗi ngày một trang, mỗi tuần một đề. Ngồi xuống, mài mực, rồi bắt đầu.",
   "Get started": "Bắt đầu",
+  "{n} visits to the study": "{n} lượt ghé thư phòng",
+  "{n} today": "hôm nay {n}",
   "Enter the study": "Vào thư phòng",
   "Drag or scroll to look around the study": "Kéo hoặc lăn chuột để nhìn quanh thư phòng",
   "Swipe to look around the study": "Vuốt để nhìn quanh thư phòng",

@@ -3,6 +3,7 @@ import "./globals.css";
 import { AuthProvider } from "@/lib/data/auth";
 import { LanguageProvider } from "@/lib/i18n";
 import { BRAND } from "@/lib/brand";
+import { GhiLuot } from "@/components/thu-phong/DemLuot";
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://ctp001.github.io";
@@ -31,6 +32,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <LanguageProvider>
           <AuthProvider>{children}</AuthProvider>
+          <GhiLuot />
         </LanguageProvider>
       </body>
     </html>
