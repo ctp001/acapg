@@ -17,7 +17,7 @@ function splitTitle(title: string): [string, string] {
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 /* Quan văn và quan võ đứng gác hai bên tờ giấy; chớp mắt, nhún nhẹ, reo khi đăng nhập xong. */
-function Quan({ ai }: { ai: "van" | "vo" }) {
+export function Quan({ ai }: { ai: "van" | "vo" }) {
   return (
     <div className={`au-quan au-quan--${ai}`} aria-hidden>
       <div className="au-quan-than">

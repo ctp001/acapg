@@ -8,7 +8,7 @@ import { BRAND } from "@/lib/brand";
 import { NOM, NOM_NA_TONG_FILE, SEAL } from "@/lib/nom";
 import { AuthCard } from "@/components/shell/AuthCard";
 import { LOGIN_SUBTITLE, LOGIN_TITLE, LoginFooter, LoginForm, authErrorFromUrl } from "@/components/shell/LoginForm";
-import { t } from "@/lib/i18n";
+import { t, useLang } from "@/lib/i18n";
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const IMG = (n: string) => `${BASE}/thu-phong/${n}.webp`;
@@ -21,6 +21,8 @@ const SCENE: Layer[] = [
   { n: "bg", x: 0, y: 0, w: 3200, h: 1440, d: 0.6 },
   { n: "midL", x: 430, y: 30, w: 460, h: 834, d: 0.72, sway: { o: "0% 28%", a: 1.1, f: 0.9, p: 0 } },
   { n: "midR", x: 1883, y: 20, w: 917, h: 587, d: 0.72, sway: { o: "100% 12%", a: 1.0, f: 0.8, p: 1.7 } },
+  // câu đối treo trên tường (cùng độ sâu với tường) nhưng vẽ đè lên cành mai để chữ không bị che
+  { n: "doi", x: 0, y: 0, w: 3200, h: 1440, d: 0.6 },
   { n: "table", x: 823, y: 915, w: 1354, h: 521, d: 0.86 },
   { n: "paperC", x: 2380, y: 489, w: 366, h: 271, d: 0.92, flutter: 0.9 },
   { n: "paperB", x: 934, y: 826, w: 526, h: 394, d: 0.95, flutter: 0.6 },
@@ -85,6 +87,8 @@ function DenDau() {
  */
 export function Opening({ panel }: { panel?: ReactNode }) {
   const { profile, loading } = useAuth();
+  const lang = useLang((s) => s.lang);
+  const setLang = useLang((s) => s.setLang);
   const rootRef = useRef<HTMLDivElement>(null);
   const sceneRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -278,7 +282,7 @@ export function Opening({ panel }: { panel?: ReactNode }) {
   const pct = (v: number, of: number) => `${(v / of) * 100}%`;
 
   return (
-    <div ref={rootRef} className="tp" data-the={shown ? "" : undefined} data-gio={gio} lang="vi">
+    <div ref={rootRef} className="tp" data-the={shown ? "" : undefined} data-gio={gio} lang={lang}>
       <style>{fontFace}</style>
 
       <div className="tp-canh" ref={sceneRef} aria-hidden>
@@ -293,14 +297,18 @@ export function Opening({ panel }: { panel?: ReactNode }) {
             className={`tp-lop tp-lop--${l.n}`}
             style={{ left: pct(l.x, SW), top: pct(l.y, SH), width: pct(l.w, SW), height: pct(l.h, SH), transformOrigin: l.sway?.o ?? "50% 50%" }}
           >
-            <img src={IMG(l.n)} alt="" draggable={false} />
+            {l.n !== "doi" && <img src={IMG(l.n)} alt="" draggable={false} />}
             {l.n === "table" && <DenDau />}
             {l.n === "bg" && (
               <>
                 <i className="tp-nang" />
                 <i className="tp-tia" />
+              </>
+            )}
+            {l.n === "doi" && (
+              <>
                 {CAU_DOI.map((c) => (
-                  <figure key={c.side} className={`tp-doi tp-doi--${c.side}`} style={{ left: pct(c.x, SW) }}>
+                  <figure key={c.side} lang="vi" className={`tp-doi tp-doi--${c.side}`} style={{ left: pct(c.x, SW) }}>
                     <span className="tp-doi-day" />
                     <blockquote>{c.text.split(" ").map((w, i) => <span key={i}>{w}</span>)}</blockquote>
                     {c.side === "phai" && <figcaption>Nguyễn Công Trứ</figcaption>}
@@ -335,7 +343,10 @@ export function Opening({ panel }: { panel?: ReactNode }) {
 
       <header className="tp-dau">
         <span className="tp-hieu">{BRAND.name}<small>by {BRAND.org}</small></span>
-        {!signedIn && !shown && <button type="button" onClick={() => setLoginOpen(true)} className="tp-lien">Đăng nhập</button>}
+        <div className="tp-dau-phai">
+          <button type="button" onClick={() => setLang(lang === "vi" ? "en" : "vi")} className="tp-lien" lang={lang === "vi" ? "en" : "vi"}>{lang === "vi" ? "English" : "Tiếng Việt"}</button>
+          {!signedIn && !shown && <button type="button" onClick={() => setLoginOpen(true)} className="tp-lien">{t("Log in")}</button>}
+        </div>
       </header>
 
       <main className={shown ? "tp-chu tp-chu--the" : "tp-chu"}>
@@ -367,19 +378,19 @@ export function Opening({ panel }: { panel?: ReactNode }) {
             </svg>
           </h1>
         </div>
-        <p className="tp-kicker">Luyện thi Digital SAT</p>
-        <p className="tp-dan">Mỗi ngày một trang, mỗi tuần một đề. Ngồi xuống, mài mực, rồi bắt đầu.</p>
-        <nav className="tp-nut" aria-label="Bắt đầu">
+        <p className="tp-kicker">{t("Digital SAT prep")}</p>
+        <p className="tp-dan">{t("A page a day, a test a week. Sit down, grind the ink, and begin.")}</p>
+        <nav className="tp-nut" aria-label={t("Get started")}>
           {signedIn
-            ? <Link href="/home/" className="tp-vao">Vào thư phòng</Link>
-            : <button type="button" onClick={() => setLoginOpen(true)} className="tp-vao">Vào thư phòng</button>}
-          <Link href={signedIn ? "/sat/practice-tests/" : "/signup/"} className="tp-phu">{signedIn ? "Đề thi thử" : "Tạo tài khoản"}</Link>
+            ? <Link href="/home/" className="tp-vao">{t("Enter the study")}</Link>
+            : <button type="button" onClick={() => setLoginOpen(true)} className="tp-vao">{t("Enter the study")}</button>}
+          <Link href={signedIn ? "/sat/practice-tests/" : "/signup/"} className="tp-phu">{signedIn ? t("Practice tests") : t("Create an account")}</Link>
           <span className="tp-an" lang="vi-Hani" aria-hidden>{SEAL.hoc}</span>
         </nav>
         </>)}
       </main>
 
-      <p className="tp-goi-y" aria-hidden><b className="tp-chuot">Kéo hoặc lăn chuột</b><b className="tp-vuot">Vuốt</b> để nhìn quanh thư phòng</p>
+      <p className="tp-goi-y" aria-hidden><b className="tp-chuot">{t("Drag or scroll to look around the study")}</b><b className="tp-vuot">{t("Swipe to look around the study")}</b></p>
     </div>
   );
 }

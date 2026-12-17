@@ -180,15 +180,18 @@ export default function HomePage() {
           <TestDatePicker value={profile?.testDate ?? null} onChange={(d) => void updateProfile({ testDate: d })} />
         </div>
 
-        <div className="mt-6 flex flex-wrap items-end gap-x-5 gap-y-3">
-          <div>
-            <div className={cn("text-[28px] leading-none font-bold sm:text-[34px]", current === null ? "text-faint" : "text-ink-2")}>{current ?? t("Not scored yet")}</div>
-            {current !== null && <div className="mt-1 text-[13px] text-muted">{t("Latest score")}</div>}
-          </div>
-          <ArrowRight className="mb-2 text-faint" size={28} />
-          <div>
-            <div className="text-[48px] leading-none font-extrabold tracking-tight tabular sm:text-[60px]">{target ?? "—"}</div>
-            {target !== null && bandOf(target) >= 0 && <div className="mt-1 text-[14px] font-bold text-navy">{t(BANDS[bandOf(target)].label)}</div>}
+        <div className="mt-6 flex flex-wrap items-end gap-x-5 gap-y-4">
+          {/* điểm hiện tại → mục tiêu: luôn cùng một hàng, nút đổi mục tiêu xuống dòng khi chật */}
+          <div className="flex min-w-0 flex-nowrap items-end gap-3 sm:gap-5">
+            <div className="min-w-0">
+              <div className={cn("text-[24px] leading-none font-bold sm:text-[34px]", current === null ? "text-faint" : "text-ink-2")}>{current ?? t("Not scored yet")}</div>
+              {current !== null && <div className="mt-1 text-[13px] text-muted">{t("Latest score")}</div>}
+            </div>
+            <ArrowRight className="mb-1 shrink-0 text-faint sm:mb-2" size={24} />
+            <div className="shrink-0">
+              <div className="text-[40px] leading-none font-extrabold tracking-tight tabular sm:text-[60px]">{target ?? "—"}</div>
+              {target !== null && bandOf(target) >= 0 && <div className="mt-1 text-[14px] font-bold text-navy">{t(BANDS[bandOf(target)].label)}</div>}
+            </div>
           </div>
           {!editing && (
             <button onClick={() => setEditing(true)} className="mb-2 inline-flex h-10 items-center gap-2 rounded-xl border border-line bg-white px-4 text-[14px] font-semibold hover:bg-soft">

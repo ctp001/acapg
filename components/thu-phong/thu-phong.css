@@ -22,6 +22,8 @@
   /* ảnh đặt từ component (cần basePath): --tpa-anh-go, --tpa-anh-canh */
   --tpa-anh-go: none;
   --tpa-anh-canh: none;
+  --tpa-anh-phong: none;
+  --tpa-mo-giay: rgba(246, 238, 221, 0.78);
   --tpa-net-but: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 20' preserveAspectRatio='none'%3E%3Cpath d='M0 9.6 L10 6.2 L20 4.0 L30 4.4 L40 3.7 L50 3.3 L60 3.9 L70 4.6 L80 3.9 L90 4.2 L100 4.2 L110 3.7 L120 3.7 L130 3.5 L140 4.7 L150 3.2 L160 4.3 L170 3.2 L180 3.2 L190 4.2 L200 3.6 L210 4.6 L220 3.2 L230 4.8 L240 4.5 L250 4.4 L260 3.2 L270 3.4 L280 4.7 L290 4.5 L300 4.2 L310 4.7 L320 4.5 L330 3.8 L340 4.1 L350 3.3 L360 3.8 L370 4.5 L380 6.2 L390 8.1 L400 10.7 L400 9.2 L390 13.0 L380 14.3 L370 16.2 L360 16.0 L350 15.9 L340 17.1 L330 15.6 L320 15.7 L310 17.3 L300 17.1 L290 16.6 L280 16.8 L270 16.0 L260 15.7 L250 16.5 L240 16.6 L230 16.3 L220 16.4 L210 17.3 L200 17.1 L190 17.5 L180 16.5 L170 16.7 L160 17.1 L150 15.9 L140 15.9 L130 17.4 L120 15.8 L110 16.0 L100 16.0 L90 16.7 L80 16.1 L70 16.0 L60 15.8 L50 17.0 L40 15.9 L30 16.5 L20 16.7 L10 14.4 L0 10.7 Z'/%3E%3C/svg%3E");
   --tpa-vai-1: rgba(255, 255, 255, 0.5);
   --tpa-vai-2: rgba(0, 0, 0, 0.35);
@@ -242,3 +244,9 @@
     repeating-linear-gradient(180deg, transparent 0 9%, var(--tpa-son-nhat) 9% 10.2%, transparent 10.2% 24%) 30% 6% / 70% 88% no-repeat,
     linear-gradient(90deg, var(--tpa-vai-gay), transparent); }
 .tpa-bia-nhan { background: var(--tpa-nhan-bia); box-shadow: 0 1px 0 var(--tpa-vai-gay); }
+
+/* ---------- phòng thi: thẻ bắt đầu và giờ nghỉ treo như tờ giấy trong thư phòng ---------- */
+.tpa-phong-thi { background: linear-gradient(var(--tpa-mo-giay), var(--tpa-mo-giay)), var(--tpa-anh-phong) center 35% / cover no-repeat, var(--tpa-giay); }
+.tpa-phong-thi .au-khung { width: min(600px, 100%); padding-inline: 20px; box-sizing: border-box; }
+.au-cuon.tpa-cuon-thi { width: 100%; }
+.tpa-cuon-thi .au-the { max-height: none; }

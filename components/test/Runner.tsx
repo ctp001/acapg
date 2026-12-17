@@ -15,7 +15,8 @@ import { CB_BLUE, DashedRule, Figure, Passage, QuestionView } from "./QuestionVi
 import { DesmosCalculator } from "./DesmosCalculator";
 import { HighlightPassage, type Highlight } from "./HighlightPassage";
 import { ReferenceSheet } from "./ReferenceSheet";
-import { anh } from "@/components/thu-phong/anh";
+import { anh, bienAnh } from "@/components/thu-phong/anh";
+import { Quan } from "@/components/shell/AuthCard";
 import { InkLoader } from "@/components/thu-phong/InkLoader";
 import "@/components/thu-phong/thu-phong.css";
 import { t, tModule, tTitle } from "@/lib/i18n";
@@ -183,11 +184,15 @@ export function Runner({ spec }: { spec: SessionSpec }) {
 
   if (phase === "intro" || phase === "break") {
     return (
-      <div className="flex min-h-dvh items-center justify-center bg-[#f8eedb] p-6">
-        <div className="w-full max-w-xl rounded-3xl border border-line bg-white p-8 shadow-sm">
+      <div className="tpa-phong-thi flex min-h-dvh items-center justify-center p-6" style={bienAnh({ "--tpa-anh-phong": "bg.webp" })}>
+        {/* tờ giấy treo như khung đăng nhập; quan võ đứng bên báo giờ thi */}
+        <div className="au-khung">
+        <Quan ai="vo" />
+        <div className="au-cuon tpa-cuon-thi">
+        <div className="au-the">
           {phase === "break" && <div className="mb-3 inline-flex rounded-full bg-good/10 px-3 py-1 text-[13px] font-bold text-good">{t("Section complete — take a short break if you need one")}</div>}
           <div className="text-[15px] text-muted">{tTitle(spec.title)}</div>
-          <h1 className="mt-2 text-[28px] font-bold">{displayTitle}</h1>
+          <h1 className="mt-2 text-[30px] leading-tight">{displayTitle}</h1>
           <div className="mt-5 grid grid-cols-2 gap-3">
             <div className="rounded-xl bg-soft p-4"><div className="text-[13px] text-muted">{t("Questions")}</div><div className="text-[22px] font-bold">{questions.length}</div></div>
             <div className="rounded-xl bg-soft p-4"><div className="text-[13px] text-muted">{t("Time")}</div><div className="text-[22px] font-bold">{spec.timed ? t("{n} min", { n: mod.minutes }) : t("Untimed")}</div></div>
@@ -201,6 +206,8 @@ export function Runner({ spec }: { spec: SessionSpec }) {
             <Button className="h-12 flex-1 text-[15px]" onClick={startModule}>{t(moduleIdx === 0 ? "Begin" : "Continue to next module")}</Button>
             {moduleIdx === 0 && <Button variant="secondary" className="h-12" onClick={() => router.back()}>{t("Cancel")}</Button>}
           </div>
+        </div>
+        </div>
         </div>
       </div>
     );
