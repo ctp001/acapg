@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useAuth } from "@/lib/data/auth";
 import { AuthSubmit, Field, FormError, GoogleButton, OrDivider } from "./AuthCard";
 import { t } from "@/lib/i18n";
@@ -18,21 +18,46 @@ export function LoginForm({ next }: { next: string }) {
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [stamped, setStamped] = useState(false);
+  const justIn = useRef(false);
+  const formRef = useRef<HTMLFormElement>(null);
 
   useEffect(() => {
-    if (!loading && profile) router.replace(next);
+    if (loading || !profile) return;
+    // vừa đăng nhập trong thẻ này: đóng ấn son, cuộn giấy lại rồi mới vào thư phòng
+    if (justIn.current && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setStamped(true);
+      const roll = setTimeout(() => {
+        const c = formRef.current?.closest<HTMLElement>(".au-cuon");
+        if (c) { c.style.setProperty("--au-h", `${c.offsetHeight}px`); c.classList.add("au-cuon--lai"); }
+      }, 1050);
+      const go = setTimeout(() => router.replace(next), 1750);
+      return () => { clearTimeout(roll); clearTimeout(go); };
+    }
+    router.replace(next);
   }, [loading, profile, next, router]);
 
   return (
+    <>
+    {stamped && (
+      <div className="au-dong-an" aria-live="polite">
+        <span className="au-dong-an-muc" aria-hidden />
+        <span className="au-dong-an-dau" lang="vi-Hani">學</span>
+        <span className="sr-only">{t("Logged in")}</span>
+      </div>
+    )}
     <form
+      ref={formRef}
       className="space-y-3"
       onSubmit={async (e) => {
         e.preventDefault();
         setBusy(true);
         setError(null);
         try {
+          justIn.current = true;
           await signIn(email.trim(), password);
         } catch (err) {
+          justIn.current = false;
           setError(err instanceof Error ? err.message : "Could not log in.");
         } finally {
           setBusy(false);
@@ -53,6 +78,7 @@ export function LoginForm({ next }: { next: string }) {
       <FormError message={error} />
       <AuthSubmit busy={busy}>{busy ? t("Logging in…") : t("Log in")}</AuthSubmit>
     </form>
+    </>
   );
 }
 

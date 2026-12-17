@@ -150,11 +150,9 @@
 .tp-gan { transition-delay: 0.5s; }
 .tp-hoa { transition-delay: 1.2s; }
 .da-mo .tp-canh, .da-mo .tp-gan, .da-mo .tp-hoa { opacity: 1; }
-.tp-nom span, .tp-ten span, .tp-kicker, .tp-dan, .tp-nut, .tp-dau, .tp-goi-y { opacity: 0; }
+.tp-nom span, .tp-kicker, .tp-dan, .tp-nut, .tp-dau, .tp-goi-y { opacity: 0; }
 .da-mo .tp-nom span { animation: tp-viet 0.7s cubic-bezier(0.3, 0.7, 0.2, 1) both; animation-delay: calc(0.9s + var(--i) * 0.3s); }
-.da-mo .tp-ten span { animation: tp-hien 1.3s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
-.da-mo .tp-ten-1 { animation-delay: 1.1s !important; }
-.da-mo .tp-ten-2 { animation-delay: 1.4s !important; }
+
 .da-mo .tp-kicker { animation: tp-hien 1s ease both 2.05s; }
 .da-mo .tp-dan { animation: tp-hien 1s ease both 2.3s; }
 .da-mo .tp-nut { animation: tp-hien 1s ease both 2.5s; }
@@ -164,12 +162,12 @@
 
 @media (prefers-reduced-motion: reduce) {
   .tp *, .tp *::after { animation: none !important; transition: none !important; }
-  .tp-canh, .tp-gan, .tp-hoa, .tp-nom span, .tp-ten span, .tp-kicker, .tp-dan, .tp-nut, .tp-dau, .tp-goi-y { opacity: 1; }
+  .tp-canh, .tp-gan, .tp-hoa, .tp-nom span, .tp-kicker, .tp-dan, .tp-nut, .tp-dau, .tp-goi-y { opacity: 1; }
 }
 
 @media (max-width: 640px) {
   .tp-chu { top: 44%; }
-  .tp-ten { font-size: clamp(70px, 22vw, 110px); }
+  .tp-ten-ve { height: auto; width: min(78vw, 440px); }
   .tp-tua { flex-wrap: wrap; justify-content: center; }
   .tp-an { display: none; }
   .tp-gan--trai { height: 64vh !important; left: -24vw; }
@@ -254,4 +252,59 @@
 
 /* khi mở thẻ đăng nhập thì cất câu đối cho cảnh thoáng */
 .tp-doi { transition: opacity 0.6s ease; }
-.co-the .tp-doi { opacity: 0; }
+[data-the] .tp-doi { opacity: 0; }
+
+/* ---------- tiêu đề viết bằng bút lông: vẽ viền nét rồi mực loang theo đường bút ---------- */
+.tp-ten { line-height: 0; }
+.tp-ten { position: relative; }
+.tp-ten::before { content: ""; position: absolute; inset: -12% -8%; z-index: -1; background: radial-gradient(closest-side, rgba(255, 249, 232, 0.75), rgba(255, 249, 232, 0)); pointer-events: none; }
+.tp-ten-ve { display: block; height: clamp(150px, 31vh, 330px); width: auto; overflow: visible; }
+.tp-net, .tp-muc { font: 700 190px "Grenze Gotisch", serif; }
+.tp-net { fill: none; stroke: var(--nau); stroke-width: 1.6; stroke-linejoin: round; stroke-dasharray: 1400; stroke-dashoffset: 1400; opacity: 0; }
+.tp-muc { fill: var(--nau); }
+.tp-but-1, .tp-but-2 { transform: translateX(0); }
+.da-mo .tp-net { animation: tp-ve 2s cubic-bezier(0.45, 0, 0.3, 1) both; }
+.da-mo .tp-net-1 { animation-delay: 0.9s; }
+.da-mo .tp-net-2 { animation-delay: 1.5s; }
+.da-mo .tp-but-1 { animation: tp-quet 1.2s cubic-bezier(0.5, 0, 0.3, 1) 1.5s both; }
+.da-mo .tp-but-2 { animation: tp-quet 1.5s cubic-bezier(0.5, 0, 0.3, 1) 2.2s both; }
+@keyframes tp-ve { 0% { stroke-dashoffset: 1400; opacity: 1; } 75% { opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes tp-quet { from { transform: translateX(0); } to { transform: translateX(900px); } }
+.tp:not(.da-mo) .tp-muc { visibility: hidden; }
+@media (prefers-reduced-motion: reduce) {
+  .tp-but-1, .tp-but-2 { transform: translateX(900px); }
+  .tp .tp-muc { visibility: visible; }
+}
+
+/* ---------- nắng theo giờ ---------- */
+.tp-troi { position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: 0; transition: opacity 2s ease, background 2s ease; }
+[data-gio="sang"] .tp-troi { opacity: 1; background: radial-gradient(70% 60% at 50% 38%, rgba(255, 253, 244, 0.28), rgba(255, 250, 235, 0.08) 70%); mix-blend-mode: screen; }
+[data-gio="sang"] .tp-tia { opacity: 0.6; }
+[data-gio="chieu"] .tp-troi { opacity: 1; background: radial-gradient(70% 70% at 55% 40%, rgba(255, 170, 90, 0.34), rgba(200, 90, 40, 0.38) 80%); mix-blend-mode: soft-light; }
+[data-gio="chieu"] .tp-nang { background: radial-gradient(circle, rgba(255, 214, 160, 0.85) 0%, rgba(255, 180, 110, 0.4) 40%, rgba(255, 160, 90, 0) 72%); }
+[data-gio="chieu"] .tp-tia { transform: skewX(-32deg); animation-duration: 8s; }
+[data-gio="toi"] .tp-troi { opacity: 1; background: radial-gradient(42% 46% at 50% 38%, rgba(150, 168, 210, 0.55), rgba(32, 38, 62, 0.86) 75%); mix-blend-mode: multiply; }
+[data-gio="toi"] .tp-nang { background: radial-gradient(circle, rgba(214, 226, 255, 0.55) 0%, rgba(170, 190, 235, 0.22) 40%, rgba(150, 170, 220, 0) 70%); }
+[data-gio="toi"] .tp-tia { opacity: 0.25 !important; animation: none; }
+[data-gio="toi"] .tp-gan { filter: brightness(0.5) saturate(0.6); }
+[data-gio="toi"] .tp-hoa { filter: brightness(0.75); }
+[data-gio="toi"] .tp-ten::before { background: radial-gradient(closest-side, rgba(255, 238, 205, 0.7), rgba(255, 238, 205, 0)); }
+[data-gio="toi"] .tp-dan, [data-gio="toi"] .tp-kicker, [data-gio="toi"] .tp-phu { text-shadow: 0 0 14px rgba(255, 240, 210, 1), 0 0 4px rgba(255, 240, 210, 1); }
+
+/* đèn dầu */
+.tp-den { position: absolute; left: 51.5%; top: 6%; width: 5%; height: 29%; display: none; }
+[data-gio="chieu"] .tp-den, [data-gio="toi"] .tp-den { display: block; }
+.tp-den svg { position: relative; width: 100%; height: 100%; overflow: visible; }
+.tp-den-lua { transform-origin: 30px 86px; animation: tp-lua 0.18s steps(2) infinite alternate, tp-lua-lac 2.8s ease-in-out infinite; }
+@keyframes tp-lua { from { opacity: 0.9; } to { opacity: 1; } }
+@keyframes tp-lua-lac { 0%, 100% { transform: scale(1, 1) rotate(-2deg); } 40% { transform: scale(0.94, 1.08) rotate(2deg); } 70% { transform: scale(1.04, 0.95) rotate(-1deg); } }
+.tp-den-sang {
+  position: absolute; left: 0; top: 0; z-index: 2; width: 900px; height: 900px; border-radius: 50%; pointer-events: none; display: none;
+  background:
+    radial-gradient(circle, rgba(255, 250, 225, 0.95) 0 6px, rgba(255, 214, 140, 0.7) 14px, rgba(255, 196, 110, 0.32) 90px, rgba(255, 170, 90, 0.12) 230px, rgba(255, 160, 80, 0) 440px);
+  mix-blend-mode: screen;
+}
+.tp-den-sang::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: inherit; animation: tp-den-tho 3.2s ease-in-out infinite; opacity: 0.4; }
+[data-gio="chieu"] .tp-den-sang, [data-gio="toi"] .tp-den-sang { display: block; }
+[data-gio="chieu"] .tp-den-sang { opacity: 0.55; }
+@keyframes tp-den-tho { 0%, 100% { opacity: 0.25; } 30% { opacity: 0.55; } 60% { opacity: 0.2; } }

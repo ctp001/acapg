@@ -468,4 +468,5 @@ export const VI: Record<string, string> = {
   "Pick a test date to see how much to improve each week.": "Chọn ngày thi để xem mỗi tuần cần tăng bao nhiêu điểm.",
   "By section": "Theo từng phần",
   "Results": "Kết quả",
+  "Logged in": "Đã đăng nhập",
 };

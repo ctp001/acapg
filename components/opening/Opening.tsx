@@ -38,6 +38,47 @@ const CAU_DOI = [
   { side: "phai", x: 2315, text: "Phải có danh gì với núi sông" },
 ];
 
+/* Buổi trong ngày theo giờ máy người xem: sáng, trưa, chiều, tối. Thử bằng ?gio=toi */
+type Gio = "sang" | "trua" | "chieu" | "toi";
+function useGio(): Gio {
+  const [g, setG] = useState<Gio>("trua");
+  useEffect(() => {
+    const q = new URLSearchParams(location.search).get("gio");
+    if (q === "sang" || q === "trua" || q === "chieu" || q === "toi") { setG(q); return; }
+    const pick = () => {
+      const h = new Date().getHours();
+      setG(h >= 5 && h < 10 ? "sang" : h < 15 && h >= 10 ? "trua" : h >= 15 && h < 18 ? "chieu" : "toi");
+    };
+    pick();
+    const id = setInterval(pick, 5 * 60000);
+    return () => clearInterval(id);
+  }, []);
+  return g;
+}
+
+/* Đèn dầu trên án thư, chỉ thắp khi chiều tối */
+function DenDau() {
+  return (
+    <div className="tp-den" aria-hidden>
+      <svg viewBox="0 0 60 130">
+        <defs>
+          <linearGradient id="tp-den-dong" x1="0" x2="1">
+            <stop offset="0" stopColor="#5a3a14" /><stop offset="0.45" stopColor="#c99a4a" /><stop offset="1" stopColor="#4a2e0f" />
+          </linearGradient>
+          <radialGradient id="tp-den-lua" cx="0.5" cy="0.7" r="0.6">
+            <stop offset="0" stopColor="#fffbe8" /><stop offset="0.5" stopColor="#ffd77a" /><stop offset="1" stopColor="#ff9a2e" stopOpacity="0" />
+          </radialGradient>
+        </defs>
+        <path d="M14 128h32l-4-10H18z" fill="url(#tp-den-dong)" />
+        <path d="M22 118c-10-4-12-18-2-24h20c10 6 8 20-2 24z" fill="url(#tp-den-dong)" />
+        <path d="M24 94c-6-8-6-22 0-34h12c6 12 6 26 0 34z" fill="rgba(255,244,220,0.28)" stroke="rgba(120,80,40,0.55)" strokeWidth="1.2" />
+        <rect x="23" y="56" width="14" height="5" rx="1" fill="url(#tp-den-dong)" />
+        <path className="tp-den-lua" d="M30 66c-5 8-6 14 0 20 6-6 5-12 0-20z" fill="url(#tp-den-lua)" />
+      </svg>
+    </div>
+  );
+}
+
 /**
  * Cảnh thư phòng. `panel` (thẻ đăng nhập/đăng ký…) thay cho chữ tiêu đề; ở trang mở đầu,
  * bấm "Vào thư phòng" khi chưa đăng nhập thì mở thẻ đăng nhập ngay trên cảnh.
@@ -54,6 +95,7 @@ export function Opening({ panel }: { panel?: ReactNode }) {
     </AuthCard>
   ) : null);
   const panelOn = useRef(false);
+  const gio = useGio();
   panelOn.current = !!shown;
 
   useEffect(() => {
@@ -62,6 +104,7 @@ export function Opening({ panel }: { panel?: ReactNode }) {
     const layers = [...scene.querySelectorAll<HTMLElement>("[data-d]")];
     const fgs = [...root.querySelectorAll<HTMLElement>("[data-fg]")];
     const title = root.querySelector<HTMLElement>(".tp-chu")!;
+    const den = root.querySelector<HTMLElement>(".tp-den-sang");
 
     let vw = 0, vh = 0, k = 1, camMax = 0, dpr = 1;
     const resize = () => {
@@ -176,6 +219,7 @@ export function Opening({ panel }: { panel?: ReactNode }) {
         const a = Number(el.dataset.a);
         el.style.transform = `translate3d(${-cam * FG_DRIFT * k}px,${camY * 0.9}px,0) rotate(${a * wind * (0.55 * Math.sin(t * Number(el.dataset.f) + Number(el.dataset.p)) + 0.45)}deg)`;
       }
+      if (den) den.style.transform = `translate3d(${sx0 + (1556 - cam * 0.86) * k}px,${sy0 + 1036 * k + camY * 0.36}px,0) translate(-50%,-50%) scale(${k / 0.66})`;
       title.style.transform = panelOn.current ? "none" : `translate3d(${-cam * 0.55 * k}px,${camY * -0.2}px,0)`;
 
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -232,7 +276,7 @@ export function Opening({ panel }: { panel?: ReactNode }) {
   const pct = (v: number, of: number) => `${(v / of) * 100}%`;
 
   return (
-    <div ref={rootRef} className={shown ? "tp co-the" : "tp"} lang="vi">
+    <div ref={rootRef} className="tp" data-the={shown ? "" : undefined} data-gio={gio} lang="vi">
       <style>{fontFace}</style>
 
       <div className="tp-canh" ref={sceneRef} aria-hidden>
@@ -248,6 +292,7 @@ export function Opening({ panel }: { panel?: ReactNode }) {
             style={{ left: pct(l.x, SW), top: pct(l.y, SH), width: pct(l.w, SW), height: pct(l.h, SH), transformOrigin: l.sway?.o ?? "50% 50%" }}
           >
             <img src={IMG(l.n)} alt="" draggable={false} />
+            {l.n === "table" && <DenDau />}
             {l.n === "bg" && (
               <>
                 <i className="tp-nang" />
@@ -265,6 +310,8 @@ export function Opening({ panel }: { panel?: ReactNode }) {
         ))}
       </div>
 
+      <div className="tp-troi" aria-hidden />
+      <i className="tp-den-sang" aria-hidden />
       <canvas ref={canvasRef} className="tp-hoa" aria-hidden />
 
       {FG.map((f) => (
@@ -295,9 +342,27 @@ export function Opening({ panel }: { panel?: ReactNode }) {
           <div className="tp-nom" lang="vi-Hani" title={NOM.thuPhong.quoc}>
             {[...NOM.thuPhong.han].map((c, i) => <span key={i} style={{ "--i": i } as CSSProperties}>{c}</span>)}
           </div>
-          <h1 className="tp-ten" aria-label="Thư phòng ACAPG">
-            <span className="tp-ten-1">Thư</span>
-            <span className="tp-ten-2">Phòng</span>
+          <h1 className="tp-ten">
+            <span className="sr-only">Thư phòng ACAPG</span>
+            <svg className="tp-ten-ve" viewBox="-30 0 650 310" aria-hidden>
+              <defs>
+                <linearGradient id="tp-but-quet" x1="0" x2="1" y1="0" y2="0">
+                  <stop offset="0" stopColor="#fff" />
+                  <stop offset="0.85" stopColor="#fff" />
+                  <stop offset="1" stopColor="#fff" stopOpacity="0" />
+                </linearGradient>
+                <mask id="tp-but-mask" maskUnits="userSpaceOnUse" x="-80" y="0" width="780" height="310">
+                  <rect className="tp-but-1" x="-860" y="0" width="780" height="160" fill="url(#tp-but-quet)" />
+                  <rect className="tp-but-2" x="-860" y="160" width="780" height="150" fill="url(#tp-but-quet)" />
+                </mask>
+              </defs>
+              <text className="tp-net tp-net-1" x="6" y="146">Thư</text>
+              <text className="tp-net tp-net-2" x="112" y="276">Phòng</text>
+              <g mask="url(#tp-but-mask)">
+                <text className="tp-muc" x="6" y="146">Thư</text>
+                <text className="tp-muc" x="112" y="276">Phòng</text>
+              </g>
+            </svg>
           </h1>
         </div>
         <p className="tp-kicker">{BRAND.name} · luyện thi Digital SAT</p>
