@@ -9,7 +9,7 @@ import { DOMAIN_COVER, READING, REFERENCE_SHEETS, VOCAB_SETS, gutenbergUrl } fro
 import { VOCAB } from "@/lib/content/vocab";
 import { NovelCover, SheetCover, StudyCover } from "@/components/library/Covers";
 import { cn } from "@/components/ui/ui";
-import { t, tModule } from "@/lib/i18n";
+import { t, tModule, tTitle } from "@/lib/i18n";
 
 type Action = { label: string; href: string; external?: boolean; primary?: boolean; icon?: ReactNode };
 interface Item { key: string; title: string; meta: string; cover: ReactNode; actions: Action[]; search: string }
@@ -61,8 +61,8 @@ function buildShelves(): Shelf[] {
         {
           kicker: "SAT", title: "Full tests",
           items: PRACTICE_TESTS.map((pt) => ({
-            key: pt.id, title: t(pt.title), search: `${pt.title} ${t(pt.title)}`, meta: t("{n} questions · with answer key", { n: testQs(pt.id) }),
-            cover: <SheetCover color="#4a260b" title={`${t(pt.title)} · ${t("Full test")}`} rows={11} />,
+            key: pt.id, title: tTitle(pt.title), search: `${pt.title} ${tTitle(pt.title)}`, meta: t("{n} questions · with answer key", { n: testQs(pt.id) }),
+            cover: <SheetCover color="#4a260b" title={`${tTitle(pt.title)}, ${t("Full test")}`} rows={11} />,
             actions: [
               { label: t("Open PDF"), href: `/print/?test=${pt.id}`, primary: true, icon: PDF_ICON },
               { label: t("Answer key"), href: `/print/?test=${pt.id}&key=1`, icon: PDF_ICON },
@@ -72,8 +72,8 @@ function buildShelves(): Shelf[] {
         {
           kicker: "SAT", title: "Practice modules",
           items: LISTED_MODULES.map((m) => ({
-            key: m.id, title: `${t(m.testTitle)} · ${tModule(m.title)}`, search: `${m.testTitle} ${m.title}`, meta: t("{n} questions · {m} min", { n: m.questionIds.length, m: m.minutes }),
-            cover: <SheetCover color={m.section === "rw" ? "#a82a22" : "#3f6b4f"} title={`${t(m.testTitle)} · ${tModule(m.title)}`} />,
+            key: m.id, title: `${tTitle(m.testTitle)}, ${tModule(m.title)}`, search: `${m.testTitle} ${m.title}`, meta: t("{n} questions · {m} min", { n: m.questionIds.length, m: m.minutes }),
+            cover: <SheetCover color={m.section === "rw" ? "#a82a22" : "#3f6b4f"} title={`${tTitle(m.testTitle)}, ${tModule(m.title)}`} />,
             actions: [
               { label: t("Open PDF"), href: `/print/?module=${m.id}`, primary: true, icon: PDF_ICON },
               { label: t("Answer key"), href: `/print/?module=${m.id}&key=1`, icon: PDF_ICON },
@@ -84,7 +84,7 @@ function buildShelves(): Shelf[] {
           kicker: "SAT", title: "Practice by domain",
           items: DOMAINS.map((d) => ({
             key: d.id, title: d.label, search: d.label, meta: t("{n} questions · with answer key", { n: Math.min(domainQs(d.id), 30) }),
-            cover: <SheetCover color={DOMAIN_COVER[d.id]} title={`${d.label} · ${t("Problem set")}`} />,
+            cover: <SheetCover color={DOMAIN_COVER[d.id]} title={`${d.label}, ${t("Problem set")}`} />,
             actions: [
               { label: t("Open PDF"), href: `/print/?domain=${d.id}`, primary: true, icon: PDF_ICON },
               { label: t("Answer key"), href: `/print/?domain=${d.id}&key=1`, icon: PDF_ICON },
@@ -102,7 +102,7 @@ function buildShelves(): Shelf[] {
             ...VOCAB_SETS.map((s) => ({
               key: `v${s.id}`, title: t("Set {n}: {r}", { n: s.id, r: s.label }), search: `${s.label} ${s.words.map((w) => w.word).join(" ")}`,
               meta: t("{n} words", { n: s.words.length }),
-              cover: <SheetCover color="#6b2f3a" title={`${t("SAT vocabulary")} · ${s.label}`} rows={s.words.length > 10 ? 10 : s.words.length} />,
+              cover: <SheetCover color="#6b2f3a" title={`${t("SAT vocabulary")}, ${s.label}`} rows={s.words.length > 10 ? 10 : s.words.length} />,
               actions: [
                 { label: t("Open PDF"), href: `/print/?vocab=${s.id}`, primary: true, icon: PDF_ICON },
                 { label: t("Flashcards"), href: "/sat/vocabulary/", icon: <Layers size={13} /> },
@@ -147,7 +147,7 @@ function refItem(r: (typeof REFERENCE_SHEETS)[number]): Item {
 
 function bookItem(b: (typeof READING)[number]): Item {
   return {
-    key: b.title, title: b.title, search: `${b.title} ${b.author}`, meta: `${t("by {a}", { a: b.author })} · ${b.year}`,
+    key: b.title, title: b.title, search: `${b.title} ${b.author}`, meta: `${t("by {a}", { a: b.author })}, ${b.year}`,
     cover: <NovelCover color={b.color} title={b.title} author={b.author} />,
     actions: [{ label: t("Read"), href: gutenbergUrl(b), external: true, primary: true, icon: READ_ICON }],
   };

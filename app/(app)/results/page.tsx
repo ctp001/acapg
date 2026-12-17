@@ -56,7 +56,7 @@ function ResultsInner() {
           {a.modules.map((m) => (
             <div key={m.moduleId} className="grid gap-3 sm:grid-cols-[1fr_160px_160px] sm:items-center">
               <div>
-                <div className="flex items-center gap-2 font-semibold">{moduleTitle(m.moduleId).replace(/ \((Easier|Harder)\)$/, "").replace("Reading and Writing", t("Reading & Writing")).replace("Math", t("Math"))}{m.stage === "m2-harder" && <Pill tone="good">{t("Harder route")}</Pill>}{m.stage === "m2-easier" && <Pill tone="warn">{t("Easier route")}</Pill>}</div>
+                <div className="flex items-center gap-2 font-semibold">{moduleTitle(m.moduleId).replace(/ \((Easier|Harder)\)$/, "").replace("Reading and Writing", t("Reading & Writing")).replace("Math", t("Math")).replaceAll(" · ", ", ")}{m.stage === "m2-harder" && <Pill tone="good">{t("Harder route")}</Pill>}{m.stage === "m2-easier" && <Pill tone="warn">{t("Easier route")}</Pill>}</div>
                 <div className="mt-2"><ProgressBar value={m.correct / m.total} tone={m.moduleId.includes("-rw") ? "rw" : "math"} /></div>
               </div>
               <div className="text-[14px]"><span className="font-bold">{m.correct}/{m.total}</span> <span className="text-muted">{t("correct")}</span></div>
@@ -100,7 +100,7 @@ function ResultsInner() {
                       </ul>
                     )}
                     <div className="text-[14px]">
-                      {t("Your answer:")} <b>{given === undefined || given === "" ? t("Omitted") : q.type === "mcq" ? LETTERS[Number(given)] : given}</b> · {t("Correct answer:")} <b className="text-good">{q.type === "mcq" ? LETTERS[q.answer] : q.answers[0]}</b>
+                      {t("Your answer:")} <b>{given === undefined || given === "" ? t("Omitted") : q.type === "mcq" ? LETTERS[Number(given)] : given}</b>. {t("Correct answer:")} <b className="text-good">{q.type === "mcq" ? LETTERS[q.answer] : q.answers[0]}</b>
                     </div>
                     <div className="rounded-xl bg-soft p-4">{q.explanation}</div>
                     <button onClick={() => void toggleSaved(q.id)} className="flex items-center gap-1.5 text-[14px] font-semibold text-navy">

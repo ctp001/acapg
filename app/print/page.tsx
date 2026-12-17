@@ -13,7 +13,7 @@ import { PassageTable, Underlined, parseBlocks } from "@/components/test/rich";
 import { Logo } from "@/components/ui/ui";
 import { useAuth } from "@/lib/data/auth";
 import { BRAND } from "@/lib/brand";
-import { t, tModule } from "@/lib/i18n";
+import { t, tModule, tTitle } from "@/lib/i18n";
 
 const LETTERS = ["A", "B", "C", "D"];
 const DIFF_ORDER = { easy: 0, medium: 1, hard: 2 } as const;
@@ -71,7 +71,7 @@ function AnswerKey({ parts, full }: { parts: Part[]; full: boolean }) {
               {p.questions.map((q, i) => (
                 <div key={q.id} className="break-inside-avoid text-[12px] leading-[1.55]">
                   <span className="font-bold">{i + 1}. {answerOf(q)}</span>
-                  <span className="ml-2 text-[11px] text-[#666]">{q.skill} · {t(q.difficulty[0].toUpperCase() + q.difficulty.slice(1))}</span>
+                  <span className="ml-2 text-[11px] text-[#666]">{q.skill}, {t(q.difficulty[0].toUpperCase() + q.difficulty.slice(1))}</span>
                   <p className="mt-0.5 text-[#333]">{q.explanation}</p>
                 </div>
               ))}
@@ -93,24 +93,24 @@ function resolve(p: URLSearchParams): Doc | null {
     const pt = PRACTICE_TESTS.find((x) => x.id === test);
     if (!pt) return null;
     const mods = LISTED_MODULES.filter((m) => m.testId === test && m.stage !== "m2-easier");
-    return { title: `${t(pt.title)} · ${t("Full test")}`, subtitle: t(pt.description), worksheet: true, parts: mods.map((m) => ({ heading: tModule(m.title), questions: questionsFor(m.questionIds) })) };
+    return { title: `${tTitle(pt.title)}, ${t("Full test")}`, subtitle: t(pt.description), worksheet: true, parts: mods.map((m) => ({ heading: tModule(m.title), questions: questionsFor(m.questionIds) })) };
   }
   if (mod) {
     const m = LISTED_MODULES.find((x) => x.id === mod);
     if (!m) return null;
-    return { title: `${t(m.testTitle)} · ${tModule(m.title)}`, subtitle: t("{n} questions · {m} min", { n: m.questionIds.length, m: m.minutes }), worksheet: true, parts: [{ heading: tModule(m.title), questions: questionsFor(m.questionIds) }] };
+    return { title: `${tTitle(m.testTitle)}, ${tModule(m.title)}`, subtitle: t("{n} questions · {m} min", { n: m.questionIds.length, m: m.minutes }), worksheet: true, parts: [{ heading: tModule(m.title), questions: questionsFor(m.questionIds) }] };
   }
   if (domain) {
     const d = DOMAINS.find((x) => x.id === domain);
     if (!d) return null;
     const qs = QUESTIONS.map((q, i) => ({ q, i })).filter(({ q }) => q.domain === domain).sort((a, b) => DIFF_ORDER[a.q.difficulty] - DIFF_ORDER[b.q.difficulty] || a.i - b.i).slice(0, 30).map(({ q }) => q);
-    return { title: `${d.label} · ${t("Problem set")}`, subtitle: t("{n} questions, easiest first", { n: qs.length }), worksheet: true, parts: [{ heading: d.label, questions: qs }] };
+    return { title: `${d.label}, ${t("Problem set")}`, subtitle: t("{n} questions, easiest first", { n: qs.length }), worksheet: true, parts: [{ heading: d.label, questions: qs }] };
   }
   if (vocab) {
     const set = vocab === "all" ? { label: t("all words"), words: [...VOCAB].sort((a, b) => a.word.localeCompare(b.word)) } : VOCAB_SETS.find((s) => String(s.id) === vocab);
     if (!set) return null;
     return {
-      title: `${t("SAT vocabulary")} · ${set.label}`, subtitle: t("{n} words", { n: set.words.length }),
+      title: `${t("SAT vocabulary")}, ${set.label}`, subtitle: t("{n} words", { n: set.words.length }),
       body: (
         <table className="w-full border-collapse text-[12px]">
           <tbody>
@@ -187,7 +187,7 @@ function PrintInner() {
   const doc = useMemo(() => resolve(params), [params]);
   const keyOnly = params.get("key") === "1";
   useEffect(() => {
-    if (doc) document.title = `${doc.title}${keyOnly ? ` · ${t("Answer key")}` : ""} · ${BRAND.name}`;
+    if (doc) document.title = `${doc.title}${keyOnly ? `, ${t("Answer key")}` : ""}, ${BRAND.name}`;
   }, [doc, keyOnly]);
 
   if (loading || !profile) return <InkLoader />;
@@ -198,15 +198,15 @@ function PrintInner() {
     <div className="min-h-screen bg-[#e9e9ec] print:bg-white">
       <div className="sticky top-0 z-10 flex items-center gap-3 border-b border-black/10 bg-white/90 px-5 py-3 backdrop-blur print:hidden">
         <Logo size={26} />
-        <div className="min-w-0 flex-1 truncate text-[14px] font-semibold">{doc.title}{keyOnly && ` · ${t("Answer key")}`}</div>
+        <div className="min-w-0 flex-1 truncate text-[14px] font-semibold">{doc.title}{keyOnly && `, ${t("Answer key")}`}</div>
         <button onClick={() => window.print()} className="inline-flex h-9 items-center gap-2 rounded-lg bg-navy px-4 text-[13px] font-semibold text-white hover:bg-navy-2"><Printer size={15} /> {t("Print / Save as PDF")}</button>
         <button onClick={() => (history.length > 1 ? history.back() : window.close())} className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-ink-2 hover:bg-soft" aria-label={t("Close")}><X size={18} /></button>
       </div>
 
       <article className="mx-auto my-6 w-full max-w-[820px] bg-white px-10 py-10 text-[#111] shadow-sm print:my-0 print:max-w-none print:px-0 print:py-0 print:shadow-none">
         <header className="mb-6 border-b-2 border-black pb-3">
-          <div className="flex items-center gap-2 text-[11px] font-bold tracking-[0.14em] text-[#444]"><Logo size={18} /> {BRAND.name} · {BRAND.org}</div>
-          <h1 className="mt-2 text-[22px] leading-tight font-bold">{doc.title}{keyOnly && ` · ${t("Answer key")}`}</h1>
+          <div className="flex items-center gap-2 text-[11px] font-bold tracking-[0.14em] text-[#444]"><Logo size={18} /> {BRAND.name} by {BRAND.org}</div>
+          <h1 className="mt-2 text-[22px] leading-tight font-bold">{doc.title}{keyOnly && `, ${t("Answer key")}`}</h1>
           {doc.subtitle && <p className="mt-1 text-[12px] text-[#555]">{doc.subtitle}</p>}
           {doc.worksheet && !keyOnly && (
             <div className="mt-3 flex gap-8 text-[12px]"><span>{t("Name")}: ______________________________</span><span>{t("Date")}: ______________</span></div>

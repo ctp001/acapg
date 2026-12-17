@@ -15,7 +15,8 @@ export type Lang = "vi" | "en";
 let current: Lang = "vi";
 
 export function t(en: string, vars?: Record<string, string | number>): string {
-  let s = current === "vi" ? (VI[en] ?? en) : en;
+  // nối thông tin bằng dấu phẩy, không dùng dấu chấm giữa "·"
+  let s = (current === "vi" ? (VI[en] ?? en) : en).replaceAll(" · ", ", ");
   if (vars) for (const [k, v] of Object.entries(vars)) s = s.replaceAll(`{${k}}`, String(v));
   return s;
 }
@@ -26,11 +27,14 @@ export function tModule(title: string): string {
     .replace("Reading and Writing", t("Reading & Writing"))
     .replace(/^Math/, t("Math"))
     .replace("Module 2 (Easier)", t("Module 2 (Easier)"))
-    .replace("Module 2 (Harder)", t("Module 2 (Harder)"));
+    .replace("Module 2 (Harder)", t("Module 2 (Harder)"))
+    .replaceAll(" · ", ", ");
 }
 
 /** "Practice Test 1 · Reading and Writing · Module 1" → "Đề thi thử 1, Đọc và Viết, Module 1". */
 export function tTitle(title: string): string {
+  // cả cụm đã có bản dịch (vd "US November · A") thì dùng luôn
+  if (current === "vi" && VI[title]) return t(title);
   return title
     .split(" · ")
     .map((p) => {

@@ -1,7 +1,7 @@
 "use client";
 
 import {
-  BookOpen, ChevronDown, ClipboardCheck, CircleUserRound, Globe, Home, Landmark, Library, LogOut, NotebookPen, PanelLeft, Search, X,
+  BookOpen, ChevronDown, ClipboardCheck, CircleUserRound, Globe, Home, Landmark, Library, LogOut, NotebookPen, PanelLeft, ScrollText, Search, X,
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -94,6 +94,7 @@ function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
         {item("/home/", "Home", <Home size={20} strokeWidth={1.7} />)}
         {item("/library/", "Library", <Library size={20} strokeWidth={1.7} />)}
         {item("/college-admissions/", "College admissions", <Landmark size={20} strokeWidth={1.7} />)}
+        {item("/so-thi/", "Exam record", <ScrollText size={20} strokeWidth={1.7} />)}
         <div className="tpa-tam-ke mt-5 mb-3 px-3 text-[16px] font-bold text-ink">{t("All programs")}</div>
         <button onClick={() => setSatOpen((o) => !o)} className="tpa-ke-nut flex h-11 w-full items-center gap-3 px-3 text-[16px] font-semibold text-ink">
           <ClipboardCheck size={20} strokeWidth={1.7} />
@@ -176,7 +177,7 @@ function TopTabs() {
   );
 }
 
-const PAGE_TITLES: Record<string, string> = { "/home/": "Home", "/library/": "Library", "/college-admissions/": "College admissions", "/account/": "Account", "/results/": "Results", "/so-khach/": "Visitor log" };
+const PAGE_TITLES: Record<string, string> = { "/home/": "Home", "/library/": "Library", "/college-admissions/": "College admissions", "/account/": "Account", "/results/": "Results", "/so-khach/": "Visitor log", "/so-thi/": "Exam record" };
 
 export function AppShell({ children }: { children: ReactNode }) {
   const { loading, profile, demo } = useAuth();

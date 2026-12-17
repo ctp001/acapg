@@ -64,7 +64,7 @@ export function Segmented<T extends string>({ value, onChange, options, classNam
         <button
           key={o.value}
           onClick={() => onChange(o.value)}
-          className={cn("h-9 rounded-lg px-4 text-[14px] font-semibold transition-colors", value === o.value ? "bg-white text-ink shadow-[0_1px_2px_rgba(30,27,75,0.08)]" : "text-ink-2 hover:text-ink")}
+          className={cn("h-9 rounded-lg px-4 text-[14px] font-semibold transition-colors", value === o.value ? "bg-white text-ink shadow-xs" : "text-ink-2 hover:text-ink")}
         >
           {t(o.label)}
         </button>
@@ -84,19 +84,20 @@ export function ProgressBar({ value, tone = "navy" }: { value: number; tone?: "n
 
 export function Pill({ children, tone = "neutral" }: { children: ReactNode; tone?: "neutral" | "rw" | "math" | "good" | "bad" | "warn" }) {
   const t = {
-    neutral: "bg-soft text-ink-2",
-    rw: "bg-rw-bg text-rw",
-    math: "bg-math-bg text-math",
-    good: "bg-good/10 text-good",
-    bad: "bg-bad/10 text-bad",
-    warn: "bg-warn/10 text-warn",
+    neutral: "border-line text-ink-2",
+    rw: "border-rw/30 text-rw",
+    math: "border-math/30 text-math",
+    good: "border-good/30 text-good",
+    bad: "border-bad/30 text-bad",
+    warn: "border-warn/30 text-warn",
   }[tone];
-  return <span className={cn("inline-flex h-6 items-center rounded-full px-2.5 text-[12px] font-bold", t)}>{children}</span>;
+  // nhãn nhẹ như chữ ghi bên lề: viền mảnh, không nền màu
+  return <span className={cn("inline-flex h-6 items-center rounded-[4px] border px-2 text-[13px] font-semibold", t)}>{children}</span>;
 }
 
 export function EmptyState({ icon, title, body, action }: { icon?: ReactNode; title: string; body?: string; action?: ReactNode }) {
   return (
-    <div className="tpa-thay rounded-2xl border border-line bg-[#fbf4e4] p-8">
+    <div className="tpa-thay rounded-2xl border border-line bg-white p-8">
       {/* quan văn làm thầy đồ: chỗ trống nào cũng có người nhắc bài */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <div className="tpa-thay-hinh" aria-hidden><img src={`${BASE}/thu-phong/quan-van.webp`} alt="" /></div>

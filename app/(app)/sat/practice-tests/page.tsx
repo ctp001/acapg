@@ -7,7 +7,9 @@ import { allModulesOf } from "@/lib/content/define";
 import { useUserData } from "@/lib/data/store";
 import { fullTests } from "@/lib/stats";
 import { Card, LinkButton, PageTitle, Pill } from "@/components/ui/ui";
-import { t } from "@/lib/i18n";
+import { t, tTitle } from "@/lib/i18n";
+import { bienAnh } from "@/components/thu-phong/anh";
+import "@/components/thu-phong/thu-phong.css";
 
 export default function PracticeTestsPage() {
   const { attempts } = useUserData();
@@ -25,12 +27,12 @@ export default function PracticeTestsPage() {
           const count = taken.reduce((s, m) => s + m.questionIds.length, 0);
           const modules = adaptive ? allModulesOf(test) : allModulesOf(test).filter((m) => m.stage !== "m2-easier");
           return (
-            <Card key={test.id} className="p-6">
+            <div key={test.id} className="tpa-bang p-6" style={bienAnh({ "--tpa-anh-go": "go.webp" })}>
               <div className="flex flex-wrap items-start gap-4">
                 <div className="min-w-0">
-                  <div className="flex items-center gap-2"><h2 className="text-[20px] font-bold">{t(test.title)}</h2>{last && <Pill tone="good">{t("Completed {n}×", { n: mine.length })}</Pill>}</div>
+                  <div className="flex items-center gap-2"><h2 className="text-[20px] font-bold">{tTitle(test.title)}</h2>{last && <Pill tone="good">{t("Completed {n}×", { n: mine.length })}</Pill>}</div>
                   <p className="mt-1 text-[15px] text-muted">{t(test.description)}</p>
-                  <div className="mt-3 flex items-center gap-1.5 text-[14px] text-ink-2"><Clock size={15} /> {t("{h} h {m} min · {n} questions", { h: Math.floor(minutes / 60), m: minutes % 60, n: count })} · {t(adaptive ? "adaptive Module 2" : "same Module 2 for everyone")}</div>
+                  <div className="mt-3 flex items-center gap-1.5 text-[14px] text-ink-2"><Clock size={15} /> {t("{h} h {m} min · {n} questions", { h: Math.floor(minutes / 60), m: minutes % 60, n: count })}, {t(adaptive ? "adaptive Module 2" : "same Module 2 for everyone")}</div>
                   {adaptive && <p className="mt-2 max-w-2xl text-[13px] text-muted">{t("Answer at least {p}% of Module 1 correctly to get the harder Module 2, which can reach 800. The easier Module 2 tops out around {cap}, as on the real test.", { p: Math.round(test.routing.threshold * 100), cap: test.routing.easierCap })}</p>}
                 </div>
                 <div className="ml-auto flex gap-2">
@@ -40,14 +42,14 @@ export default function PracticeTestsPage() {
               </div>
               <div className={`mt-5 grid gap-2 sm:grid-cols-2 ${adaptive ? "lg:grid-cols-3" : ""}`}>
                 {modules.map((m) => (
-                  <Link key={m.id} href={`/test/?module=${m.id}`} className="rounded-xl border border-line p-4 hover:bg-soft">
-                    <Pill tone={m.section === "rw" ? "rw" : "math"}>{t(m.section === "rw" ? "Reading & Writing" : "Math")}</Pill>
-                    <div className="mt-2 font-semibold">{t(m.title.split(" · ")[1])}</div>
-                    <div className="text-[13px] text-muted">{t("{m} min · {n} questions", { m: m.minutes, n: m.questionIds.length })}</div>
+                  <Link key={m.id} href={`/test/?module=${m.id}`} className="tpa-quyen" data-mon={m.section}>
+                    <span className="tpa-quyen-mon">{t(m.section === "rw" ? "Reading & Writing" : "Math")}</span>
+                    <span className="tpa-quyen-ten">{t(m.title.split(" · ")[1])}</span>
+                    <span className="tpa-quyen-phu">{t("{m} min · {n} questions", { m: m.minutes, n: m.questionIds.length })}</span>
                   </Link>
                 ))}
               </div>
-            </Card>
+            </div>
           );
         })}
         <Card className="p-6">

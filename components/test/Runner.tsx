@@ -220,14 +220,14 @@ export function Runner({ spec }: { spec: SessionSpec }) {
       ? t("Section {s}, Module {m}: {name}", { s: sectionNo, m: mod.number, name: t(mod.section === "rw" ? "Reading and Writing" : "Math") })
       : displayTitle;
   const showPassagePane = mod.section === "rw" ? !!(q?.passage || q?.image) : calcOpen;
-  const toolBtn = "flex flex-col items-center gap-1 px-3 text-[14px] text-[#2b1a0c] hover:opacity-70";
+  const toolBtn = "tpa-run-nut flex flex-col items-center gap-1 px-3 text-[14px] text-[#2b1a0c] hover:opacity-70";
 
   return (
     <div className="flex h-dvh flex-col bg-white text-[#2b1a0c]">
       {/* Header */}
       <header className="relative shrink-0 bg-[#efe5cf]">
-        <div className="flex h-[76px] items-center px-6">
-          <div className="flex min-w-0 items-center gap-5">
+        <div className="tpa-run-dau flex h-[76px] items-center px-6">
+          <div className="tpa-run-ten flex min-w-0 items-center gap-5">
             <div className="hidden items-center gap-2.5 border-r border-[#c9c9d6] pr-5 md:flex">
               <Logo size={36} />
               <span className="text-[19px] font-bold">{BRAND.name}</span>
@@ -239,7 +239,7 @@ export function Runner({ spec }: { spec: SessionSpec }) {
               </button>
             </div>
           </div>
-          <div className="absolute left-1/2 flex -translate-x-1/2 flex-col items-center gap-1">
+          <div className="tpa-run-gio absolute left-1/2 flex -translate-x-1/2 flex-col items-center gap-1">
             <QuanCanhGio gap={lowTime && !timerHidden} />
             {!timerHidden ? (
               <span className={cn("tabular text-[22px] font-bold", lowTime && "text-[#a82a22]")}>{String(mm).padStart(2, "0")}:{String(ss).padStart(2, "0")}</span>
@@ -250,19 +250,19 @@ export function Runner({ spec }: { spec: SessionSpec }) {
               {t(timerHidden ? "Show" : "Hide")}
             </button>
           </div>
-          <div className="ml-auto flex items-end">
+          <div className="tpa-run-cu ml-auto flex items-end">
             {mod.section === "rw" ? (
-              <button onClick={() => setNotesOpen((o) => !o)} className={toolBtn}>
+              <button onClick={() => setNotesOpen((o) => !o)} className={toolBtn} aria-label={t("Highlights & Notes")}>
                 <span className="flex gap-1"><Highlighter size={19} /><StickyNote size={19} /></span>
                 <span className="underline underline-offset-2">{t("Highlights & Notes")}</span>
               </button>
             ) : (
               <>
-                <button onClick={() => setCalcOpen((o) => !o)} className={cn(toolBtn, calcOpen && "font-semibold")}>
+                <button onClick={() => setCalcOpen((o) => !o)} className={cn(toolBtn, calcOpen && "font-semibold")} aria-label={t("Calculator")}>
                   <Calculator size={20} />
                   <span>{t("Calculator")}</span>
                 </button>
-                <button onClick={() => setRefOpen(true)} className={toolBtn}>
+                <button onClick={() => setRefOpen(true)} className={toolBtn} aria-label={t("Reference")}>
                   <Sigma size={20} />
                   <span>{t("Reference")}</span>
                 </button>
@@ -273,12 +273,13 @@ export function Runner({ spec }: { spec: SessionSpec }) {
                 if (confirm(t("Leave this session? Your progress in this session will not be saved."))) router.push("/sat/");
               }}
               className={toolBtn}
+              aria-label={t("Exit")}
             >
               <LogOut size={19} />
               <span>{t("Exit")}</span>
             </button>
             {phase !== "review" && (
-              <button onClick={() => { flushTime(); setPhase("review"); }} className={cn(toolBtn, "text-[#a82a22]")}>
+              <button onClick={() => { flushTime(); setPhase("review"); }} className={cn(toolBtn, "text-[#a82a22]")} aria-label={t("Next Module")}>
                 <ArrowRightFromLine size={19} />
                 <span>{t("Next Module")}</span>
               </button>
@@ -314,15 +315,15 @@ export function Runner({ spec }: { spec: SessionSpec }) {
             </div>
           </div>
         ) : (
-          <div className="flex h-full">
+          <div className="tpa-run-than flex h-full">
             {(showPassagePane || mod.section === "math") && (
               <>
                 <div
-                  className={cn("scroll-thin h-full shrink-0", mod.section === "rw" ? "overflow-y-auto" : "overflow-hidden")}
+                  className={cn("tpa-run-bai scroll-thin h-full shrink-0", mod.section === "rw" ? "overflow-y-auto" : "overflow-hidden", !showPassagePane && "tpa-run-bai--an")}
                   style={{ width: showPassagePane ? `${split}%` : 0, visibility: showPassagePane ? "visible" : "hidden" }}
                 >
                   {mod.section === "rw" ? (
-                    <div className="px-10 py-10 lg:px-14">
+                    <div className="tpa-run-dem px-10 py-10 lg:px-14">
                       {q.image && <Figure src={q.image} />}
                       <HighlightPassage
                         key={q.id}
@@ -351,7 +352,7 @@ export function Runner({ spec }: { spec: SessionSpec }) {
                 </div>
                 {showPassagePane && (
                   <div
-                    className="relative w-[5px] shrink-0 cursor-col-resize bg-[#bfa98a]"
+                    className="tpa-run-chia relative w-[5px] shrink-0 cursor-col-resize bg-[#bfa98a]"
                     onPointerDown={(e) => {
                       e.preventDefault();
                       const rect = bodyRef.current!.getBoundingClientRect();
@@ -370,8 +371,8 @@ export function Runner({ spec }: { spec: SessionSpec }) {
                 )}
               </>
             )}
-            <div className="scroll-thin h-full min-w-0 flex-1 overflow-y-auto">
-              <div className={cn("px-8 py-10 lg:px-14", !showPassagePane && "mx-auto max-w-[820px]")}>
+            <div className="tpa-run-hoi scroll-thin h-full min-w-0 flex-1 overflow-y-auto">
+              <div className={cn("tpa-run-dem px-8 py-10 lg:px-14", !showPassagePane && "mx-auto max-w-[820px]")}>
                 {mod.section === "math" && q.image && <Figure src={q.image} />}
                 {mod.section === "math" && q.passage && <div className="mb-6"><Passage text={q.passage} /></div>}
                 <QuestionView

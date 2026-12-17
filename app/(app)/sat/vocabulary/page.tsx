@@ -7,6 +7,7 @@ import { VOCAB } from "@/lib/content/vocab";
 import { useUserData } from "@/lib/data/store";
 import { Button, Card, PageTitle, Pill, ProgressBar, Segmented, cn } from "@/components/ui/ui";
 import { t } from "@/lib/i18n";
+import "@/components/thu-phong/thu-phong.css";
 
 export default function VocabularyPage() {
   const { vocab, setVocab } = useUserData();
@@ -46,7 +47,9 @@ export default function VocabularyPage() {
 
       {mode === "cards" && (
         <div className="mx-auto max-w-xl">
-          <button onClick={() => setFlipped((f) => !f)} className="flex h-72 w-full flex-col items-center justify-center rounded-3xl border border-line bg-white p-8 text-center shadow-sm transition hover:shadow-md">
+          {/* thẻ tre: các thanh tre buộc dây; bấm để lật xem nghĩa */}
+          <button onClick={() => setFlipped((f) => !f)} aria-pressed={flipped} className="tpa-the-tre">
+            <span key={flipped ? "sau" : "truoc"} className="tpa-the-tre-mat">
             {!flipped ? (
               <>
                 <div className="text-[36px] font-bold">{card.word}</div>
@@ -59,6 +62,7 @@ export default function VocabularyPage() {
                 <div className="mt-4 text-[15px] text-ink-2 italic">“{card.example}”</div>
               </>
             )}
+            </span>
           </button>
           <div className="mt-2 text-center text-[13px] text-muted">{t("Card {i} of {n} · status: {s}", { i: (i % order.length) + 1, n: order.length, s: t(statusOf(card.word)) })}</div>
           <div className="mt-4 grid grid-cols-3 gap-2">

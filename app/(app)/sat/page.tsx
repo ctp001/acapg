@@ -9,27 +9,9 @@ import { best, fmtMinutes, fullTests, moduleAttempts, moduleTitle, weeklyPlan, w
 import { PRACTICE_TESTS } from "@/lib/content";
 import { routePlaceholder } from "@/lib/session";
 import { ScoreHistoryChart } from "@/components/charts/ScoreHistory";
-import { Card, LinkButton, ProgressBar, Segmented, cn } from "@/components/ui/ui";
-import { t } from "@/lib/i18n";
-
-function ScoreCard({ tone, title, value, max, bestValue, note }: { tone: "navy" | "rw" | "math"; title: string; value: number | null; max: number; bestValue: number | null; note: string }) {
-  const styles = {
-    navy: { box: "bg-navy text-white border-navy", title: "text-white", dash: "bg-white", sub: "text-white/90", note: "text-white/85" },
-    rw: { box: "bg-rw-bg border-[#efe0c4]", title: "text-rw", dash: "bg-ink", sub: "text-ink-2", note: "text-muted" },
-    math: { box: "bg-math-bg border-[#efe0c4]", title: "text-math", dash: "bg-ink", sub: "text-ink-2", note: "text-muted" },
-  }[tone];
-  return (
-    <div className={cn("rounded-2xl border p-5", styles.box)}>
-      <div className={cn("text-[16px] font-semibold", styles.title)}>{title}</div>
-      <div className="mt-7 flex items-end gap-2">
-        {value === null ? <span className={cn("mb-3 h-[3px] w-9 rounded-full", styles.dash)} /> : <span className="tabular text-[38px] leading-none font-bold">{value}</span>}
-        <span className={cn("text-[15px]", styles.sub)}>/ {max}</span>
-      </div>
-      <div className={cn("mt-6 text-[15px]", styles.sub)}>{t("Personal best")} {bestValue ?? "—"}</div>
-      <div className={cn("mt-2 text-[13px]", styles.note)}>{t(note)}</div>
-    </div>
-  );
-}
+import { Card, EmptyState, LinkButton, ProgressBar, Segmented, cn } from "@/components/ui/ui";
+import { t, tTitle } from "@/lib/i18n";
+import { BangDiem } from "@/components/thu-phong/BangDiem";
 
 export default function OverviewPage() {
   const { profile } = useAuth();
@@ -49,7 +31,7 @@ export default function OverviewPage() {
     if (mode === "full") {
       return tests.filter((t) => withinDays(t, days)).map((t) => ({
         date: new Date(t.completedAt).toLocaleDateString(undefined, { month: "short", day: "numeric" }),
-        label: t.title,
+        label: tTitle(t.title),
         value: (series === "total" ? t.totalScore : series === "rw" ? t.rwScore : t.mathScore) ?? 0,
       }));
     }
@@ -94,11 +76,16 @@ export default function OverviewPage() {
         )}
 
         <h3 className="mt-9 mb-5 text-[21px] font-bold">{t("Score and activity progress")}</h3>
-        <div className="grid gap-4 md:grid-cols-3">
-          <ScoreCard tone="navy" title={t("Latest total score")} value={latest?.totalScore ?? null} max={1600} bestValue={best(tests, "totalScore")} note={latest ? t("Estimated · {title}", { title: latest.title }) : "Complete a full test to get started"} />
-          <ScoreCard tone="rw" title={t("Reading & Writing")} value={latest?.rwScore ?? null} max={800} bestValue={best(tests, "rwScore")} note={latest ? "Estimated section score" : "Complete a full test to get started"} />
-          <ScoreCard tone="math" title={t("Math")} value={latest?.mathScore ?? null} max={800} bestValue={best(tests, "mathScore")} note={latest ? "Estimated section score" : "Complete a full test to get started"} />
-        </div>
+        {latest && latest.totalScore !== null ? (
+          <>
+            <BangDiem total={latest.totalScore} rw={latest.rwScore ?? 0} math={latest.mathScore ?? 0} />
+            <p className="mt-3 text-[14px] text-muted">
+              {t("Estimated · {title}", { title: tTitle(latest.title) })}. {t("Personal best")}: {best(tests, "totalScore") ?? "—"}, {t("Reading & Writing")} {best(tests, "rwScore") ?? "—"}, {t("Math")} {best(tests, "mathScore") ?? "—"}.
+            </p>
+          </>
+        ) : (
+          <EmptyState title="No full test yet" body="Complete a full test to get started" action={<LinkButton href="/sat/practice-tests/">{t("Take Practice Test 1")}</LinkButton>} />
+        )}
 
         <div className="mt-10 flex flex-wrap items-start gap-4">
           <div>
@@ -149,7 +136,7 @@ export default function OverviewPage() {
               <div className="text-[19px] font-bold">{t("Latest test pacing")}</div>
               <Clock3 size={20} className="text-ink-2" />
             </div>
-            <div className="mt-1 text-[14px] text-muted">{pacingSource ? pacingSource.title : t(mode === "full" ? "From your next full practice test" : "From your next practice module")}</div>
+            <div className="mt-1 text-[14px] text-muted">{pacingSource ? tTitle(pacingSource.title) : t(mode === "full" ? "From your next full practice test" : "From your next practice module")}</div>
             <div className="mt-7">
               {pacingSource ? <span className="tabular text-[28px] font-bold">{fmtMinutes(totalUsed)}</span> : <span className="block h-[3px] w-8 rounded-full bg-ink" />}
             </div>

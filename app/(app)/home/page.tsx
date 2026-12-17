@@ -10,6 +10,7 @@ import { DOMAINS, PRACTICE_TESTS } from "@/lib/content";
 import { COURSE } from "@/lib/content/learn";
 import { Card, ProgressBar, cn } from "@/components/ui/ui";
 import { bienAnh, gioTrongNgay } from "@/components/thu-phong/anh";
+import { BangVang, DauTuan } from "@/components/thu-phong/BangVang";
 import "@/components/thu-phong/thu-phong.css";
 import { t, useLang } from "@/lib/i18n";
 
@@ -75,7 +76,7 @@ function TestDatePicker({ value, onChange }: { value: string | null; onChange: (
     <div className="relative">
       <button onClick={() => setOpen((o) => !o)} className="flex h-11 items-center gap-2 rounded-xl border border-line bg-white px-4 text-[15px] hover:bg-soft">
         <CalendarDays size={17} className="text-navy" />
-        {value ? (<><b className="font-bold">{fmt(value)}</b><span className="text-muted">· {left! > 0 ? t("in {n} days", { n: left! }) : t("test day passed")}</span></>) : <span className="font-semibold">{t("Pick your test date")}</span>}
+        {value ? (<><b className="font-bold">{fmt(value)}</b><span className="text-muted">{left! > 0 ? t("in {n} days", { n: left! }) : t("test day passed")}</span></>) : <span className="font-semibold">{t("Pick your test date")}</span>}
         <ChevronDown size={16} className="text-muted" />
       </button>
       {open && (
@@ -136,7 +137,7 @@ function PlanBar({ target, current }: { target: number; current: number | null }
           </div>
         )}
         <div className="absolute bottom-0 -translate-x-1/2" style={{ left: `${barPos(target) * 100}%` }}>
-          <div className="mb-1.5 -translate-x-0 rounded-lg bg-ink px-2 py-1 text-[12px] font-bold whitespace-nowrap text-white">{t("Target {n}", { n: target })}{tb >= 0 && ` · ${t(BANDS[tb].label)}`}</div>
+          <div className="mb-1.5 -translate-x-0 rounded-lg bg-ink px-2 py-1 text-[12px] font-bold whitespace-nowrap text-white">{t("Target {n}", { n: target })}{tb >= 0 && `, ${t(BANDS[tb].label)}`}</div>
           <div className="mx-auto h-6 w-3 rounded-full border-2 border-white bg-navy shadow" />
         </div>
       </div>
@@ -173,6 +174,7 @@ export default function HomePage() {
   return (
     <div className="space-y-6">
       <Greeting name={name} />
+      {profile && <BangVang attempts={attempts} userId={profile.id} />}
 
       <Card className="p-5 sm:p-8">
         <div className="flex flex-wrap items-center gap-3">
@@ -255,7 +257,7 @@ export default function HomePage() {
         <Card className="p-6 md:col-span-2">
           <div className="text-[14px] font-semibold text-muted">{t("This week")}</div>
           <div className="mt-1 text-[20px] font-bold">{t("{n} of 5 study-plan steps done", { n: plan.filter((s) => s.done).length })}</div>
-          <div className="mt-3"><ProgressBar value={plan.filter((s) => s.done).length / 5} /></div>
+          <DauTuan xong={plan.filter((s) => s.done).length} />
           {nextStep && (
             <Link href={nextStep.href} className="mt-5 flex items-center justify-between rounded-xl bg-soft px-4 py-3 hover:bg-line">
               <div><div className="text-[13px] text-muted">{t("Up next")}</div><div className="font-semibold">{t(nextStep.title)}</div></div>
