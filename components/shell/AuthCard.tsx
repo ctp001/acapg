@@ -14,11 +14,29 @@ function splitTitle(title: string): [string, string] {
   return [w.slice(0, k).join(" "), w.slice(k).join(" ")];
 }
 
+const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
+/* Quan văn và quan võ đứng gác hai bên tờ giấy; chớp mắt, nhún nhẹ, reo khi đăng nhập xong. */
+function Quan({ ai }: { ai: "van" | "vo" }) {
+  return (
+    <div className={`au-quan au-quan--${ai}`} aria-hidden>
+      <div className="au-quan-than">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={`${BASE}/thu-phong/quan-${ai}.webp`} alt="" draggable={false} />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={`${BASE}/thu-phong/quan-${ai}-nham.webp`} alt="" draggable={false} className="au-nham" />
+      </div>
+    </div>
+  );
+}
+
 /** Sign-in card drawn as a hanging scroll; it sits over the study-room scene. */
 export function AuthCard({ title, subtitle, children, footer, onClose }: { title: string; subtitle: string; children: ReactNode; footer: ReactNode; onClose?: () => void }) {
   const { demo } = useAuth();
   const [lead, rest] = splitTitle(title);
   return (
+    <div className="au-khung">
+    <Quan ai="van" />
     <div className="au-cuon" role="dialog" aria-labelledby="au-tieu">
       <div className="au-the">
         {onClose && (
@@ -46,6 +64,8 @@ export function AuthCard({ title, subtitle, children, footer, onClose }: { title
           </span>
         </div>
       </div>
+    </div>
+    <Quan ai="vo" />
     </div>
   );
 }

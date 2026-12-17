@@ -36,6 +36,7 @@ export function LoginForm({ next }: { next: string }) {
     // vừa đăng nhập trong thẻ này: đóng ấn son, cuộn giấy lại rồi mới vào thư phòng
     if (justIn.current && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setStamped(true);
+      formRef.current?.closest(".au-khung")?.classList.add("au-mung");
       const roll = setTimeout(() => {
         const c = formRef.current?.closest<HTMLElement>(".au-cuon");
         if (c) { c.style.setProperty("--au-h", `${c.offsetHeight}px`); c.classList.add("au-cuon--lai"); }

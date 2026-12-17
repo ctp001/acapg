@@ -81,3 +81,31 @@
 .au-cuon--lai::after { animation: au-truc-len 0.65s cubic-bezier(0.6, 0, 0.4, 1) both; }
 @keyframes au-cuon-lai { to { clip-path: inset(0 0 100% 0); } }
 @keyframes au-truc-len { to { transform: translateY(calc(-1 * var(--au-h, 520px))); } }
+
+/* hai ông quan đứng gác hai bên tờ giấy */
+.au-khung { position: relative; }
+.au-quan { position: absolute; z-index: 3; bottom: -40px; pointer-events: none; animation: au-quan-vao 0.9s cubic-bezier(0.3, 1.4, 0.5, 1) 0.6s both; }
+.au-quan--van { left: -214px; width: 236px; }
+.au-quan--vo { right: -176px; width: 178px; animation-delay: 0.75s; }
+.au-quan-than { position: relative; transform-origin: 50% 100%; animation: au-nhun 2.8s ease-in-out infinite; }
+.au-quan--vo .au-quan-than { animation-duration: 3.4s; animation-delay: -1.2s; }
+.au-quan img { display: block; width: 100%; height: auto; user-select: none; }
+.au-quan .au-nham { position: absolute; inset: 0; opacity: 0; animation: au-chop 4.8s steps(1) infinite; }
+.au-quan--vo .au-nham { animation-duration: 6.2s; animation-delay: -2s; }
+@keyframes au-quan-vao { from { opacity: 0; transform: translateY(46px) scale(0.92); } to { opacity: 1; transform: none; } }
+@keyframes au-nhun { 0%, 100% { transform: translateY(0) scale(1, 1); } 50% { transform: translateY(-4px) scale(1.01, 0.99); } }
+@keyframes au-chop { 0%, 93% { opacity: 0; } 94%, 97% { opacity: 1; } 98%, 100% { opacity: 0; } }
+/* đăng nhập xong: hai ông nhảy lên reo mừng */
+.au-mung .au-quan-than { animation: au-reo 0.42s cubic-bezier(0.3, 0.8, 0.4, 1) 3 both; }
+.au-mung .au-quan--vo .au-quan-than { animation-delay: 0.12s; }
+@keyframes au-reo { 0% { transform: translateY(0) scale(1.04, 0.94); } 45% { transform: translateY(-26px) scale(0.97, 1.04) rotate(-3deg); } 100% { transform: translateY(0) scale(1.03, 0.96); } }
+@media (max-width: 900px) {
+  .au-quan--van { left: -120px; width: 150px; }
+  .au-quan--vo { right: -96px; width: 112px; }
+}
+@media (max-width: 640px) {
+  .au-quan { bottom: -108px; }
+  .au-quan--van { left: 0; width: 92px; }
+  .au-quan--vo { right: 2px; width: 70px; }
+}
+@media (prefers-reduced-motion: reduce) { .au-quan, .au-quan-than, .au-quan .au-nham { animation: none !important; } }
