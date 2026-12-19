@@ -190,6 +190,7 @@
 .ap-muc-luc a { display: flex; gap: 8px; padding: 8px 8px; border-radius: 6px; color: var(--ap-muc-2); }
 .ap-muc-luc a:hover { background: var(--ap-giay-2); color: var(--ap-muc); }
 .ap-muc-luc a span:first-child { font-family: var(--ap-chu-may); color: var(--ap-dong); min-width: 30px; }
+.ap-muc-luc a.ap-nut, .ap-muc-luc a.ap-nut:hover { color: var(--ap-giay); background: var(--ap-cham); justify-content: center; }
 .ap-chuong { scroll-margin-top: 90px; padding: 32px 0 32px; border-top: 1px solid var(--ap-vach); }
 .ap-chuong:first-child { border-top: 0; padding-top: 0; }
 .ap-chuong-dau { display: flex; align-items: baseline; gap: 16px; }

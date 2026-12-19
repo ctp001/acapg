@@ -94,6 +94,19 @@ function NganApush() {
   );
 }
 
+/** Ngăn giữa của tủ trên bàn là ngăn mẫu vật: thẻ giấy buộc bên hông tủ dẫn vào phòng tiêu bản AP Biology. */
+function SachBio() {
+  return (
+    <Link href="/ap-bio/" className="tp-ngan tp-ngan--sach" aria-label="AP Biology, Sinh học">
+      <i className="tp-ngan-mat" aria-hidden />
+      <span className="tp-ngan-the" aria-hidden>
+        <b>AP Biology</b>
+        <small>Sinh học</small>
+      </span>
+    </Link>
+  );
+}
+
 /**
  * Cảnh thư phòng. `panel` (thẻ đăng nhập/đăng ký…) thay cho chữ tiêu đề; ở trang mở đầu,
  * bấm "Vào thư phòng" khi chưa đăng nhập thì mở thẻ đăng nhập ngay trên cảnh.
@@ -311,7 +324,7 @@ export function Opening({ panel }: { panel?: ReactNode }) {
             style={{ left: pct(l.x, SW), top: pct(l.y, SH), width: pct(l.w, SW), height: pct(l.h, SH), transformOrigin: l.sway?.o ?? "50% 50%" }}
           >
             {l.n !== "doi" && <img src={IMG(l.n)} alt="" draggable={false} />}
-            {l.n === "table" && <><DenDau /><NganApush /></>}
+            {l.n === "table" && <><DenDau /><NganApush /><SachBio /></>}
             {l.n === "bg" && (
               <>
                 <i className="tp-nang" />

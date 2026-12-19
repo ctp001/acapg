@@ -1,0 +1,56 @@
+// Xuất đề, tài liệu và hướng dẫn chấm của APUSH và AP Biology ra public/cham/de.json.
+// Hàm cham-luan trên Supabase đọc tệp này từ trang đã đăng (ctp001.github.io/acapg/cham/de.json),
+// nên thêm đề mới chỉ cần chạy lại script rồi đẩy web lên, không phải triển khai lại hàm.
+// Chạy: node --experimental-strip-types scripts/cham/xuat-de.mjs
+import { writeFileSync } from "node:fs";
+import { LUAN_P3 } from "../../lib/apush/p3-luan.ts";
+import { NGUON } from "../../lib/apush/nguon.ts";
+import { RUBRIC_DBQ, RUBRIC_LEQ } from "../../lib/apush/rubric.ts";
+import { FRQ, KICH_THICH_FRQ } from "../../lib/apbio/frq.ts";
+
+const nguon = Object.fromEntries(NGUON.map((n) => [n.id, n]));
+const de = {};
+
+const APUSH_HE_THONG = (loai) => [
+  `You are an experienced AP U.S. History reader scoring a ${loai} with the College Board rubric. Score strictly and consistently, as at the AP Reading: award a point only when the essay clearly meets the requirement, and do not reward length, effort or good intentions.`,
+  "Historical accuracy matters: evidence that is factually wrong does not earn evidence points.",
+  loai === "DBQ"
+    ? "For document evidence, count only documents whose content the essay accurately describes or uses; quoting without explaining does not count as using. Evidence beyond the documents must be a specific fact not found in the seven documents."
+    : "Evidence must be specific (named events, laws, people, dates), not general statements.",
+  "In the rubric, a \"+1\" line is an additional point; a higher numbered line replaces the lower one in the same row.",
+  "Mark the thesis sentence(s), contextualization, the strongest evidence and analysis, and every sentence that cost the student a point (type \"weak\"). Give vietLai for weak sentences.",
+].join("\n");
+
+for (const d of LUAN_P3) {
+  const tl = (d.taiLieu ?? []).map((id, i) => `Document ${i + 1}: ${nguon[id].tacGia}, ${nguon[id].tieuDe}, ${nguon[id].nam}.\n"${nguon[id].trich}"`).join("\n\n");
+  de[d.id] = {
+    mon: "apush", loai: d.loai, tuToiThieu: 80,
+    heThong: APUSH_HE_THONG(d.loai),
+    noiDung: `Prompt (${d.khoang}): ${d.de}${tl ? `\n\nDocuments:\n${tl}` : ""}`,
+    rubric: d.loai === "DBQ" ? RUBRIC_DBQ : RUBRIC_LEQ,
+    loaiCau: ["thesis", "context", "evidence", "sourcing", "reasoning", "complexity", "weak"],
+  };
+}
+
+const bangChu = (k) => {
+  if (k.loai === "bang") return `${k.tieuDe}\n${k.cot.join(" | ")}\n${k.hang.map((h) => h.join(" | ")).join("\n")}${k.chuThich ? `\n${k.chuThich}` : ""}`;
+  return k.tieuDe;
+};
+for (const f of FRQ) {
+  const kt = (f.kichThich ?? []).map((id) => bangChu(KICH_THICH_FRQ.find((k) => k.id === id))).join("\n\n");
+  de[f.id] = {
+    mon: "apbio", loai: `${f.loai} FRQ`, tuToiThieu: 15,
+    heThong: [
+      `You are an experienced AP Biology reader scoring a ${f.loai.toLowerCase()} free-response question with a point-by-point scoring guide, as at the AP Reading. Award each point only when the response clearly states that idea in correct biology; accept equivalent wording and other correct answers that meet the same standard. Do not award points for restating the question, for correct facts that do not answer the part, or for answers that contradict themselves.`,
+      "Hold the student to the task verb: Identify = a brief answer; Describe = the relevant characteristics; Explain = how or why, including the mechanism; Predict = the expected outcome; Justify = evidence or reasoning that supports the claim; Calculate = the correct numerical answer with work shown.",
+      "The response is labeled by part, (a), (b) and so on; score each part only from what is written in that part. Every line of the scoring guide is worth one point.",
+      "Mark the sentences that earn a point (type \"dat\"), that name the right idea but leave out the mechanism or reasoning the verb requires (\"thieu\"), that are wrong biology (\"sai\"), and that are too vague to score (\"mo-ho\"). Give vietLai for every sentence that is not \"dat\".",
+    ].join("\n"),
+    noiDung: `${f.tieuDe}\n\n${f.boiCanh}${kt ? `\n\nData:\n${kt}` : ""}\n\nParts:\n${f.phan.map((p) => p.hoi).join("\n")}`,
+    rubric: f.phan.map((p) => ({ ma: p.ma, ten: `(${p.ma}) ${p.dongTu}`, toiDa: p.toiDa, muc: p.huongDan.map((h) => ({ diem: "1", yeuCau: h.replace(/^1 point: /, "") })) })),
+    loaiCau: ["dat", "thieu", "sai", "mo-ho"],
+  };
+}
+
+writeFileSync(new URL("../../public/cham/de.json", import.meta.url), JSON.stringify({ de }) + "\n");
+console.log("đã xuất", Object.keys(de).length, "đề");

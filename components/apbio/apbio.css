@@ -1,0 +1,115 @@
+/* Hallmark · built: AP Biology lab · genre: editorial · theme: brand (phòng tiêu bản: giấy kem ngà, mực rêu, diệp lục, xanh tế bào, phấn hoa hổ phách) · signature: chuỗi xoắn DNA và gân lá trôi theo chuột trên trang sổ tay Darwin, dấu VERIFIED đóng lên phiếu thí nghiệm */
+/* Hallmark critique · a second room beside the archive: same bones as APUSH so nothing in the study changes, its own paper, ink and type */
+@import "@fontsource/jetbrains-mono/400.css";
+@import "@fontsource/jetbrains-mono/600.css";
+
+:root {
+  --ab-giay: #f6f7f2;
+  --ab-giay-2: #e8ece1;
+  --ab-giay-3: #fcfdf9;
+  --ab-muc: #1a241e;
+  --ab-muc-2: #3b4a40;
+  --ab-muc-3: #67756b;
+  --ab-vach: #d2d9cb;
+  --ab-cham: #1b5e3a;
+  --ab-cham-2: #237349;
+  --ab-cham-nhat: #dcebdf;
+  --ab-dong: #b45309;
+  --ab-dong-nhat: #f6e7cf;
+  --ab-son: #9a3412;
+  --ab-son-nhat: #f7e0d3;
+  --ab-xanh: #0f766e;
+  --ab-xanh-nhat: #d5eeea;
+  --ab-to-vang: #fde68a;
+  --ab-te-bao: #0f766e;
+  --ab-luoi: #e4e9dc;
+  --ab-gel: #23302a;
+  --ab-vach-gel: #f2fbf5;
+}
+
+/* Phòng Sinh học dùng lại bộ khung .ap của phòng lưu trữ, chỉ đổi vật liệu */
+.ap.ab {
+  --ap-giay: var(--ab-giay);
+  --ap-giay-2: var(--ab-giay-2);
+  --ap-giay-3: var(--ab-giay-3);
+  --ap-muc: var(--ab-muc);
+  --ap-muc-2: var(--ab-muc-2);
+  --ap-muc-3: var(--ab-muc-3);
+  --ap-vach: var(--ab-vach);
+  --ap-cham: var(--ab-cham);
+  --ap-cham-2: var(--ab-cham-2);
+  --ap-cham-nhat: var(--ab-cham-nhat);
+  --ap-dong: var(--ab-dong);
+  --ap-dong-nhat: var(--ab-dong-nhat);
+  --ap-son: var(--ab-son);
+  --ap-son-nhat: var(--ab-son-nhat);
+  --ap-xanh: var(--ab-xanh);
+  --ap-xanh-nhat: var(--ab-xanh-nhat);
+  --ap-to-vang: var(--ab-to-vang);
+  --ap-chu-may: "JetBrains Mono", "Courier Prime", monospace;
+}
+
+/* Gợn phân bào khi rê lên tiêu đề Unit: một tế bào tách làm hai */
+.ab .ap-gon::after { background: radial-gradient(circle, var(--ap-xanh-nhat) 0 45%, transparent 70%); }
+.ab .ap-gon::before {
+  content: ""; position: absolute; z-index: -1; left: -14px; top: 50%; width: 44px; height: 44px; translate: 0 -50%;
+  border-radius: 50%; background: radial-gradient(circle, var(--ap-cham-nhat) 0 45%, transparent 70%);
+  opacity: 0; transition: transform 0.7s var(--ap-nhanh), opacity 0.5s;
+}
+.ab .ap-gon:hover::before, .ab :focus-visible > .ap-gon::before { opacity: 1; transform: translateX(64px) scale(1.4); }
+
+/* Kích thích: bảng số liệu, biểu đồ, trình tự, bản gel */
+.ab-kt { padding: 20px 20px 16px; background: var(--ap-giay-3); border: 1px solid var(--ap-vach); border-radius: 4px; box-shadow: var(--ap-bong-nho);
+  background-image: linear-gradient(var(--ab-luoi) 1px, transparent 1px), linear-gradient(90deg, var(--ab-luoi) 1px, transparent 1px); background-size: 24px 24px; }
+.ab-kt h4 { font-family: var(--ap-chu-tieu-de); font-size: 17px; font-weight: 700; line-height: 1.3; margin-bottom: 12px; }
+.ab-kt table { width: 100%; border-collapse: collapse; background: var(--ap-giay-3); font-size: 14.5px; }
+.ab-kt th, .ab-kt td { border: 1px solid var(--ap-vach); padding: 8px 10px; text-align: left; }
+.ab-kt th { font-weight: 600; background: var(--ap-giay-2); }
+.ab-kt td.so { font-family: var(--ap-chu-may); text-align: right; }
+.ab-kt figcaption { margin-top: 10px; font-size: 13px; color: var(--ap-muc-2); }
+.ab-kt svg { display: block; width: 100%; height: auto; overflow: visible; }
+.ab-kt .truc { stroke: var(--ap-muc); stroke-width: 1.2; }
+.ab-kt .luoi { stroke: var(--ap-vach); stroke-width: 1; }
+.ab-kt .nhan { font: 500 12px var(--ap-chu-than); fill: var(--ap-muc-2); }
+.ab-kt .so-lieu { font: 600 11.5px var(--ap-chu-may); fill: var(--ap-muc); }
+.ab-kt .duong { fill: none; stroke: var(--ap-cham); stroke-width: 2.4; }
+.ab-kt .diem { fill: var(--ap-cham); stroke: var(--ap-giay-3); stroke-width: 2; }
+.ab-kt .cot { fill: var(--ap-xanh); }
+.ab-kt .sai-so { stroke: var(--ap-muc); stroke-width: 1.3; }
+.ab-kt .khong { stroke: var(--ap-dong); stroke-width: 1.2; stroke-dasharray: 4 4; }
+.ab-trinh-tu { display: grid; gap: 8px; }
+.ab-trinh-tu div { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 12px; align-items: baseline; }
+.ab-trinh-tu span { font-size: 13.5px; color: var(--ap-muc-2); }
+.ab-trinh-tu code { font-family: var(--ap-chu-may); font-size: 15px; letter-spacing: 0.02em; color: var(--ap-muc); overflow-wrap: anywhere; }
+.ab-gel-nen { fill: var(--ab-gel); }
+.ab-gel-vach { fill: var(--ab-vach-gel); }
+.ab-gel-nhan { font: 500 11.5px var(--ap-chu-than); fill: var(--ap-muc-2); }
+
+/* Bảng công thức: ngăn kéo bên phải */
+.ab-ct-nen { position: fixed; inset: 0; z-index: 60; background: var(--ap-toi); }
+.ab-ct { position: fixed; right: 0; top: 0; bottom: 0; z-index: 61; width: min(520px, 100%); overflow-y: auto; padding: 24px; background: var(--ap-giay-3); border-left: 1px solid var(--ap-vach); box-shadow: var(--ap-bong); }
+.ab-ct h2 { font-size: 26px; }
+.ab-ct h3 { font-family: var(--ap-chu-than); font-size: 15px; font-weight: 700; color: var(--ap-cham); margin: 20px 0 8px; }
+.ab-ct dl { display: grid; gap: 8px; }
+.ab-ct dt { font-size: 13.5px; color: var(--ap-muc-2); }
+.ab-ct dd { font-family: var(--ap-chu-may); font-size: 14.5px; margin: 0; overflow-wrap: anywhere; }
+.ab-ct small { display: block; font-family: var(--ap-chu-than); font-size: 12.5px; color: var(--ap-muc-3); margin-top: 2px; }
+
+/* Kết quả FRQ: mỗi phần một thẻ */
+.ab-phan { display: grid; gap: 12px; margin-top: 16px; }
+.ab-phan > div { padding: 16px; border: 1px solid var(--ap-vach); border-radius: 8px; background: var(--ap-giay-3); }
+.ab-phan h4 { display: flex; justify-content: space-between; gap: 12px; font-weight: 700; }
+.ab-phan h4 span:last-child { font-family: var(--ap-chu-may); color: var(--ap-cham); white-space: nowrap; }
+.ab-dong-tu { display: inline-block; padding: 0 8px; margin-right: 8px; border-radius: 4px; background: var(--ap-cham-nhat); color: var(--ap-cham); font-size: 13px; font-weight: 700; }
+.ab .ap-bai-to mark[data-loai="dat"] { background: var(--ap-xanh-nhat); box-shadow: inset 0 -2px 0 var(--ap-xanh); }
+.ab .ap-bai-to mark[data-loai="thieu"] { background: var(--ap-dong-nhat); box-shadow: inset 0 -2px 0 var(--ap-dong); }
+.ab .ap-bai-to mark[data-loai="sai"] { background: var(--ap-son-nhat); box-shadow: inset 0 -2px 0 var(--ap-son); }
+.ab .ap-bai-to mark[data-loai="mo-ho"] { background: var(--ap-giay-2); box-shadow: inset 0 -2px 0 var(--ap-muc-3); }
+
+/* Mã chủ đề dạng 2.6–2.7 cần cột rộng hơn */
+.ab .ap-muc-luc a span:first-child { min-width: 76px; }
+.ab-ct h2 { text-wrap: balance; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ab .ap-gon::before { transition: none; }
+}
