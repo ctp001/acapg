@@ -688,4 +688,8 @@ export const VI: Record<string, string> = {
   "science practices": "Science Practice",
   "to": "đến",
   "Verified": "Đạt",
+  "All periods": "Mọi Period",
+  "Filter by period": "Lọc theo Period",
+  "By period": "Theo Period",
+  "Full Section I, Part A": "Trọn Section I, Part A",
 };

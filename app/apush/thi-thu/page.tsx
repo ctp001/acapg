@@ -4,13 +4,20 @@ import { Flag } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { t } from "@/lib/i18n";
 import { useAuth } from "@/lib/data/auth";
-import { CAU_P3 } from "@/lib/apush/p3-cau-hoi";
-import { GIANG_P3 } from "@/lib/apush/p3-giang";
+import { CAU } from "@/lib/apush/kho-de";
+import { THOI_KY } from "@/lib/apush/thoi-ky";
 import { docKho, ghiKho, type LuotThi } from "@/lib/apush/kho";
 import { TEN_KY_NANG, type CauTracNghiem, type KyNang } from "@/lib/apush/types";
 import { PhieuCau } from "@/components/apush/PhieuCau";
 
 const tron = <T,>(a: T[]) => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+/** Bốc câu theo tỷ trọng từng Period trong đề thật (Period 3–8 nhiều hơn 1, 2 và 9). */
+const tronTheoTyTrong = (n: number) => {
+  const trongSo: Record<number, number> = { 1: 5, 2: 7, 3: 13, 4: 13, 5: 13, 6: 13, 7: 13, 8: 13, 9: 5 };
+  const tong = Object.values(trongSo).reduce((a, b) => a + b, 0);
+  const chon = THOI_KY.flatMap((p) => tron(CAU.filter((c) => c.thoiKy === p.so)).slice(0, Math.max(1, Math.round((trongSo[p.so] / tong) * n))));
+  return tron(chon).slice(0, n);
+};
 const dongHo = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 
 type BaiDang = { cau: CauTracNghiem[]; tra: (number | null)[]; co: boolean[]; to: [number, number][][]; giay: number; batDau: number };
@@ -29,7 +36,7 @@ export default function ThiThu() {
   useEffect(() => { setCu(docKho(uid).thiThu); }, [uid]);
 
   const batDau = (n: number) => {
-    const cau = tron(CAU_P3).slice(0, n);
+    const cau = n >= 55 ? tronTheoTyTrong(n) : tron(CAU).slice(0, n);
     setBai({ cau, tra: cau.map(() => null), co: cau.map(() => false), to: cau.map(() => []), giay: n * 60, batDau: Date.now() });
     setCon(n * 60); setI(0); setXong(null); setXemLai(null);
     scrollTo({ top: 0 });
@@ -65,11 +72,11 @@ export default function ThiThu() {
   if (!bai) {
     return (
       <main className="ap-trang">
-        <p className="ap-mo">{t("Module 3")}, Period 3</p>
+        <p className="ap-mo">{t("Module 3")}, Period 1–9</p>
         <h1 className="ap-tieu">{t("Mock exam")}</h1>
         <p className="ap-dan">{t("Like Section I, Part A of the AP exam: one minute per question, a source for every question. Flag questions to return to, highlight the sources, and submit before time runs out.")}</p>
         <div className="ap-ngan">
-          {[{ n: 15, ten: "Short section" }, { n: CAU_P3.length, ten: "Full Period 3 set" }].map((d) => (
+          {[{ n: 20, ten: "Short section" }, { n: 55, ten: "Full Section I, Part A" }].map((d) => (
             <button key={d.n} type="button" onClick={() => batDau(d.n)} className="ap-the-nho flex min-h-[170px] flex-col items-start gap-2 text-left transition-transform hover:-translate-y-1">
               <span className="text-[13.5px] font-semibold text-[var(--ap-dong)]">{d.n} {t("questions")}, {d.n} {t("minutes")}</span>
               <h3 className="text-[23px]">{t(d.ten)}</h3>
@@ -91,7 +98,7 @@ export default function ThiThu() {
       return [...m.entries()];
     };
     const kyNang = theo((c) => c.kyNang).sort((a, b) => a[1].dung / a[1].tong - b[1].dung / b[1].tong);
-    const chuDe = theo((c) => c.chuDe).sort((a, b) => a[0].localeCompare(b[0]));
+    const chuDe = theo((c) => String(c.thoiKy)).sort((a, b) => Number(a[0]) - Number(b[0]));
     if (xemLai !== null) {
       const c = bai.cau[xemLai];
       return (
@@ -112,7 +119,7 @@ export default function ThiThu() {
         <p className="ap-dan mt-2">{t("Scored by historical thinking skill and by topic. Start with the weakest row.")}</p>
         <div className="mt-8 grid gap-6 lg:grid-cols-2">
           <BangKq tieuDe={t("By skill")} hang={kyNang.map(([k, v]) => ({ ten: t(TEN_KY_NANG[k as KyNang].en), ...v }))} />
-          <BangKq tieuDe={t("By period and topic")} hang={chuDe.map(([k, v]) => ({ ten: `Period 3, ${k} ${GIANG_P3.find((g) => g.chuDe === k)?.tieuDe ?? ""}`, ...v }))} />
+          <BangKq tieuDe={t("By period")} hang={chuDe.map(([k, v]) => ({ ten: `Period ${k}, ${THOI_KY.find((p) => String(p.so) === k)?.ten ?? ""}`, ...v }))} />
         </div>
         <h2 className="mt-10 text-[26px]">{t("Review each question")}</h2>
         <div className="ap-o-so mt-3">

@@ -1,8 +1,8 @@
 import type { NguonGoc } from "./types";
 
-// Mọi đoạn trích dưới đây là văn bản gốc thế kỷ 18 thuộc phạm vi công cộng, đã đối chiếu
-// từng chữ với bản lưu trữ ghi ở `luuTru` (tháng 12/2026). Phần hoàn cảnh do ACAPG viết.
-const AVALON = (file: string) => ({ ten: "The Avalon Project, Yale Law School", url: `https://avalon.law.yale.edu/18th_century/${file}` });
+// Mọi đoạn trích dưới đây thuộc phạm vi công cộng (xuất bản trước 1929, hoặc là văn bản của chính quyền
+// liên bang Hoa Kỳ), đã đối chiếu từng chữ với bản lưu trữ ghi ở `luuTru` (tháng 12/2026). Phần hoàn cảnh do ACAPG viết.
+const AVALON = (file: string) => ({ ten: "The Avalon Project, Yale Law School", url: file.startsWith("../") ? `https://avalon.law.yale.edu/${file.slice(3)}` : `https://avalon.law.yale.edu/18th_century/${file}` });
 
 export const NGUON: NguonGoc[] = [
   {
@@ -121,6 +121,294 @@ export const NGUON: NguonGoc[] = [
     hoanCanh: "Signed by President John Adams in July 1798 during the Quasi-War with France; it was used mostly against Democratic-Republican newspaper editors.",
     trich: "That if any person shall write, print, utter or publish, or shall cause or procure to be written, printed, uttered or published, or shall knowingly and willingly assist or aid in writing, printing, uttering or publishing any false, scandalous and malicious writing or writings against the government of the United States, or either house of the Congress of the United States, or the President of the United States, with intent to defame the said government…",
     luuTru: AVALON("sedact.asp"),
+  },
+  // Period 1, 2
+  {
+    id: "columbus", tacGia: "Christopher Columbus", tieuDe: "Journal of the First Voyage (English translation)", nam: "1492",
+    hoanCanh: "Entries for October 11 and 16, 1492, written days after landing in the Bahamas; the journal survives through a summary made by Bartolomé de las Casas.",
+    trich: "It appears to me, that the people are ingenious, and would be good servants… They have no religion, and I believe that they would very readily become Christians, as they have a good understanding.",
+    luuTru: { ten: "Hanover College Historical Texts", url: "https://history.hanover.edu/courses/excerpts/111columbus.html" },
+  },
+  {
+    id: "mayflower", tacGia: "Passengers of the Mayflower", tieuDe: "The Mayflower Compact", nam: "1620",
+    hoanCanh: "Signed aboard ship off Cape Cod in November 1620 by men who had landed outside the bounds of their charter.",
+    trich: "Do by these Presents, solemnly and mutually, in the Presence of God and one another, covenant and combine ourselves together into a civil Body Politick, for our better Ordering and Preservation, and Furtherance of the Ends aforesaid…",
+    luuTru: AVALON("../17th_century/mayflower.asp"),
+  },
+  {
+    id: "winthrop", tacGia: "John Winthrop", tieuDe: "A Modell of Christian Charity", nam: "1630",
+    hoanCanh: "A sermon to Puritan settlers bound for Massachusetts Bay, setting out the kind of community they meant to build.",
+    trich: "For wee must consider that wee shall be as a citty upon a hill. The eies of all people are uppon us.",
+    luuTru: { ten: "Florida International University, transcription", url: "https://faculty.fiu.edu/~harveyb/winthmod.html" },
+  },
+  {
+    id: "virginia-1662", tacGia: "Virginia General Assembly", tieuDe: "Act on the status of children (Hening's Statutes)", nam: "1662",
+    hoanCanh: "Passed as Virginia's planters turned from indentured servants toward enslaved African labor.",
+    trich: "WHEREAS some doubts have arrisen whether children got by any Englishman upon a negro woman should be slave or ffree, Be it therefore enacted and declared by this present grand assembly, that all children borne in this country shalbe held bond or free only according to the condition of the mother…",
+    luuTru: { ten: "Encyclopedia Virginia, Virginia Humanities", url: "https://encyclopediavirginia.org/primary-documents/negro-womens-children-to-serve-according-to-the-condition-of-the-mother-1662/" },
+  },
+  {
+    id: "franklin-1751", tacGia: "Benjamin Franklin", tieuDe: "Observations Concerning the Increase of Mankind", nam: "1751",
+    hoanCanh: "An essay arguing that cheap land let colonial families marry young and grow quickly, and that Britain should value its American colonies.",
+    trich: "…reckoning one with another at 20 Years of Age, our People must at least be doubled every 20 Years.",
+    luuTru: { ten: "Founders Online, U.S. National Archives", url: "https://founders.archives.gov/documents/Franklin/01-04-02-0080" },
+  },
+  // Period 4
+  {
+    id: "jefferson-1801", tacGia: "Thomas Jefferson", tieuDe: "First Inaugural Address", nam: "1801",
+    hoanCanh: "Delivered after the bitter election of 1800, the first transfer of the presidency from one party to another.",
+    trich: "But every difference of opinion is not a difference of principle. We have called by different names brethren of the same principle. We are all Republicans, we are all Federalists.",
+    luuTru: AVALON("../19th_century/jefinau1.asp"),
+  },
+  {
+    id: "monroe-1823", tacGia: "James Monroe", tieuDe: "Annual Message to Congress (the Monroe Doctrine)", nam: "1823",
+    hoanCanh: "Written as Spain's colonies in Latin America won independence and European powers considered intervening.",
+    trich: "…that the American continents, by the free and independent condition which they have assumed and maintain, are henceforth not to be considered as subjects for future colonization by any European powers.",
+    luuTru: AVALON("../19th_century/monroe.asp"),
+  },
+  {
+    id: "jackson-removal", tacGia: "Andrew Jackson", tieuDe: "Annual Message to Congress, on Indian removal", nam: "1830",
+    hoanCanh: "Sent months after Congress passed the Indian Removal Act, while Georgia pressed to take Cherokee land.",
+    trich: "It will separate the Indians from immediate contact with settlements of whites; free them from the power of the States; enable them to pursue happiness in their own way and under their own rude institutions…",
+    luuTru: { ten: "U.S. National Archives, Milestone Documents", url: "https://www.archives.gov/milestone-documents/jacksons-message-to-congress-on-indian-removal" },
+  },
+  {
+    id: "garrison-1831", tacGia: "William Lloyd Garrison", tieuDe: "\"To the Public,\" The Liberator", nam: "1831",
+    hoanCanh: "The opening editorial of a Boston newspaper that demanded the immediate abolition of slavery.",
+    trich: "I am aware, that many object to the severity of my language; but is there not cause for severity? I will be as harsh as truth, and as uncompromising as justice.",
+    luuTru: { ten: "PBS, Africans in America", url: "https://www.pbs.org/wgbh/aia/part4/4h2928t.html" },
+  },
+  {
+    id: "jackson-veto", tacGia: "Andrew Jackson", tieuDe: "Veto Message on the Bank of the United States", nam: "1832",
+    hoanCanh: "Jackson's explanation for vetoing the bill to recharter the Second Bank of the United States, issued in an election year.",
+    trich: "It is to be regretted that the rich and powerful too often bend the acts of government to their selfish purposes.",
+    luuTru: AVALON("../19th_century/ajveto01.asp"),
+  },
+  {
+    id: "jackson-nullification", tacGia: "Andrew Jackson", tieuDe: "Proclamation to the People of South Carolina", nam: "1832",
+    hoanCanh: "Issued after a South Carolina convention declared the federal tariffs of 1828 and 1832 void within the state.",
+    trich: "I consider, then, the power to annul a law of the United States, assumed by one State, incompatible with the existence of the Union, contradicted expressly by the letter of the Constitution, unauthorized by its spirit…",
+    luuTru: AVALON("../19th_century/jack01.asp"),
+  },
+  {
+    id: "douglass-1845", tacGia: "Frederick Douglass", tieuDe: "Narrative of the Life of Frederick Douglass", nam: "1845",
+    hoanCanh: "An autobiography written seven years after Douglass escaped slavery, published by abolitionists in Boston.",
+    trich: "You have seen how a man was made a slave; you shall see how a slave was made a man.",
+    luuTru: { ten: "Project Gutenberg, eBook #23", url: "https://www.gutenberg.org/ebooks/23" },
+  },
+  {
+    id: "seneca-falls", tacGia: "Seneca Falls Convention", tieuDe: "Declaration of Sentiments", nam: "1848",
+    hoanCanh: "Adopted at a women's rights convention in Seneca Falls, New York, organized by Elizabeth Cady Stanton and Lucretia Mott.",
+    trich: "We hold these truths to be self-evident; that all men and women are created equal; that they are endowed by their Creator with certain inalienable rights; that among these are life, liberty, and the pursuit of happiness;",
+    luuTru: { ten: "National Park Service, Women's Rights NHP", url: "https://www.nps.gov/wori/learn/historyculture/declaration-of-sentiments.htm" },
+  },
+  // Period 5
+  {
+    id: "wilmot-1846", tacGia: "David Wilmot", tieuDe: "The Wilmot Proviso", nam: "1846",
+    hoanCanh: "An amendment offered in the House to a bill funding negotiations with Mexico during the Mexican-American War; it passed the House but not the Senate.",
+    trich: "Provided, That, as an express and fundamental condition to the acquisition of any territory from the Republic of Mexico by the United States… neither slavery nor involuntary servitude shall ever exist in any part of said territory, except for crime, whereof the party shall first be duly convicted.",
+    luuTru: { ten: "Teaching American History", url: "https://teachingamericanhistory.org/document/wilmot-proviso/" },
+  },
+  {
+    id: "fugitive-1850", tacGia: "U.S. Congress", tieuDe: "Fugitive Slave Act, Section 5", nam: "1850",
+    hoanCanh: "Part of the Compromise of 1850; it required federal officials and private citizens to help return people who escaped slavery.",
+    trich: "…and all good citizens are hereby commanded to aid and assist in the prompt and efficient execution of this law, whenever their services may be required…",
+    luuTru: AVALON("../19th_century/fugitive.asp"),
+  },
+  {
+    id: "douglass-1852", tacGia: "Frederick Douglass", tieuDe: "\"What to the Slave Is the Fourth of July?\"", nam: "1852",
+    hoanCanh: "A speech of July 5, 1852, to the Ladies' Anti-Slavery Society of Rochester, New York.",
+    trich: "What, to the American slave, is your 4th of July? I answer: a day that reveals to him, more than all other days in the year, the gross injustice and cruelty to which he is the constant victim.",
+    luuTru: { ten: "Teaching American History", url: "https://teachingamericanhistory.org/document/what-to-the-slave-is-the-fourth-of-july/" },
+  },
+  {
+    id: "dred-scott", tacGia: "Chief Justice Roger B. Taney", tieuDe: "Dred Scott v. Sandford, opinion of the Court", nam: "1857",
+    hoanCanh: "The Supreme Court ruled that Black Americans could not be citizens and that Congress could not ban slavery in the territories.",
+    trich: "They had for more than a century before been regarded as beings of an inferior order, and altogether unfit to associate with the white race, either in social or political relations; and so far inferior, that they had no rights which the white man was bound to respect…",
+    luuTru: { ten: "Legal Information Institute, Cornell Law School", url: "https://www.law.cornell.edu/supremecourt/text/60/393" },
+  },
+  {
+    id: "house-divided", tacGia: "Abraham Lincoln", tieuDe: "\"House Divided\" speech", nam: "1858",
+    hoanCanh: "Lincoln's speech accepting the Illinois Republican nomination for the Senate, in his race against Stephen Douglas.",
+    trich: "\"A house divided against itself cannot stand.\" I believe this government cannot endure, permanently half slave and half free.",
+    luuTru: { ten: "National Park Service, Lincoln Home NHS", url: "https://www.nps.gov/liho/learn/historyculture/housedivided.htm" },
+  },
+  {
+    id: "sc-secession", tacGia: "South Carolina secession convention", tieuDe: "Declaration of the Immediate Causes of Secession", nam: "1860",
+    hoanCanh: "Adopted in December 1860, a month after Lincoln's election and before he took office.",
+    trich: "A geographical line has been drawn across the Union, and all the States north of that line have united in the election of a man to the high office of President of the United States, whose opinions and purposes are hostile to slavery.",
+    luuTru: AVALON("../19th_century/csa_scarsec.asp"),
+  },
+  {
+    id: "lincoln-1865", tacGia: "Abraham Lincoln", tieuDe: "Second Inaugural Address", nam: "1865",
+    hoanCanh: "Delivered in March 1865, weeks before the Confederate surrender at Appomattox and Lincoln's assassination.",
+    trich: "With malice toward none, with charity for all, with firmness in the right as God gives us to see the right, let us strive on to finish the work we are in, to bind up the nation's wounds…",
+    luuTru: AVALON("../19th_century/lincoln2.asp"),
+  },
+  {
+    id: "amend-14", tacGia: "U.S. Constitution", tieuDe: "Fourteenth Amendment, Section 1", nam: "1868",
+    hoanCanh: "Proposed by Congress in 1866 and ratified in 1868, during Reconstruction.",
+    trich: "All persons born or naturalized in the United States, and subject to the jurisdiction thereof, are citizens of the United States and of the State wherein they reside.",
+    luuTru: { ten: "U.S. National Archives, transcription", url: "https://www.archives.gov/founding-docs/amendments-11-27" },
+  },
+  // Period 6
+  {
+    id: "chinese-exclusion", tacGia: "U.S. Congress", tieuDe: "Chinese Exclusion Act, preamble", nam: "1882",
+    hoanCanh: "The first federal law to bar immigration by a specific national group, passed after agitation by white workers in the West.",
+    trich: "Whereas in the opinion of the Government of the United States the coming of Chinese laborers to this country endangers the good order of certain localities within the territory thereof: Therefore,",
+    luuTru: { ten: "U.S. National Archives, Milestone Documents", url: "https://www.archives.gov/milestone-documents/chinese-exclusion-act" },
+  },
+  {
+    id: "dawes-1887", tacGia: "U.S. Congress", tieuDe: "Dawes Severalty Act, Section 1", nam: "1887",
+    hoanCanh: "A law dividing reservation land into individual allotments; land left over could be sold to non-Native settlers.",
+    trich: "To each head of a family, one-quarter of a section; To each single person over eighteen years of age, one-eighth of a section;",
+    luuTru: { ten: "U.S. National Archives, Milestone Documents", url: "https://www.archives.gov/milestone-documents/dawes-act" },
+  },
+  {
+    id: "carnegie-1889", tacGia: "Andrew Carnegie", tieuDe: "\"Wealth,\" North American Review", nam: "1889",
+    hoanCanh: "An essay by the steel magnate arguing that the rich should give away their fortunes during their lifetimes.",
+    trich: "Of such as these the public verdict will then be: The man who dies thus rich dies disgraced.",
+    luuTru: { ten: "Swarthmore College, archived course text", url: "https://archive.swarthmore.edu/www1/SocSci/rbannis1/AIH19th/Carnegie.html" },
+  },
+  {
+    id: "sherman-1890", tacGia: "U.S. Congress", tieuDe: "Sherman Antitrust Act, Section 1", nam: "1890",
+    hoanCanh: "Passed amid public anger at trusts such as Standard Oil; courts at first applied it narrowly.",
+    trich: "Every contract, combination in the form of trust or otherwise, or conspiracy, in restraint of trade or commerce among the several States, or with foreign nations, is hereby declared to be illegal.",
+    luuTru: { ten: "U.S. National Archives, Milestone Documents", url: "https://www.archives.gov/milestone-documents/sherman-anti-trust-act" },
+  },
+  {
+    id: "omaha-1892", tacGia: "People's Party", tieuDe: "Omaha Platform", nam: "1892",
+    hoanCanh: "Adopted on July 4, 1892, at the founding convention of the Populist Party, a movement of farmers in the South and West.",
+    trich: "…we meet in the midst of a nation brought to the verge of moral, political, and material ruin… the government should own and operate the railroads in the interest of the people.",
+    luuTru: { ten: "History Matters, George Mason University", url: "https://historymatters.gmu.edu/d/5361/" },
+  },
+  {
+    id: "bryan-1896", tacGia: "William Jennings Bryan", tieuDe: "\"Cross of Gold\" speech", nam: "1896",
+    hoanCanh: "Delivered at the Democratic National Convention in Chicago, which then nominated Bryan for president on a free-silver platform.",
+    trich: "…You shall not crucify mankind upon a cross of gold.",
+    luuTru: { ten: "History Matters, George Mason University", url: "https://historymatters.gmu.edu/d/5354/" },
+  },
+  {
+    id: "plessy-harlan", tacGia: "Justice John Marshall Harlan", tieuDe: "Plessy v. Ferguson, dissent", nam: "1896",
+    hoanCanh: "The lone dissent when the Supreme Court upheld a Louisiana law requiring separate railroad cars for Black and white passengers.",
+    trich: "Our constitution is color-blind, and neither knows nor tolerates classes among citizens.",
+    luuTru: { ten: "Legal Information Institute, Cornell Law School", url: "https://www.law.cornell.edu/supremecourt/text/163/537" },
+  },
+  // Period 7
+  {
+    id: "wilson-1918", tacGia: "Woodrow Wilson", tieuDe: "Fourteen Points, Point XIV", nam: "1918",
+    hoanCanh: "Wilson's January 1918 address to Congress setting out American war aims and a plan for peace.",
+    trich: "A general association of nations must be formed under specific covenants for the purpose of affording mutual guarantees of political independence and territorial integrity to great and small states alike.",
+    luuTru: AVALON("../20th_century/wilson14.asp"),
+  },
+  {
+    id: "fdr-1933", tacGia: "Franklin D. Roosevelt", tieuDe: "First Inaugural Address", nam: "1933",
+    hoanCanh: "Delivered in March 1933, when about a quarter of the workforce was unemployed and banks were failing across the country.",
+    trich: "…let me assert my firm belief that the only thing we have to fear is fear itself--nameless, unreasoning, unjustified terror which paralyzes needed efforts to convert retreat into advance.",
+    luuTru: AVALON("../20th_century/froos1.asp"),
+  },
+  {
+    id: "schechter-1935", tacGia: "Chief Justice Charles Evans Hughes", tieuDe: "Schechter Poultry Corp. v. United States", nam: "1935",
+    hoanCanh: "The Supreme Court unanimously struck down the codes of the National Industrial Recovery Act.",
+    trich: "Extraordinary conditions do not create or enlarge constitutional power.",
+    luuTru: { ten: "Legal Information Institute, Cornell Law School", url: "https://www.law.cornell.edu/supremecourt/text/295/495" },
+  },
+  {
+    id: "wagner-1935", tacGia: "U.S. Congress", tieuDe: "National Labor Relations (Wagner) Act, Section 7", nam: "1935",
+    hoanCanh: "Passed after the Schechter decision to protect union organizing; it created the National Labor Relations Board.",
+    trich: "Employees shall have the right to self-organization, to form, join, or assist labor organizations, to bargain collectively through representatives of their own choosing…",
+    luuTru: { ten: "U.S. National Archives, Milestone Documents", url: "https://www.archives.gov/milestone-documents/national-labor-relations-act" },
+  },
+  {
+    id: "fdr-ssa", tacGia: "Franklin D. Roosevelt", tieuDe: "Statement on signing the Social Security Act", nam: "1935",
+    hoanCanh: "Issued August 14, 1935, as the act created old-age insurance and federal-state unemployment insurance.",
+    trich: "We can never insure one hundred percent of the population against one hundred percent of the hazards and vicissitudes of life, but we have tried to frame a law which will give some measure of protection to the average citizen and to his family against the loss of a job and against poverty-ridden old age.",
+    luuTru: { ten: "Social Security Administration, History", url: "https://www.ssa.gov/history/fdrstmts.html" },
+  },
+  {
+    id: "four-freedoms", tacGia: "Franklin D. Roosevelt", tieuDe: "Annual Message to Congress (\"Four Freedoms\")", nam: "1941",
+    hoanCanh: "Delivered in January 1941, with Britain at war with Germany and the United States still formally neutral.",
+    trich: "The first is freedom of speech and expression--everywhere in the world… The third is freedom from want--which, translated into world terms, means economic understandings which will secure to every nation a healthy peacetime life for its inhabitants-everywhere in the world.",
+    luuTru: { ten: "U.S. National Archives, Milestone Documents", url: "https://www.archives.gov/milestone-documents/president-franklin-roosevelts-annual-message-to-congress" },
+  },
+  {
+    id: "eo-8802", tacGia: "Franklin D. Roosevelt", tieuDe: "Executive Order 8802", nam: "1941",
+    hoanCanh: "Issued in June 1941 after A. Philip Randolph threatened a march on Washington to protest discrimination in defense jobs.",
+    trich: "I do hereby reaffirm the policy of the United States that there shall be no discrimination in the employment of workers in defense industries or government because of race, creed, color, or national origin…",
+    luuTru: { ten: "U.S. National Archives, Milestone Documents", url: "https://www.archives.gov/milestone-documents/executive-order-8802" },
+  },
+  {
+    id: "eo-9066", tacGia: "Franklin D. Roosevelt", tieuDe: "Executive Order 9066", nam: "1942",
+    hoanCanh: "Signed ten weeks after Pearl Harbor; it was used to remove about 120,000 people of Japanese ancestry from the West Coast.",
+    trich: "…to prescribe military areas in such places and of such extent as he or the appropriate Military Commander may determine, from which any or all persons may be excluded…",
+    luuTru: { ten: "U.S. National Archives, Milestone Documents", url: "https://www.archives.gov/milestone-documents/executive-order-9066" },
+  },
+  // Period 8, 9
+  {
+    id: "truman-1947", tacGia: "Harry S. Truman", tieuDe: "Address to Congress (the Truman Doctrine)", nam: "1947",
+    hoanCanh: "Delivered in March 1947 to request aid for Greece and Turkey after Britain said it could no longer support them.",
+    trich: "I believe that it must be the policy of the United States to support free peoples who are resisting attempted subjugation by armed minorities or by outside pressures.",
+    luuTru: AVALON("../20th_century/trudoc.asp"),
+  },
+  {
+    id: "eo-9981", tacGia: "Harry S. Truman", tieuDe: "Executive Order 9981", nam: "1948",
+    hoanCanh: "Issued in July 1948, during Truman's election campaign and amid pressure from Black leaders over a peacetime draft.",
+    trich: "It is hereby declared to be the policy of the President that there shall be equality of treatment and opportunity for all persons in the armed services without regard to race, color, religion or national origin.",
+    luuTru: { ten: "U.S. National Archives, Milestone Documents", url: "https://www.archives.gov/milestone-documents/executive-order-9981" },
+  },
+  {
+    id: "brown-1954", tacGia: "Chief Justice Earl Warren", tieuDe: "Brown v. Board of Education of Topeka", nam: "1954",
+    hoanCanh: "A unanimous Supreme Court decision in cases brought by NAACP lawyers led by Thurgood Marshall.",
+    trich: "We conclude that, in the field of public education, the doctrine of \"separate but equal\" has no place. Separate educational facilities are inherently unequal.",
+    luuTru: { ten: "U.S. National Archives, Milestone Documents", url: "https://www.archives.gov/milestone-documents/brown-v-board-of-education" },
+  },
+  {
+    id: "ike-1961", tacGia: "Dwight D. Eisenhower", tieuDe: "Farewell Address", nam: "1961",
+    hoanCanh: "A televised address three days before Eisenhower, a retired five-star general, left the presidency.",
+    trich: "In the councils of government, we must guard against the acquisition of unwarranted influence, whether sought or unsought, by the military-industrial complex.",
+    luuTru: { ten: "U.S. National Archives, Milestone Documents", url: "https://www.archives.gov/milestone-documents/president-dwight-d-eisenhowers-farewell-address" },
+  },
+  {
+    id: "cra-1964", tacGia: "U.S. Congress", tieuDe: "Civil Rights Act of 1964, Title II", nam: "1964",
+    hoanCanh: "Passed after a record Senate filibuster and signed by Lyndon Johnson in July 1964.",
+    trich: "All persons shall be entitled to the full and equal enjoyment of the goods, services, facilities, and privileges, advantages, and accommodations of any place of public accommodation, as defined in this section, without discrimination or segregation on the ground of race, color, religion, or national origin.",
+    luuTru: { ten: "U.S. National Archives, Milestone Documents", url: "https://www.archives.gov/milestone-documents/civil-rights-act" },
+  },
+  {
+    id: "amend-24", tacGia: "U.S. Constitution", tieuDe: "Twenty-fourth Amendment, Section 1", nam: "1964",
+    hoanCanh: "Ratified in January 1964; poll taxes had been used in Southern states to keep Black and poor white citizens from voting.",
+    trich: "The right of citizens of the United States to vote in any primary or other election for President or Vice President, for electors for President or Vice President, or for Senator or Representative in Congress, shall not be denied or abridged by the United States or any State by reason of failure to pay any poll tax or other tax.",
+    luuTru: { ten: "U.S. National Archives, transcription", url: "https://www.archives.gov/founding-docs/amendments-11-27" },
+  },
+  {
+    id: "tonkin-1964", tacGia: "U.S. Congress", tieuDe: "Gulf of Tonkin Resolution", nam: "1964",
+    hoanCanh: "Passed in August 1964, almost unanimously, after reported clashes between U.S. destroyers and North Vietnamese boats.",
+    trich: "…the Congress approves and supports the determination of the President, as Commander in Chief, to take all necessary measures to repel any armed attack against the forces of the United States and to prevent further aggression.",
+    luuTru: { ten: "U.S. National Archives, Milestone Documents", url: "https://www.archives.gov/milestone-documents/tonkin-gulf-resolution" },
+  },
+  {
+    id: "vra-1965", tacGia: "U.S. Congress", tieuDe: "Voting Rights Act of 1965, Section 2", nam: "1965",
+    hoanCanh: "Signed in August 1965, five months after state troopers attacked marchers at Selma, Alabama.",
+    trich: "No voting qualification or prerequisite to voting, or standard, practice, or procedure shall be imposed or applied by any State or political subdivision to deny or abridge the right of any citizen of the United States to vote on account of race or color.",
+    luuTru: { ten: "U.S. National Archives, Milestone Documents", url: "https://www.archives.gov/milestone-documents/voting-rights-act" },
+  },
+  {
+    id: "reagan-1981", tacGia: "Ronald Reagan", tieuDe: "First Inaugural Address", nam: "1981",
+    hoanCanh: "Delivered in January 1981 amid high inflation, high unemployment and the Iran hostage crisis.",
+    trich: "In this present crisis, government is not the solution to our problem; government is the problem.",
+    luuTru: { ten: "Ronald Reagan Presidential Library", url: "https://www.reaganlibrary.gov/archives/speech/inaugural-address-1981" },
+  },
+  {
+    id: "reagan-1987", tacGia: "Ronald Reagan", tieuDe: "Remarks at the Brandenburg Gate, West Berlin", nam: "1987",
+    hoanCanh: "A speech in June 1987, as Soviet leader Mikhail Gorbachev pursued reforms at home.",
+    trich: "Come here to this gate! Mr. Gorbachev, open this gate! Mr. Gorbachev, tear down this wall!",
+    luuTru: { ten: "Ronald Reagan Presidential Library", url: "https://www.reaganlibrary.gov/archives/speech/remarks-east-west-relations-brandenburg-gate-west-berlin" },
+  },
+  {
+    id: "bush-2001", tacGia: "George W. Bush", tieuDe: "Address to a Joint Session of Congress", nam: "2001",
+    hoanCanh: "Delivered on September 20, 2001, nine days after the terrorist attacks of September 11.",
+    trich: "Our war on terror begins with al Qaeda, but it does not end there.",
+    luuTru: { ten: "George W. Bush White House Archives", url: "https://georgewbush-whitehouse.archives.gov/news/releases/2001/09/20010920-8.html" },
   },
 ];
 

@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { t } from "@/lib/i18n";
 import { useAuth } from "@/lib/data/auth";
-import { LUAN_P3 } from "@/lib/apush/p3-luan";
+import { LUAN } from "@/lib/apush/kho-de";
 import { nguon } from "@/lib/apush/nguon";
 import { rubricCua } from "@/lib/apush/rubric";
 import { demTu, guiCham, type LoiCham } from "@/lib/apush/cham";
@@ -33,15 +33,15 @@ export default function VietLuan() {
   if (!de) {
     return (
       <main className="ap-trang">
-        <p className="ap-mo">{t("Module 4")}, Period 3</p>
+        <p className="ap-mo">{t("Module 4")}, Period 1–9</p>
         <h1 className="ap-tieu">{t("DBQ & LEQ")}</h1>
         <p className="ap-dan">{t("Write in English as on the exam. The timer, word count and documents stay beside your page; when you submit, the essay is scored on the College Board rubric with notes on each sentence.")}</p>
         <div className="mt-8 flex flex-col gap-4">
-          {LUAN_P3.map((d) => {
+          {LUAN.map((d) => {
             const b = bai[d.id];
             return (
               <button key={d.id} type="button" onClick={() => setDe(d)} className="ap-the-nho flex flex-col items-start gap-2 text-left transition-transform hover:-translate-y-0.5">
-                <span className="text-[13.5px] font-semibold text-[var(--ap-dong)]">{d.loai}, {d.phut} {t("minutes")}, {d.khoang}{d.loai === "DBQ" ? `, 7 ${t("documents")}` : ""}</span>
+                <span className="text-[13.5px] font-semibold text-[var(--ap-dong)]">Period {d.thoiKy}, {d.loai}, {d.phut} {t("minutes")}, {d.khoang}{d.loai === "DBQ" ? `, 7 ${t("documents")}` : ""}</span>
                 <span className="font-[family-name:var(--ap-chu-tieu-de)] text-[21px] leading-snug" lang="en">{d.de}</span>
                 {b && <span className="text-[13.5px] text-[var(--ap-muc-3)]">{b.ketQua ? t("Last score {a}/{b}", { a: b.ketQua.tong, b: b.ketQua.toiDa }) : t("Draft saved, {n} words", { n: demTu(b.ban) })}</span>}
               </button>

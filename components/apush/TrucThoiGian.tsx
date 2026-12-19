@@ -4,13 +4,15 @@ import Link from "next/link";
 import { useState } from "react";
 import { t } from "@/lib/i18n";
 import { THOI_KY } from "@/lib/apush/thoi-ky";
-import { GIANG_P3 } from "@/lib/apush/p3-giang";
-import { CAU_P3 } from "@/lib/apush/p3-cau-hoi";
-import { LUAN_P3 } from "@/lib/apush/p3-luan";
+import { CAU, GIANG, LUAN } from "@/lib/apush/kho-de";
 
-const KHO: Record<number, { giang: number; cau: number; dbq: number; leq: number }> = {
-  3: { giang: GIANG_P3.length, cau: CAU_P3.length, dbq: LUAN_P3.filter((d) => d.loai === "DBQ").length, leq: LUAN_P3.filter((d) => d.loai === "LEQ").length },
-};
+const kho = (so: number) => ({
+  giang: GIANG[so]?.length ?? 0,
+  cau: CAU.filter((c) => c.thoiKy === so).length,
+  dbq: LUAN.filter((d) => d.thoiKy === so && d.loai === "DBQ").length,
+  leq: LUAN.filter((d) => d.thoiKy === so && d.loai === "LEQ").length,
+});
+const KHO: Record<number, ReturnType<typeof kho>> = Object.fromEntries(Array.from({ length: 9 }, (_, i) => [i + 1, kho(i + 1)]));
 
 /** Trục 9 Period: bấm một mốc để mở hồ sơ của thời kỳ đó. */
 export function TrucThoiGian({ chon: chonDau = 3 }: { chon?: number }) {
@@ -47,7 +49,7 @@ export function TrucThoiGian({ chon: chonDau = 3 }: { chon?: number }) {
             {p.sanSang ? (
               <>
                 <Link href={`/apush/thoi-ky/${p.so}/`} className="ap-nut">{t("Open the lecture")}</Link>
-                <Link href={`/apush/on-tap/`} className="ap-nut ap-nut--phu">{t("Practice with sources")}</Link>
+                <Link href={`/apush/on-tap/?p=${p.so}`} className="ap-nut ap-nut--phu">{t("Practice with sources")}</Link>
               </>
             ) : (
               <Link href={`/apush/thoi-ky/${p.so}/`} className="ap-nut ap-nut--phu">{t("See the outline")}</Link>

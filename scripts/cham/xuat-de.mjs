@@ -3,7 +3,13 @@
 // nên thêm đề mới chỉ cần chạy lại script rồi đẩy web lên, không phải triển khai lại hàm.
 // Chạy: node --experimental-strip-types scripts/cham/xuat-de.mjs
 import { writeFileSync } from "node:fs";
+import { LUAN_P1P2 } from "../../lib/apush/p1-p2.ts";
 import { LUAN_P3 } from "../../lib/apush/p3-luan.ts";
+import { LUAN_P4 } from "../../lib/apush/p4.ts";
+import { LUAN_P5 } from "../../lib/apush/p5.ts";
+import { LUAN_P6 } from "../../lib/apush/p6.ts";
+import { LUAN_P7 } from "../../lib/apush/p7.ts";
+import { LUAN_P8P9 } from "../../lib/apush/p8-p9.ts";
 import { NGUON } from "../../lib/apush/nguon.ts";
 import { RUBRIC_DBQ, RUBRIC_LEQ } from "../../lib/apush/rubric.ts";
 import { FRQ, KICH_THICH_FRQ } from "../../lib/apbio/frq.ts";
@@ -21,7 +27,7 @@ const APUSH_HE_THONG = (loai) => [
   "Mark the thesis sentence(s), contextualization, the strongest evidence and analysis, and every sentence that cost the student a point (type \"weak\"). Give vietLai for weak sentences.",
 ].join("\n");
 
-for (const d of LUAN_P3) {
+for (const d of [...LUAN_P1P2, ...LUAN_P3, ...LUAN_P4, ...LUAN_P5, ...LUAN_P6, ...LUAN_P7, ...LUAN_P8P9]) {
   const tl = (d.taiLieu ?? []).map((id, i) => `Document ${i + 1}: ${nguon[id].tacGia}, ${nguon[id].tieuDe}, ${nguon[id].nam}.\n"${nguon[id].trich}"`).join("\n\n");
   de[d.id] = {
     mon: "apush", loai: d.loai, tuToiThieu: 80,

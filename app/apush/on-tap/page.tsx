@@ -3,8 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { t } from "@/lib/i18n";
 import { useAuth } from "@/lib/data/auth";
-import { CAU_P3 } from "@/lib/apush/p3-cau-hoi";
-import { GIANG_P3 } from "@/lib/apush/p3-giang";
+import { CAU } from "@/lib/apush/kho-de";
 import { docKho, ghiKho } from "@/lib/apush/kho";
 import { PhieuCau } from "@/components/apush/PhieuCau";
 
@@ -12,18 +11,19 @@ export default function OnTap() {
   const { profile } = useAuth();
   const uid = profile!.id;
   const [chuDe, setChuDe] = useState<string>("all");
-  const ds = useMemo(() => CAU_P3.filter((c) => chuDe === "all" || c.chuDe === chuDe), [chuDe]);
+  const ds = useMemo(() => CAU.filter((c) => chuDe === "all" || String(c.thoiKy) === chuDe), [chuDe]);
   const [i, setI] = useState(0);
   const [chon, setChon] = useState<number | null>(null);
   const [nop, setNop] = useState(false);
   const [daLam, setDaLam] = useState<Record<string, { chon: number; dung: boolean }>>({});
 
   useEffect(() => { setDaLam(docKho(uid).onTap); }, [uid]);
+  useEffect(() => { const p = new URLSearchParams(location.search).get("p"); if (p && CAU.some((c) => String(c.thoiKy) === p)) setChuDe(p); }, []);
   useEffect(() => { setI(0); setChon(null); setNop(false); }, [chuDe]);
 
   const cau = ds[Math.min(i, ds.length - 1)];
   const soDung = Object.values(daLam).filter((x) => x.dung).length;
-  const chuDeCo = [...new Set(CAU_P3.map((c) => c.chuDe))].sort((a, b) => Number(a.split(".")[1]) - Number(b.split(".")[1]));
+  const chuDeCo = [...new Set(CAU.map((c) => String(c.thoiKy)))];
 
   const nopBai = () => {
     if (chon === null) return;
@@ -35,21 +35,21 @@ export default function OnTap() {
 
   return (
     <main className="ap-trang">
-      <p className="ap-mo">{t("Module 2")}, Period 3</p>
+      <p className="ap-mo">{t("Module 2")}, Period 1–9</p>
       <h1 className="ap-tieu">{t("Source drills")}</h1>
       <p className="ap-dan">{t("Read the source as a historian would: who wrote it, when, for whom, and why. Then choose the best answer.")}</p>
 
-      <div className="mt-6 flex flex-wrap items-center gap-2" role="group" aria-label={t("Filter by topic")}>
+      <div className="mt-6 flex flex-wrap items-center gap-2" role="group" aria-label={t("Filter by period")}>
         <button type="button" onClick={() => setChuDe("all")} aria-pressed={chuDe === "all"} className={`h-9 rounded-full border px-3 text-[14px] ${chuDe === "all" ? "border-[var(--ap-cham)] bg-[var(--ap-cham)] text-[var(--ap-giay)]" : "border-[var(--ap-vach)] bg-[var(--ap-giay-3)]"}`}>
-          {t("All topics")}
+          {t("All periods")}
         </button>
         {chuDeCo.map((c) => (
-          <button key={c} type="button" onClick={() => setChuDe(c)} aria-pressed={chuDe === c} title={GIANG_P3.find((g) => g.chuDe === c)?.tieuDe} className={`may h-9 rounded-full border px-3 text-[14px] ${chuDe === c ? "border-[var(--ap-cham)] bg-[var(--ap-cham)] text-[var(--ap-giay)]" : "border-[var(--ap-vach)] bg-[var(--ap-giay-3)]"}`}>
-            {c}
+          <button key={c} type="button" onClick={() => setChuDe(c)} aria-pressed={chuDe === c} className={`may h-9 rounded-full border px-3 text-[14px] ${chuDe === c ? "border-[var(--ap-cham)] bg-[var(--ap-cham)] text-[var(--ap-giay)]" : "border-[var(--ap-vach)] bg-[var(--ap-giay-3)]"}`}>
+            Period {c}
           </button>
         ))}
         <span className="ml-auto text-[14px] text-[var(--ap-muc-2)]">
-          {t("{a} of {b} answered correctly so far", { a: soDung, b: CAU_P3.length })}
+          {t("{a} of {b} answered correctly so far", { a: soDung, b: CAU.length })}
         </span>
       </div>
 

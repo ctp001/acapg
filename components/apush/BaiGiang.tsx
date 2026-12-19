@@ -4,12 +4,9 @@ import Link from "next/link";
 import { Fragment } from "react";
 import { t } from "@/lib/i18n";
 import { THOI_KY, thoiKy } from "@/lib/apush/thoi-ky";
-import { GIANG_P3 } from "@/lib/apush/p3-giang";
+import { GIANG } from "@/lib/apush/kho-de";
 import { nguon } from "@/lib/apush/nguon";
-import type { MucGiang } from "@/lib/apush/types";
 import { TuLieu } from "./TuLieu";
-
-const GIANG: Record<number, MucGiang[]> = { 3: GIANG_P3 };
 
 /** Tô nổi các khái niệm then chốt viết trong [[...]]. */
 function VanGiang({ van }: { van: string }) {
