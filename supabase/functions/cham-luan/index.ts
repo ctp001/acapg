@@ -103,7 +103,7 @@ Deno.serve(async (req) => {
   // Xác minh người dùng đã đăng nhập (khóa anon không đủ).
   const url = Deno.env.get("SUPABASE_URL")!;
   const jwt = (req.headers.get("Authorization") ?? "").replace(/^Bearer\s+/i, "");
-  const quanTri = createClient(url, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
+  const quanTri = createClient(url, (Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? Deno.env.get("SUPABASE_SECRET_KEY"))!, { auth: { persistSession: false } });
   const { data: u } = await quanTri.auth.getUser(jwt);
   if (!u?.user) return json({ error: "Cần đăng nhập." }, 401, origin);
 
