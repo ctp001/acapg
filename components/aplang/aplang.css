@@ -1,0 +1,174 @@
+/* Hallmark · built: AP Lang editorial room · genre: editorial · theme: brand (phòng biên tập Anh – Việt: giấy văn bản kem ngà, mực than, đỏ son biên tập, xanh mực máy chữ, vàng đồng ngòi bút) · signature: bản thảo kẻ dòng có ngoặc kép và nét bút lông trôi theo chuột, gạch son lan dưới thuật ngữ tu từ, dấu EDITORIAL APPROVED đóng lên phiếu */
+/* Hallmark critique · a third room off the study on the same .ap bones as APUSH and AP Biology, so nothing outside it changes; its own paper, inks and a serif for quotations */
+@import "@fontsource/libre-baskerville/400.css";
+@import "@fontsource/libre-baskerville/700.css";
+@import "@fontsource/newsreader/vietnamese-400.css";
+@import "@fontsource/newsreader/400.css";
+@import "@fontsource/newsreader/400-italic.css";
+@import "@fontsource/newsreader/500.css";
+
+:root {
+  --al-giay: #f7f3eb;
+  --al-giay-2: #ece5d6;
+  --al-giay-3: #fcfaf5;
+  --al-muc: #1c1917;
+  --al-muc-2: #44403c;
+  --al-muc-3: #78716c;
+  --al-vach: #ddd3c0;
+  --al-vang-ruou: #881337;
+  --al-vang-ruou-2: #9f1239;
+  --al-vang-ruou-nhat: #f6e0e5;
+  --al-son: #991b1b;
+  --al-son-nhat: #f6ddd8;
+  --al-xanh-muc: #1e3a8a;
+  --al-xanh-muc-nhat: #dde4f4;
+  --al-dong: #b45309;
+  --al-dong-nhat: #f5e5cd;
+  --al-to: #fde68a;
+  --al-dong-ke: #e6dccb;
+  --al-to-summary: #ece5d6;
+  --al-to-commentary: #dde4f4;
+  --al-to-thesis: #fbefc6;
+  --al-to-evidence: #f5e5cd;
+  --al-to-sophistication: #e4ecdd;
+  --al-xanh-reu: #3f6b3a;
+  --al-chu-tieu-de: "Libre Baskerville", Georgia, serif;
+  --al-chu-trich: "Newsreader", Georgia, serif;
+}
+
+/* Phòng AP Lang dùng lại bộ khung .ap của phòng lưu trữ, chỉ đổi vật liệu */
+.ap.al {
+  --ap-giay: var(--al-giay);
+  --ap-giay-2: var(--al-giay-2);
+  --ap-giay-3: var(--al-giay-3);
+  --ap-muc: var(--al-muc);
+  --ap-muc-2: var(--al-muc-2);
+  --ap-muc-3: var(--al-muc-3);
+  --ap-vach: var(--al-vach);
+  --ap-cham: var(--al-vang-ruou);
+  --ap-cham-2: var(--al-vang-ruou-2);
+  --ap-cham-nhat: var(--al-vang-ruou-nhat);
+  --ap-dong: var(--al-dong);
+  --ap-dong-nhat: var(--al-dong-nhat);
+  --ap-son: var(--al-son);
+  --ap-son-nhat: var(--al-son-nhat);
+  --ap-xanh: var(--al-xanh-muc);
+  --ap-xanh-nhat: var(--al-xanh-muc-nhat);
+  --ap-to-vang: var(--al-to);
+  --ap-chu-tieu-de: var(--al-chu-tieu-de);
+}
+.al :where(h1, h2, h3) { letter-spacing: 0; text-wrap: balance; }
+.al .ap-tieu { font-size: clamp(32px, 4.6vw, 52px); }
+
+/* Gạch son lan ra dưới tiêu đề Unit và nút ngăn khi rê chuột */
+.al .ap-gon::after {
+  inset: auto 0 -0.14em 0; width: auto; height: 0.14em; translate: none;
+  border-radius: 2px 6px 3px 8px; background: var(--al-son);
+  scale: 0 1; transform-origin: 0 50%; opacity: 0.85;
+}
+.al .ap-gon:hover::after, .al :focus-visible > .ap-gon::after, .al a:hover .ap-gon::after, .al button:hover .ap-gon::after { scale: 1 1; opacity: 0.85; }
+
+/* Thuật ngữ tu từ tự động gạch son; rê chuột hoặc dừng tab để xem định nghĩa */
+.al-thuat { position: relative; color: inherit; font-style: normal; cursor: help; border-radius: 2px; }
+.al-thuat::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; border-radius: 2px;
+  background: var(--al-son); scale: 0.3 1; transform-origin: 0 50%; transition: scale 0.5s var(--ap-nhanh);
+}
+.al-thuat:hover::after, .al-thuat:focus-visible::after { scale: 1 1; }
+.al-thuat-dn {
+  position: absolute; z-index: 5; left: 0; bottom: calc(100% + 8px); width: min(300px, 70vw);
+  padding: 8px 12px; border-radius: 6px; background: var(--al-muc); color: var(--al-giay-3);
+  font: 500 13.5px/1.45 var(--ap-chu-than); pointer-events: none;
+  opacity: 0; translate: 0 4px; transition: opacity 0.2s, translate 0.2s;
+}
+.al-thuat:hover .al-thuat-dn, .al-thuat:focus-visible .al-thuat-dn { opacity: 1; translate: 0 0; }
+
+/* Câu trích mẫu: chữ diễn văn, các cụm được đánh dấu bằng mực son biên tập */
+.al-trich { margin: 8px 0 24px; padding: 28px 24px 16px 28px; background: var(--al-giay-3); border: 1px solid var(--al-vach); border-radius: 8px; box-shadow: var(--ap-bong-nho); }
+.al-trich blockquote { font-family: var(--al-chu-trich); font-size: clamp(19px, 2vw, 22px); line-height: 2.3; color: var(--al-muc); margin: 0; }
+.al-trich figcaption { margin-top: 8px; font-size: 13.5px; color: var(--al-muc-3); }
+.al-sua { position: relative; background: none; color: inherit; padding: 0; box-shadow: inset 0 -2px 0 var(--al-son); }
+.al-sua small { position: absolute; left: 0; bottom: calc(100% - 0.35em); white-space: nowrap; font: 600 11.5px/1 var(--ap-chu-than); color: var(--al-son); }
+
+/* Đoạn trích đánh số dòng */
+.al-van { font-family: var(--al-chu-trich); font-size: 16.5px; line-height: 1.7; color: var(--al-muc); }
+.al-van ol { list-style: none; margin: 0; padding: 0; }
+.al-van li { display: grid; grid-template-columns: 2.6em minmax(0, 1fr); gap: 8px; }
+.al-van li[data-dau="true"]:not(:first-child) { margin-top: 0.7em; }
+.al-van li > span:first-child { font: 400 12px/inherit var(--ap-chu-may); color: var(--al-muc-3); text-align: right; padding-top: 0.25em; user-select: none; }
+.al-van li > span:last-child { overflow-wrap: break-word; min-width: 0; }
+.al-van li[data-dau="true"] > span:last-child { text-indent: 1.4em; }
+.al .ap-phieu { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+@media (max-width: 860px) { .al .ap-phieu { grid-template-columns: 1fr; } }
+.al-van mark { background: var(--al-to); color: inherit; border-radius: 2px; }
+.al-gioi-thieu { font-family: var(--al-chu-trich); font-style: italic; font-size: 15.5px; color: var(--al-muc-2); margin-bottom: 16px; }
+.al-nguon { margin-top: 12px; font-size: 13px; color: var(--al-muc-3); }
+.al-nguon a { color: var(--al-xanh-muc); text-decoration: underline; text-underline-offset: 2px; }
+
+/* Bản nháp của học sinh, đánh số câu */
+.al-nhap { font-family: var(--al-chu-trich); font-size: 17px; line-height: 1.75; }
+.al-nhap p { margin: 0 0 12px; text-indent: 1.4em; }
+.al-nhap sup { font: 600 11.5px var(--ap-chu-may); color: var(--al-vang-ruou); margin-right: 2px; top: -0.3em; }
+.al-nhap mark { background: var(--al-to); color: inherit; border-radius: 2px; }
+
+/* Ma trận 9 Unit x 4 trụ cột: tờ bông bản in thử */
+.al-ma-tran { margin-top: 36px; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+@media (max-width: 960px) { .al-ma-tran { grid-template-columns: 1fr; } }
+.al-bang { background: var(--al-giay-3); border: 1px solid var(--al-vach); border-radius: 4px; box-shadow: var(--ap-bong); overflow-x: auto; }
+.al-bang table { width: 100%; border-collapse: collapse; min-width: 520px; }
+.al-bang th, .al-bang td { padding: 0; border-bottom: 1px solid var(--al-dong-ke); }
+.al-bang thead th { padding: 16px 8px 12px; font-size: 13px; font-weight: 600; color: var(--al-muc-2); text-align: center; vertical-align: bottom; line-height: 1.3; }
+.al-bang thead th:first-child { text-align: left; padding-left: 20px; }
+.al-bang tbody tr { transition: background 0.2s; }
+.al-bang tbody tr:hover { background: var(--al-giay-2); }
+.al-bang tbody tr[aria-selected="true"] { background: var(--al-vang-ruou-nhat); }
+.al-bang tbody th button { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 12px; align-items: baseline; width: 100%; padding: 12px 12px 12px 20px; text-align: left; }
+.al-bang tbody th .so { font-family: var(--al-chu-tieu-de); font-size: 20px; font-weight: 700; color: var(--al-vang-ruou); }
+.al-bang tbody th .ten { font-family: var(--al-chu-tieu-de); font-size: 15.5px; font-weight: 400; color: var(--al-muc); }
+.al-bang td { text-align: center; width: 13%; }
+.al-cham { display: inline-block; width: 14px; height: 14px; border-radius: 50% 45% 55% 50%; background: var(--al-son); rotate: -12deg; }
+.al-cham[data-co="false"] { background: transparent; box-shadow: inset 0 0 0 1px var(--al-vach); width: 8px; height: 8px; }
+
+/* Thẻ cuốn sổ của một Unit */
+.al-so-tay { position: sticky; top: 88px; padding: 28px 28px; background: var(--al-giay-3); border: 1px solid var(--al-vach); border-radius: 4px 12px 12px 4px; box-shadow: var(--ap-bong); }
+.al-so-tay::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; border-radius: 4px 0 0 4px; background: var(--al-vang-ruou); }
+.al-so-tay h2 { font-size: clamp(24px, 2.8vw, 32px); margin: 4px 0 12px; line-height: 1.25; }
+.al-tru { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.al-tru span { display: inline-flex; align-items: center; gap: 8px; height: 30px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--al-vang-ruou); color: var(--al-vang-ruou); font-size: 13.5px; font-weight: 600; }
+
+/* Nháp ghi chú trong phòng thi */
+.al-nhap-tay { position: fixed; right: 12px; bottom: 20px; z-index: 40; width: 360px; max-width: calc(100% - 24px); background: var(--al-giay-3); border: 1px solid var(--al-vach); border-radius: 8px; box-shadow: var(--ap-bong); }
+.al-nhap-tay header { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; border-bottom: 1px solid var(--al-vach); font-weight: 700; font-size: 14px; }
+.al-nhap-tay textarea { display: block; width: 100%; height: 200px; resize: vertical; padding: 12px; border: 0; background: transparent; font: 15px/1.6 var(--al-chu-trich); color: var(--al-muc); }
+.al-nhap-tay textarea:focus-visible { outline: 2px solid var(--al-vang-ruou); outline-offset: -2px; }
+
+/* Bộ chọn dạng bài luận */
+.al-chon-dang { display: inline-flex; gap: 4px; padding: 4px; border: 1px solid var(--al-vach); border-radius: 999px; background: var(--al-giay-3); flex-wrap: wrap; }
+.al-chon-dang button { height: 38px; padding: 0 16px; border-radius: 999px; font-size: 14.5px; font-weight: 600; color: var(--al-muc-2); transition: background 0.2s, color 0.2s; }
+.al-chon-dang button:hover { background: var(--al-giay-2); color: var(--al-muc); }
+.al-chon-dang button:active { scale: 0.97; }
+.al-chon-dang button[aria-pressed="true"] { background: var(--al-vang-ruou); color: var(--al-giay-3); }
+
+/* Kết quả chấm: tô câu theo vai trò */
+.al .ap-bai-to mark[data-loai="summary"] { background: var(--al-to-summary); box-shadow: inset 0 -2px 0 var(--al-muc-3); }
+.al .ap-bai-to mark[data-loai="commentary"] { background: var(--al-to-commentary); box-shadow: inset 0 -2px 0 var(--al-xanh-muc); }
+.al .ap-bai-to mark[data-loai="thesis"] { background: var(--al-to-thesis); box-shadow: inset 0 -2px 0 var(--al-vang-ruou); }
+.al .ap-bai-to mark[data-loai="evidence"] { background: var(--al-to-evidence); box-shadow: inset 0 -2px 0 var(--al-dong); }
+.al .ap-bai-to mark[data-loai="sophistication"] { background: var(--al-to-sophistication); box-shadow: inset 0 -2px 0 var(--al-xanh-reu); }
+.al .ap-bai-to mark[data-loai="weak"] { background: var(--al-son-nhat); box-shadow: inset 0 -2px 0 var(--al-son); }
+.al-ty-le { display: flex; height: 12px; border-radius: 6px; overflow: hidden; background: var(--al-giay-2); }
+.al-ty-le i { display: block; height: 100%; }
+
+.al .ap-tu-lieu blockquote { font-family: var(--al-chu-trich); font-size: 16.5px; }
+.al .ap-dau-dong { font-size: 22px; }
+.al-muc-luc-so { min-width: 30px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .al-thuat::after, .al-thuat-dn { transition: none; }
+}
+
+/* Phòng thi: 45 ô câu hỏi nằm một hàng cuộn ngang để thanh đầu không chiếm nửa màn hình */
+.al .ap-thi-dau { flex-wrap: nowrap; }
+.al .ap-thi-dau .ap-o-so { flex: 1 1 auto; min-width: 0; flex-wrap: nowrap; overflow-x: auto; padding: 4px 2px; scrollbar-width: thin; }
+.al .ap-thi-dau .ap-o-so button { flex-shrink: 0; width: 30px; height: 30px; }
+@media (max-width: 760px) { .al .ap-thi-dau { flex-wrap: wrap; } .al .ap-thi-dau .ap-o-so { order: 3; width: 100%; } }

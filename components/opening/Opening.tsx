@@ -107,6 +107,29 @@ function SachBio() {
   );
 }
 
+/** Cuốn sổ bìa da và cây bút máy nằm trên mặt bàn, bên phải tủ: ruy băng đánh dấu thả qua mép bàn dẫn vào phòng biên tập AP Lang. */
+function SoTayLang() {
+  return (
+    <Link href="/ap-lang/" className="tp-so-tay" aria-label="AP Lang, Tu từ và Luận văn">
+      <svg viewBox="0 0 120 60" aria-hidden>
+        <ellipse className="tp-st-bong" cx="62" cy="50" rx="54" ry="7" />
+        <path className="tp-st-giay" d="M10 33 L90 22 L112 38 L30 50 Z" />
+        <path className="tp-st-giay" d="M10 31 L90 20 L112 36 L30 48 Z" />
+        <path className="tp-st-bia" d="M8 28 L88 17 L110 33 L28 45 Z" />
+        <path className="tp-st-gay" d="M8 28 L28 45 L28 47.5 L8 30.5 Z" />
+        <path className="tp-st-day" d="M70 19.5 L73 19.1 L95 35.6 L92 36 Z" />
+        <path className="tp-st-but" d="M28 37 L86 28.5 Q89 28.3 88.4 30.6 L30 39.4 Q27 39.6 28 37 Z" />
+        <path className="tp-st-ngoi" d="M86.6 28.5 L98 28 L88.4 30.6 Z" />
+        <path className="tp-st-ngoi" d="M44 34.8 L47 34.4 L47.4 37 L44.4 37.4 Z" />
+      </svg>
+      <span className="tp-ngan-the" aria-hidden>
+        <b>AP Lang</b>
+        <small>Tu từ &amp; Luận văn</small>
+      </span>
+    </Link>
+  );
+}
+
 /**
  * Cảnh thư phòng. `panel` (thẻ đăng nhập/đăng ký…) thay cho chữ tiêu đề; ở trang mở đầu,
  * bấm "Vào thư phòng" khi chưa đăng nhập thì mở thẻ đăng nhập ngay trên cảnh.
@@ -324,7 +347,7 @@ export function Opening({ panel }: { panel?: ReactNode }) {
             style={{ left: pct(l.x, SW), top: pct(l.y, SH), width: pct(l.w, SW), height: pct(l.h, SH), transformOrigin: l.sway?.o ?? "50% 50%" }}
           >
             {l.n !== "doi" && <img src={IMG(l.n)} alt="" draggable={false} />}
-            {l.n === "table" && <><DenDau /><NganApush /><SachBio /></>}
+            {l.n === "table" && <><DenDau /><NganApush /><SachBio /><SoTayLang /></>}
             {l.n === "bg" && (
               <>
                 <i className="tp-nang" />

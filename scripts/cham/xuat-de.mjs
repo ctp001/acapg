@@ -1,4 +1,4 @@
-// Xuất đề, tài liệu và hướng dẫn chấm của APUSH và AP Biology ra public/cham/de.json.
+// Xuất đề, tài liệu và hướng dẫn chấm của APUSH, AP Biology và AP Lang ra public/cham/de.json.
 // Hàm cham-luan trên Supabase đọc tệp này từ trang đã đăng (ctp001.github.io/acapg/cham/de.json),
 // nên thêm đề mới chỉ cần chạy lại script rồi đẩy web lên, không phải triển khai lại hàm.
 // Chạy: node --experimental-strip-types scripts/cham/xuat-de.mjs
@@ -13,6 +13,8 @@ import { LUAN_P8P9 } from "../../lib/apush/p8-p9.ts";
 import { NGUON } from "../../lib/apush/nguon.ts";
 import { RUBRIC_DBQ, RUBRIC_LEQ } from "../../lib/apush/rubric.ts";
 import { FRQ, KICH_THICH_FRQ } from "../../lib/apbio/frq.ts";
+import { LUAN as LUAN_LANG } from "../../lib/aplang/luan.ts";
+import { rubricLang } from "../../lib/aplang/rubric.ts";
 
 const nguon = Object.fromEntries(NGUON.map((n) => [n.id, n]));
 const de = {};
@@ -55,6 +57,24 @@ for (const f of FRQ) {
     noiDung: `${f.tieuDe}\n\n${f.boiCanh}${kt ? `\n\nData:\n${kt}` : ""}\n\nParts:\n${f.phan.map((p) => p.hoi).join("\n")}`,
     rubric: f.phan.map((p) => ({ ma: p.ma, ten: `(${p.ma}) ${p.dongTu}`, toiDa: p.toiDa, muc: p.huongDan.map((h) => ({ diem: "1", yeuCau: h.replace(/^1 point: /, "") })) })),
     loaiCau: ["dat", "thieu", "sai", "mo-ho"],
+  };
+}
+
+const LANG_TEN = { Q1: "Question 1 (Synthesis)", Q2: "Question 2 (Rhetorical Analysis)", Q3: "Question 3 (Argument)" };
+for (const d of LUAN_LANG) {
+  const nguonTxt = (d.nguon ?? []).map((n) => `Source ${n.nhan} (${n.tacGia}): ${n.tieuDe}, ${n.nam}. ${n.gioiThieu}\n"${n.trich}"`).join("\n\n");
+  const vb = d.vanBan ? `Passage:\n${d.vanBan.doan.join("\n\n")}` : "";
+  de[d.id] = {
+    mon: "aplang", loai: LANG_TEN[d.loai], tuToiThieu: 80,
+    heThong: [
+      `You are an experienced AP English Language and Composition reader scoring ${LANG_TEN[d.loai]} with the College Board six-point analytic rubric (Row A Thesis 0-1, Row B Evidence and Commentary 0-4, Row C Sophistication 0-1). Score strictly and consistently, as at the AP Reading: award a level only when the essay clearly meets it, and do not reward length, effort or vocabulary for its own sake.`,
+      "Row B is holistic: choose the single level (0-4) whose description best fits the whole essay. Row C is earned only when sophistication is part of the argument throughout, not a phrase or a closing gesture; a response that earns fewer than 3 points in Row B rarely earns Row C.",
+      d.loai === "Q1" ? "Count a source as used only when the essay draws on its content to support its own argument; merely naming a source or summarizing it one by one is summary, not synthesis." : d.loai === "Q2" ? "Credit analysis of rhetorical choices (what the writer does and why, for this audience and purpose), not identification of devices. Naming a device without explaining its function is summary." : "Credit specific, accurate evidence and reasoning that explains how it supports the claim. General statements and lists of examples without explanation are summary.",
+      "Classify sentences: \"thesis\" for the thesis; \"summary\" for sentences that restate or paraphrase evidence without explaining it; \"commentary\" for sentences that explain how evidence supports the argument; \"evidence\" for well-chosen, specific evidence; \"sophistication\" for sentences that show nuance, tension or broader context; \"weak\" for sentences that cost the student a point (unclear, unsupported, inaccurate). Give vietLai for every \"summary\" and \"weak\" sentence and for at least one other sentence, rewriting it in the student's voice so it explains significance and moves toward the Sophistication point.",
+    ].join("\n"),
+    noiDung: `${d.de.join("\n\n")}${vb ? `\n\n${vb}` : ""}${nguonTxt ? `\n\nSources:\n${nguonTxt}` : ""}`,
+    rubric: rubricLang(d.loai),
+    loaiCau: ["thesis", "summary", "commentary", "evidence", "sophistication", "weak"],
   };
 }
 

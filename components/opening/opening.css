@@ -8,6 +8,13 @@
 @import "./fonts/nom-font.css";
 
 :root {
+  --tp-da: #5b1a24;
+  --tp-da-2: #7f2a37;
+  --tp-da-vien: #3a0f16;
+  --tp-giay-so: #efe3c8;
+  --tp-ruy-bang: #991b1b;
+  --tp-vang-ngoi: #c9973f;
+  --tp-but-than: #1c1917;
   --nau: #6b3a12;
   --nau-dam: #4a260b;
   --kem: #f6ecd8;
@@ -390,3 +397,20 @@
 .tp-ngan--sach { left: 67.8%; top: 22.5%; width: 14.8%; height: 10.4%; }
 .tp-ngan--sach .tp-ngan-the { left: 118%; top: -40%; translate: 0 0; margin-top: 0; rotate: -4deg; transform-origin: 0 50%; }
 .tp-ngan--sach .tp-ngan-the::before { left: auto; right: 100%; bottom: auto; top: 50%; width: 2.6cqw; height: 1px; }
+
+/* Cuốn sổ bìa da và cây bút máy trên mặt bàn: dải ruy băng thả qua mép bàn, thẻ giấy dẫn vào phòng biên tập AP Lang */
+.tp-so-tay { position: absolute; left: 78.6%; top: 43%; width: 12.5%; height: 15%; z-index: 1; display: block; }
+.tp-so-tay svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), filter 0.35s ease; }
+.tp-st-giay { fill: var(--tp-giay-so); stroke: var(--tp-da-vien); stroke-width: 0.6; }
+.tp-st-bia { fill: var(--tp-da); stroke: var(--tp-da-vien); stroke-width: 0.8; }
+.tp-st-gay { fill: var(--tp-da-2); }
+.tp-st-day { fill: var(--tp-da-vien); }
+.tp-st-but { fill: var(--tp-but-than); }
+.tp-st-ngoi { fill: var(--tp-vang-ngoi); }
+.tp-st-bong { fill: var(--tp-sac-10); }
+.tp-so-tay .tp-ngan-the { left: 62%; top: 70%; rotate: -3deg; margin-top: 3.4cqw; }
+.tp-so-tay .tp-ngan-the::before { height: 3.4cqw; width: 0.4cqw; translate: -50% 0; border-radius: 0 0 1px 1px; background: var(--tp-ruy-bang); opacity: 1; }
+.tp-so-tay:hover svg, .tp-so-tay:focus-visible svg { transform: translateY(-6%) rotate(-1.5deg); filter: drop-shadow(0 0.6cqw 0.8cqw var(--tp-sac-10)); }
+.tp-so-tay:hover .tp-ngan-the, .tp-so-tay:focus-visible .tp-ngan-the { animation: tp-ngan-lac 1.1s ease-in-out; }
+.tp-so-tay:focus-visible { outline: 2px solid var(--nau); outline-offset: 3px; border-radius: 3px; }
+@media (prefers-reduced-motion: reduce) { .tp-so-tay svg, .tp-so-tay .tp-ngan-the { transition: none; animation: none !important; } }
