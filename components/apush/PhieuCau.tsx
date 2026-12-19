@@ -24,12 +24,14 @@ export function PhieuCau({ cau, so, chon, onChon, hienGiai, to, doiTo, dauTrang,
   const dung = chon === cau.dung;
   return (
     <div className={`ap-phieu ${hienGiai ? "ap-lat" : ""}`} key={hienGiai ? "da" : "chua"}>
-      <section aria-label={t("Source")} className="relative min-h-[200px]">
-        {hienGiai && chon !== null && (
-          <span className="ap-dau-dong" data-kq={dung ? "dung" : "sai"} aria-hidden>{dung ? "APPROVED" : "REVIEW"}</span>
-        )}
+      <section aria-label={t("Source")}>
         <TuLieu n={nguon(cau.nguon)} to={to} doiTo={doiTo} anHoanCanh />
         {doiTo && <p className="mt-3 text-[13px] text-[var(--ap-muc-3)]">{t("Select text in the source to highlight it; click a highlight to remove it.")}</p>}
+        {hienGiai && chon !== null && (
+          <div className="mt-6 flex justify-end pr-6">
+            <span className="ap-dau-dong" data-kq={dung ? "dung" : "sai"} aria-hidden>{dung ? "APPROVED" : "REVIEW"}</span>
+          </div>
+        )}
       </section>
       <section aria-label={t("Question")}>
         <div className="mb-3 flex flex-wrap items-center gap-2 text-[13px] text-[var(--ap-muc-3)]">
