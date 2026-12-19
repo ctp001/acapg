@@ -1,7 +1,7 @@
 "use client";
 
 import {
-  BookOpen, ChevronDown, ClipboardCheck, CircleUserRound, Globe, Home, Landmark, Library, LogOut, NotebookPen, PanelLeft, ScrollText, Search, X,
+  BookOpen, ChevronDown, ClipboardCheck, CircleUserRound, Feather, Globe, Home, Landmark, Library, LogOut, NotebookPen, PanelLeft, ScrollText, Search, X,
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -132,6 +132,10 @@ function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
             })}
           </div>
         )}
+        <Link href="/apush/" onClick={onNavigate} className="tpa-ke-nut mt-1 flex h-11 items-center gap-3 px-3 text-[16px] font-semibold text-ink">
+          <Feather size={20} strokeWidth={1.7} />
+          {t("APUSH, U.S. History")}
+        </Link>
       </nav>
       <div className="tpa-chan-ke space-y-0.5 px-3 pt-4 pb-3">
         <div className="px-3 pb-2"><LanguageSwitch /></div>

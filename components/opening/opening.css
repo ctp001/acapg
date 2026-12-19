@@ -4,6 +4,7 @@
 @import "@fontsource/grenze-gotisch/700.css";
 @import "@fontsource/noto-serif/400.css";
 @import "@fontsource/noto-serif/600.css";
+@import "@fontsource/playfair-display/700.css";
 @import "./fonts/nom-font.css";
 
 :root {
@@ -366,3 +367,23 @@
 [data-gio="chieu"] .tp-den-sang, [data-gio="toi"] .tp-den-sang { display: block; }
 [data-gio="chieu"] .tp-den-sang { opacity: 0.55; }
 @keyframes tp-den-tho { 0%, 100% { opacity: 0.25; } 30% { opacity: 0.55; } 60% { opacity: 0.2; } }
+
+/* Ngăn tủ hồ sơ APUSH: núm ngăn dưới cùng của tủ trên bàn treo một thẻ giấy */
+.tp-lop--table { container-type: inline-size; }
+.tp-ngan { position: absolute; left: 67.8%; top: 34.2%; width: 14.8%; height: 10.4%; z-index: 1; display: block; border-radius: 3px; }
+.tp-ngan-mat { position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 0 var(--tp-sac-21); transition: box-shadow 0.35s ease, background-color 0.35s ease, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1); }
+.tp-ngan-the {
+  position: absolute; left: 50%; top: 52%; translate: -50% 0; transform-origin: 50% 0; rotate: 4deg;
+  display: flex; flex-direction: column; align-items: center; gap: 0.1cqw; padding: 0.9cqw 0.9cqw 0.7cqw; margin-top: 2.2cqw;
+  background: var(--tp-sac-25); color: var(--nau); border-radius: 0.25cqw; box-shadow: 0 0.5cqw 1cqw -0.4cqw var(--tp-sac-10), inset 0 0 0 1px var(--tp-sac-17);
+  white-space: nowrap; transition: rotate 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.tp-ngan-the::before { content: ""; position: absolute; left: 50%; bottom: 100%; width: 1px; height: 2.2cqw; background: var(--nau); opacity: 0.7; }
+.tp-ngan-the::after { content: ""; position: absolute; left: 50%; top: 0.35cqw; width: 0.45cqw; height: 0.45cqw; translate: -50% 0; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--nau); }
+.tp-ngan-the b { font: 700 1.9cqw/1.1 "Playfair Display", "Noto Serif", serif; margin-top: 0.5cqw; }
+.tp-ngan-the small { font: 500 1.15cqw/1.2 "Noto Serif", serif; }
+.tp-ngan:hover .tp-ngan-mat, .tp-ngan:focus-visible .tp-ngan-mat { transform: translateY(4%) scale(1.02); box-shadow: inset 0 0 0 2px var(--tp-sac-42), 0 0 2.4cqw var(--tp-sac-40); }
+.tp-ngan:hover .tp-ngan-the, .tp-ngan:focus-visible .tp-ngan-the { animation: tp-ngan-lac 1.1s ease-in-out; }
+.tp-ngan:focus-visible { outline: 2px solid var(--nau); outline-offset: 3px; }
+@keyframes tp-ngan-lac { 0% { rotate: 4deg; } 25% { rotate: -9deg; } 55% { rotate: 6deg; } 80% { rotate: -2deg; } 100% { rotate: 4deg; } }
+@media (prefers-reduced-motion: reduce) { .tp-ngan-the, .tp-ngan-mat { animation: none !important; transition: none; } }
