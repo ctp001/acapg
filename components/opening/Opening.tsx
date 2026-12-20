@@ -11,6 +11,7 @@ import { AuthCard } from "@/components/shell/AuthCard";
 import { LOGIN_SUBTITLE, LOGIN_TITLE, LoginFooter, LoginForm, authErrorFromUrl } from "@/components/shell/LoginForm";
 import { t, useLang } from "@/lib/i18n";
 import { STUDY_ROOM, type VatPhamPhong } from "./studyRoomRegistry";
+import { BongMem } from "./VatPham";
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const IMG = (n: string) => `${BASE}/thu-phong/${n}.webp`;
@@ -25,8 +26,6 @@ const SCENE: Layer[] = [
   { n: "midR", x: 1883, y: 20, w: 917, h: 587, d: 0.72, sway: { o: "100% 12%", a: 1.0, f: 0.8, p: 1.7 } },
   // câu đối treo trên tường (cùng độ sâu với tường) nhưng vẽ đè lên cành mai để chữ không bị che
   { n: "doi", x: 0, y: 0, w: 3200, h: 1440, d: 0.6 },
-  // khung bản đồ treo tường bên phải đôi câu đối: lối vào AP World
-  { n: "map", x: 2392, y: 590, w: 290, h: 237, d: 0.6 },
   // án thư phóng to 1,3 lần quanh mép dưới để vật trên bàn đủ lớn và đủ sáng
   { n: "table", x: 620, y: 760, w: 1760, h: 677, d: 0.86 },
   // tờ văn thư bay bên trái: lối vào SAT Prep, vật chủ đạo của thư phòng
@@ -341,10 +340,9 @@ export function Opening({ panel }: { panel?: ReactNode }) {
             className={`tp-lop tp-lop--${l.n}`}
             style={{ left: pct(l.x, SW), top: pct(l.y, SH), width: pct(l.w, SW), height: pct(l.h, SH), transformOrigin: l.sway?.o ?? "50% 50%" }}
           >
-            {l.n !== "doi" && l.n !== "map" && <img src={IMG(l.n)} alt="" draggable={false} />}
-            {l.n === "table" && <><i className="tp-ban-sang" aria-hidden /><DenDau /><VatPhamBan cho="ban" moPhong={moPhong} /></>}
+            {l.n !== "doi" && <img src={IMG(l.n)} alt="" draggable={false} />}
+            {l.n === "table" && <><BongMem /><i className="tp-ban-sang" aria-hidden /><DenDau /><VatPhamBan cho="ban" moPhong={moPhong} /></>}
             {l.n === "paperB" && <VatPhamBan cho="giay" moPhong={moPhong} />}
-            {l.n === "map" && <VatPhamBan cho="tuong" moPhong={moPhong} />}
             {l.n === "bg" && (
               <>
                 <i className="tp-nang" />

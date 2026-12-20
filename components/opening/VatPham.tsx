@@ -1,40 +1,41 @@
-// Năm vật phẩm vẽ tay đặt trên án thư, mỗi vật dẫn vào một phòng học. Hình vẽ bằng SVG, màu lấy từ
-// token trong opening.css qua class (không màu chữ cứng). Toạ độ và nhãn nằm trong studyRoomRegistry.ts.
+// Vật phẩm vẽ tay đặt trên án thư, mỗi vật dẫn vào một phòng học. Hình vẽ bằng SVG, màu lấy từ token
+// trong opening.css qua class (không màu chữ cứng). Toạ độ và nhãn nằm trong studyRoomRegistry.ts.
+// Bóng đổ: một nguồn sáng ấm duy nhất là cửa sổ tròn phía sau, nên mọi bóng là một vệt mờ mềm nằm ngay
+// dưới chân vật, lệch nhẹ về phía người xem, cùng một gradient `#vp-bong-mem` (khai báo một lần ở BongMem).
 
-/** SAT: chồng hai cuốn sách bìa xanh navy, chữ nhũ vàng trên gáy. */
-export function SachSat() {
+/** Gradient bóng mềm dùng chung, vẽ một lần cho cả trang. */
+export function BongMem() {
   return (
-    <svg viewBox="0 0 144 70" aria-hidden>
-      <ellipse className="vp-bong" cx="76" cy="58" rx="66" ry="8" />
-      <path className="vp-navy-2" d="M6 34 L28 52 L28 59 L6 41 Z" />
-      <path className="vp-giay" d="M28 52 L140 40 L140 47 L28 59 Z" />
-      <path className="vp-ke" d="M30 55 L138 43.5" />
-      <path className="vp-navy" d="M6 34 L118 24 L140 40 L28 52 Z" />
-      <path className="vp-nhu" d="M40 44 L114 37.5 L118 40.5 L44 47 Z" />
-      <path className="vp-navy-2" d="M18 22 L36 36 L36 42 L18 28 Z" />
-      <path className="vp-giay" d="M36 36 L126 26 L126 32 L36 42 Z" />
-      <path className="vp-navy" d="M18 22 L108 13 L126 26 L36 36 Z" />
-      <path className="vp-nhu-net" d="M48 26.5 L94 21.8 M52 30 L84 26.8" />
-      <path className="vp-nhu" d="M22 25.5 L32 33.5 L32 35 L22 27 Z" />
+    <svg width="0" height="0" aria-hidden style={{ position: "absolute" }}>
+      <defs>
+        <radialGradient id="vp-bong-mem">
+          <stop offset="0" className="vp-bong-0" />
+          <stop offset="0.55" className="vp-bong-1" />
+          <stop offset="1" className="vp-bong-2" />
+        </radialGradient>
+      </defs>
     </svg>
   );
 }
 
-/** APUSH: tập hồ sơ giấy manila buộc dây đỏ và một cuộn bản đồ cổ nằm chéo phía trên. */
+/** APUSH: tập hồ sơ giấy manila buộc dây đỏ, một tờ bản đồ gấp thò ra và cuộn bản đồ cổ nằm chéo phía trên. */
 export function HoSoApush() {
   return (
     <svg viewBox="0 0 270 96" aria-hidden>
-      <ellipse className="vp-bong" cx="132" cy="80" rx="122" ry="10" />
-      <path className="vp-ho-so-2" d="M52 82 L232 60 L232 66 L52 88 Z" />
-      <path className="vp-giay" d="M16 37 L190 17 L200 24 L26 44 Z" />
+      <ellipse className="vp-bong" cx="134" cy="82" rx="128" ry="12" />
+      <path className="vp-ho-so-2" d="M52 82 L232 60 L232 65 L52 87 Z" />
+      <path className="vp-ban-do" d="M18 38 L120 26 L128 33 L26 45 Z" />
+      <path className="vp-ban-do-net" d="M30 40 C46 35 58 39 72 34 C84 30 96 33 112 29" />
+      <path className="vp-giay" d="M120 27 L190 19 L198 26 L128 34 Z" />
       <path className="vp-ho-so" d="M10 40 L190 22 L232 60 L52 82 Z" />
+      <path className="vp-ho-so-net" d="M24 43 L188 26.5" />
       <path className="vp-ho-so-2" d="M118 30 L156 26 L160 21 L124 24.5 Z" />
       <path className="vp-day-do" d="M128 74 L106 35" />
-      <circle className="vp-day-do-nut" cx="120" cy="60" r="3.2" />
+      <circle className="vp-day-do-nut" cx="120" cy="60" r="3" />
       <g transform="rotate(-9 180 58)">
         <rect className="vp-ban-do" x="118" y="48" width="138" height="17" rx="8.5" />
         <path className="vp-ban-do-net" d="M132 53 L170 53 M178 59 L226 59 M140 61 L160 61" />
-        <rect className="vp-day-do-bang" x="178" y="47.5" width="7" height="18" rx="1.5" />
+        <rect className="vp-day-do-bang" x="178" y="47.5" width="6" height="18" rx="1.5" />
         <ellipse className="vp-ban-do-dau" cx="254" cy="56.5" rx="4.6" ry="8.5" />
         <path className="vp-ban-do-xoan" d="M254 52 C257 53 257 60 254 61 C252 60 252 55 254 55" />
       </g>
@@ -42,39 +43,38 @@ export function HoSoApush() {
   );
 }
 
-/** AP World: quả địa cầu đồng thau trên chân đế, vòng kinh tuyến nghiêng theo trục Trái Đất. */
+/** AP World: quả địa cầu nhỏ, kinh tuyến và chân đế đồng thau, mặt cầu giấy ngà đã ngả màu. */
 export function DiaCau() {
   return (
-    <svg viewBox="0 0 180 290" aria-hidden>
-      <ellipse className="vp-bong" cx="92" cy="279" rx="58" ry="9" />
-      <ellipse className="vp-dong" cx="90" cy="272" rx="44" ry="9" />
-      <path className="vp-dong-2" d="M46 272 L46 266 Q90 254 134 266 L134 272 Z" />
-      <path className="vp-dong" d="M82 262 L84 214 L96 214 L98 262 Z" />
-      <ellipse className="vp-dong-2" cx="90" cy="214" rx="20" ry="5" />
-      <path className="vp-dong" d="M90 212 L90 198" />
-      <g transform="rotate(-23 90 120)">
-        <circle className="vp-bien" cx="90" cy="120" r="66" />
-        <path className="vp-dat" d="M60 72 C74 64 92 70 96 82 C99 92 88 98 90 110 C92 122 80 132 70 126 C60 120 64 106 56 98 C48 90 50 78 60 72 Z" />
-        <path className="vp-dat" d="M104 96 C118 92 132 102 130 116 C128 128 136 138 128 150 C120 162 108 160 104 148 C100 136 108 126 102 116 C98 108 96 100 104 96 Z" />
-        <path className="vp-dat" d="M64 150 C72 146 82 152 80 162 C78 170 70 176 64 170 C58 164 58 154 64 150 Z" />
-        <ellipse className="vp-vi-tuyen" cx="90" cy="120" rx="66" ry="18" />
-        <ellipse className="vp-vi-tuyen" cx="90" cy="92" rx="58" ry="13" />
-        <ellipse className="vp-vi-tuyen" cx="90" cy="150" rx="58" ry="13" />
-        <ellipse className="vp-vi-tuyen" cx="90" cy="120" rx="26" ry="66" />
-        <ellipse className="vp-anh-sang" cx="66" cy="92" rx="22" ry="30" />
-        <path className="vp-vong" d="M90 46 A74 74 0 0 1 90 194" />
-        <circle className="vp-dong-2" cx="90" cy="46" r="3.5" />
-        <circle className="vp-dong-2" cx="90" cy="194" r="3.5" />
+    <svg viewBox="0 0 150 230" aria-hidden>
+      <ellipse className="vp-bong" cx="76" cy="222" rx="54" ry="9" />
+      <ellipse className="vp-dong-2" cx="75" cy="215" rx="34" ry="6.5" />
+      <path className="vp-dong" d="M41 215 L41 210 Q75 201 109 210 L109 215 Z" />
+      <path className="vp-dong-than" d="M70 207 C70 196 66 190 66 184 L84 184 C84 190 80 196 80 207 Z" />
+      <ellipse className="vp-dong-2" cx="75" cy="184" rx="13" ry="3.4" />
+      <path className="vp-dong-net" d="M75 182 L75 170" />
+      <g transform="rotate(-23 75 98)">
+        <circle className="vp-cau" cx="75" cy="98" r="54" />
+        <path className="vp-cau-dat" d="M50 60 C62 53 76 58 79 68 C81 76 72 81 74 90 C76 100 66 108 58 103 C50 98 53 87 47 80 C41 73 42 64 50 60 Z" />
+        <path className="vp-cau-dat" d="M86 78 C98 75 109 83 107 95 C106 105 112 113 106 123 C99 133 89 131 86 121 C83 111 90 103 84 95 C81 88 79 81 86 78 Z" />
+        <path className="vp-cau-dat" d="M54 122 C61 119 69 124 67 132 C66 139 59 143 54 138 C49 133 49 125 54 122 Z" />
+        <ellipse className="vp-cau-luoi" cx="75" cy="98" rx="54" ry="15" />
+        <ellipse className="vp-cau-luoi" cx="75" cy="98" rx="22" ry="54" />
+        <path className="vp-cau-luoi" d="M27 72 C50 80 100 80 123 72 M27 124 C50 116 100 116 123 124" />
+        <path className="vp-anh-sang-net" d="M44 70 C50 58 60 50 72 47" />
+        <path className="vp-vong" d="M75 37 A61 61 0 0 1 75 159" />
+        <circle className="vp-dong-2" cx="75" cy="37" r="3" />
+        <circle className="vp-dong-2" cx="75" cy="159" r="3" />
       </g>
     </svg>
   );
 }
 
-/** AP Biology: bình sứ men lam cắm cành lá ép làm tiêu bản, kính lúp đồng tựa bên cạnh. */
+/** AP Biology: bình gốm men rạn cắm cành lá ép làm tiêu bản, kính lúp đồng tựa bên cạnh. */
 export function BinhTieuBan() {
   return (
     <svg viewBox="0 0 134 180" aria-hidden>
-      <ellipse className="vp-bong" cx="62" cy="173" rx="52" ry="6" />
+      <ellipse className="vp-bong" cx="66" cy="174" rx="60" ry="7" />
       <path className="vp-cong" d="M48 72 C42 50 30 30 16 12" />
       <path className="vp-cong" d="M48 72 C52 48 60 26 74 6" />
       <path className="vp-cong" d="M48 72 C62 56 80 44 100 34" />
@@ -83,10 +83,9 @@ export function BinhTieuBan() {
       ))}
       <path className="vp-gom" d="M42 72 C42 82 40 86 34 94 C20 110 20 140 34 158 C38 164 40 168 40 172 L56 172 C56 168 58 164 62 158 C76 140 76 110 62 94 C56 86 54 82 54 72 Z" />
       <ellipse className="vp-gom-2" cx="48" cy="72" rx="7" ry="2.4" />
-      <path className="vp-men-lam" d="M26 118 C34 110 42 126 50 118 C58 110 66 126 72 118" />
-      <path className="vp-men-lam" d="M30 140 C36 134 42 146 48 140 C54 134 60 146 66 140" />
+      <path className="vp-men-ran" d="M30 112 L38 118 L36 128 L44 134 M50 104 L56 114 L66 116 M58 126 L52 136 L60 146 L68 142 M28 138 L36 144 L34 152 M44 146 L48 156" />
       <path className="vp-men-lam-net" d="M36 98 L60 98 M38 162 L58 162" />
-      <path className="vp-dong" d="M104 156 L124 176" />
+      <path className="vp-dong-can" d="M106 158 L124 176" />
       <circle className="vp-kinh" cx="96" cy="146" r="16" />
       <circle className="vp-vong-kinh" cx="96" cy="146" r="16" />
       <path className="vp-anh-sang-net" d="M88 140 C90 136 94 134 98 134" />
@@ -94,13 +93,17 @@ export function BinhTieuBan() {
   );
 }
 
-/** AP Lang: hộp bút gỗ có viền nhũ, bút máy ngòi vàng nằm trên nắp, dưới là tờ giấy dó. */
+/** AP Lang: tập giấy dó, hộp bút gỗ viền nhũ có bút máy ngòi vàng trên nắp, nghiên mực đá bên cạnh. */
 export function HopButLang() {
   return (
     <svg viewBox="0 0 250 82" aria-hidden>
-      <ellipse className="vp-bong" cx="124" cy="70" rx="116" ry="9" />
+      <ellipse className="vp-bong" cx="126" cy="70" rx="122" ry="11" />
       <path className="vp-giay-do" d="M4 40 L170 24 L212 54 L46 72 Z" />
+      <path className="vp-giay-do" d="M8 37 L172 21.5 L176 24 L12 39.6 Z" />
       <path className="vp-giay-do-soi" d="M24 46 L176 31 M34 54 L188 38 M44 62 L198 46" />
+      <path className="vp-nghien" d="M14 46 L52 42 L60 50 L22 54 Z" />
+      <path className="vp-nghien-2" d="M22 54 L60 50 L60 54 L22 58 Z" />
+      <ellipse className="vp-muc" cx="38" cy="47.5" rx="11" ry="2.6" transform="rotate(-6 38 47.5)" />
       <path className="vp-go-2" d="M60 30 L96 54 L96 64 L60 40 Z" />
       <path className="vp-go-2" d="M96 54 L236 38 L236 48 L96 64 Z" />
       <path className="vp-go" d="M60 30 L200 17 L236 38 L96 54 Z" />
@@ -113,38 +116,48 @@ export function HopButLang() {
   );
 }
 
-/** AP World: bản đồ cổ Á Âu và Ấn Độ Dương trong khung gỗ treo tường, có tuyến buôn đường bộ và đường biển. */
-export function BanDoTuong() {
+/** AP Calculus: bàn tính gảy khung gỗ, mười cọc tre, mỗi cọc hai hạt trên và năm hạt dưới xà ngang.
+ *  Đặt nằm nghiêng theo mặt bàn; hai hạt có class vp-hat-truot trượt nhẹ khi rê chuột. */
+export function BanTinhGay() {
+  const coc = Array.from({ length: 10 }, (_, i) => i);
+  // khung là hình bình hành: góc trên trái (20,14), trên phải (226,4), dưới trái (34,70), dưới phải (240,60)
+  const X = (t: number, s: number) => 20 + 206 * t + 14 * s;
+  const Y = (t: number, s: number) => 14 - 10 * t + 56 * s;
+  const XA = 0.3; // vị trí xà ngang theo chiều sâu
   return (
-    <svg viewBox="0 0 330 270" aria-hidden>
-      <path className="vp-day-treo" d="M40 6 L165 -34 L290 6" />
-      <circle className="vp-dong-2" cx="165" cy="-34" r="4" />
-      <rect className="vp-bong" x="8" y="10" width="330" height="270" rx="5" />
-      <rect className="vp-go" x="0" y="0" width="330" height="270" rx="5" />
-      <rect className="vp-go-2" x="11" y="11" width="308" height="248" rx="2" />
-      <rect className="vp-ban-do" x="17" y="17" width="296" height="236" />
-      <path className="vp-luoi-bd" d="M17 76h296M17 136h296M17 196h296M91 17v236M165 17v236M239 17v236" />
-      <path className="vp-luc-dia" d="M40 42C70 30 112 34 132 46C122 60 102 62 94 74C82 70 64 77 52 70C43 62 37 52 40 42Z" />
-      <path className="vp-luc-dia" d="M58 92C80 85 104 88 117 100C127 112 136 122 129 142C121 170 108 197 92 216C83 206 80 181 70 160C60 140 49 116 58 92Z" />
-      <path className="vp-luc-dia" d="M134 44C182 30 252 30 300 46L302 120C287 125 272 118 264 132C254 147 251 162 240 157C232 141 226 129 213 127C205 143 197 161 187 177C179 161 173 141 169 125C160 121 150 119 142 108C136 96 130 80 127 70C129 60 131 50 134 44Z" />
-      <ellipse className="vp-luc-dia" cx="250" cy="186" rx="14" ry="6" transform="rotate(-18 250 186)" />
-      <ellipse className="vp-luc-dia" cx="276" cy="198" rx="11" ry="5" transform="rotate(12 276 198)" />
-      <ellipse className="vp-luc-dia" cx="228" cy="200" rx="9" ry="4" />
-      <ellipse className="vp-luc-dia" cx="196" cy="186" rx="5" ry="7" />
-      <path className="vp-tuyen-bien" d="M108 96C124 128 150 152 186 184C211 193 238 188 262 162C273 147 283 133 294 121" />
-      <path className="vp-tuyen-bo" d="M96 66C140 74 190 70 240 75C264 77 282 81 298 80" />
-      <circle className="vp-cang" cx="108" cy="96" r="3" />
-      <circle className="vp-cang" cx="186" cy="184" r="3" />
-      <circle className="vp-cang" cx="262" cy="162" r="3" />
-      <circle className="vp-cang" cx="294" cy="121" r="3" />
-      <g transform="translate(150 222)">
-        <circle className="vp-la-ban" r="15" />
-        <path className="vp-sao" d="M0 -18L4 -4L18 0L4 4L0 18L-4 4L-18 0L-4 -4Z" />
-        <path className="vp-sao-bac" d="M0 -18L4 -4L-4 -4Z" />
-      </g>
-      <rect className="vp-ho-so" x="118" y="24" width="94" height="17" rx="2" />
-      <path className="vp-ban-do-net" d="M128 32.5h74" />
-      <rect className="vp-anh-sang" x="17" y="17" width="296" height="40" opacity="0.35" />
+    <svg viewBox="0 0 260 84" aria-hidden>
+      <ellipse className="vp-bong" cx="132" cy="72" rx="124" ry="11" />
+      <path className="vp-go-2" d={`M${X(0, 1)} ${Y(0, 1)} L${X(1, 1)} ${Y(1, 1)} L${X(1, 1)} ${Y(1, 1) + 6} L${X(0, 1)} ${Y(0, 1) + 6} Z`} />
+      <path className="vp-khung-trong" d={`M${X(0, 0)} ${Y(0, 0)} L${X(1, 0)} ${Y(1, 0)} L${X(1, 1)} ${Y(1, 1)} L${X(0, 1)} ${Y(0, 1)} Z`} />
+      {coc.map((i) => {
+        const t = (i + 0.5) / 10;
+        return <path key={i} className="vp-coc" d={`M${X(t, 0)} ${Y(t, 0)} L${X(t, 1)} ${Y(t, 1)}`} />;
+      })}
+      {coc.map((i) => {
+        const t = (i + 0.5) / 10;
+        const hat: number[] = [0.07, 0.17, 0.58, 0.68, 0.78, 0.88, 0.97].map((s, j) => (i % 3 === 1 && j === 2 ? 0.4 : i % 4 === 2 && j === 1 ? 0.25 : s));
+        return hat.map((s, j) => {
+          const truot = (i === 3 && j === 1) || (i === 6 && j === 2) || (i === 8 && j === 2);
+          return (
+            <ellipse
+              key={`${i}-${j}`}
+              className={`${j < 2 ? "vp-hat-tren" : "vp-hat"}${truot ? " vp-hat-truot" : ""}`}
+              data-chieu={truot ? (j < 2 ? "xuong" : "len") : undefined}
+              cx={X(t, s)}
+              cy={Y(t, s)}
+              rx="7.4"
+              ry="3.4"
+              transform={`rotate(-3 ${X(t, s)} ${Y(t, s)})`}
+            />
+          );
+        });
+      })}
+      <path className="vp-xa" d={`M${X(0, XA)} ${Y(0, XA)} L${X(1, XA)} ${Y(1, XA)}`} />
+      <path className="vp-go" d={`M${X(0, 0) - 4} ${Y(0, 0) - 2} L${X(1, 0) + 4} ${Y(1, 0) - 2} L${X(1, 0) + 4} ${Y(1, 0) + 3} L${X(0, 0) - 4} ${Y(0, 0) + 3} Z`} />
+      <path className="vp-go" d={`M${X(0, 1) - 4} ${Y(0, 1) - 3} L${X(1, 1) + 4} ${Y(1, 1) - 3} L${X(1, 1) + 4} ${Y(1, 1) + 3} L${X(0, 1) - 4} ${Y(0, 1) + 3} Z`} />
+      <path className="vp-go" d={`M${X(0, 0) - 4} ${Y(0, 0) - 2} L${X(0, 1) - 4} ${Y(0, 1) - 3} L${X(0, 1) + 1} ${Y(0, 1) - 3} L${X(0, 0) + 1} ${Y(0, 0) - 2} Z`} />
+      <path className="vp-go" d={`M${X(1, 0) - 1} ${Y(1, 0) - 2} L${X(1, 1) - 1} ${Y(1, 1) - 3} L${X(1, 1) + 4} ${Y(1, 1) - 3} L${X(1, 0) + 4} ${Y(1, 0) - 2} Z`} />
+      <path className="vp-nhu-net" d={`M${X(0, 0)} ${Y(0, 0) + 0.5} L${X(1, 0)} ${Y(1, 0) + 0.5}`} />
     </svg>
   );
 }
