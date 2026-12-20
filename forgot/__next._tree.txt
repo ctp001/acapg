@@ -1,8 +1,8 @@
-:HL["/acapg/_next/static/chunks/1c7emogxp6d53.css","style"]
+:HL["/acapg/_next/static/chunks/2ugety6w98wlt.css","style"]
 :HC["/",""]
-:HL["/acapg/_next/static/chunks/3nr72vp5pk7kp.css","style"]
+:HL["/acapg/_next/static/chunks/1sbffi_cdn9lx.css","style"]
 :HL["/acapg/_next/static/chunks/3w06ebpfdcvcn.css","style"]
 :HL["/acapg/_next/static/chunks/3ttf1lqgw5bqo.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"forgot","h":96,"c":"$Q2"}]]
-0:{"b":"z8SNVtuClob48Dz1Cl1HD","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"HAtKLkxHXngAqu3dLFnAJ","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
