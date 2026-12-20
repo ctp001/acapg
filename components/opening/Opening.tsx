@@ -10,7 +10,7 @@ import { NOM, NOM_NA_TONG_FILE, SEAL } from "@/lib/nom";
 import { AuthCard } from "@/components/shell/AuthCard";
 import { LOGIN_SUBTITLE, LOGIN_TITLE, LoginFooter, LoginForm, authErrorFromUrl } from "@/components/shell/LoginForm";
 import { t, useLang } from "@/lib/i18n";
-import { STUDY_ROOM } from "./studyRoomRegistry";
+import { STUDY_ROOM, type VatPhamPhong } from "./studyRoomRegistry";
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const IMG = (n: string) => `${BASE}/thu-phong/${n}.webp`;
@@ -25,10 +25,13 @@ const SCENE: Layer[] = [
   { n: "midR", x: 1883, y: 20, w: 917, h: 587, d: 0.72, sway: { o: "100% 12%", a: 1.0, f: 0.8, p: 1.7 } },
   // câu đối treo trên tường (cùng độ sâu với tường) nhưng vẽ đè lên cành mai để chữ không bị che
   { n: "doi", x: 0, y: 0, w: 3200, h: 1440, d: 0.6 },
-  { n: "table", x: 823, y: 915, w: 1354, h: 521, d: 0.86 },
-  { n: "paperC", x: 2380, y: 489, w: 366, h: 271, d: 0.92, flutter: 0.9 },
-  { n: "paperB", x: 934, y: 826, w: 526, h: 394, d: 0.95, flutter: 0.6 },
-  { n: "paperA", x: 2132, y: 640, w: 651, h: 569, d: 1.05, flutter: 1.0 },
+  // khung bản đồ treo tường bên phải đôi câu đối: lối vào AP World
+  { n: "map", x: 2392, y: 590, w: 290, h: 237, d: 0.6 },
+  // án thư phóng to 1,3 lần quanh mép dưới để vật trên bàn đủ lớn và đủ sáng
+  { n: "table", x: 620, y: 760, w: 1760, h: 677, d: 0.86 },
+  // tờ văn thư bay bên trái: lối vào SAT Prep, vật chủ đạo của thư phòng
+  { n: "paperB", x: 720, y: 450, w: 660, h: 494, d: 0.95, flutter: 0.6 },
+  { n: "paperA", x: 2480, y: 900, w: 540, h: 472, d: 1.05, flutter: 1.0 },
 ];
 /* Cành mai tiền cảnh, neo theo mép màn hình (mờ vì gần mắt). */
 const FG = [
@@ -87,14 +90,14 @@ function DenDau() {
  * Các vật phẩm trên án thư, đọc từ studyRoomRegistry. Rê chuột: vật nhô lên, viền vàng, hiện nhãn.
  * Bấm: máy quay zoom vào vật rồi mở phòng học; chưa đăng nhập thì mở thẻ đăng nhập ngay trên cảnh.
  */
-function VatPhamBan({ moPhong }: { moPhong: (e: MouseEvent<HTMLAnchorElement>, href: string) => void }) {
+function VatPhamBan({ cho, moPhong }: { cho: VatPhamPhong["cho"]; moPhong: (e: MouseEvent<HTMLAnchorElement>, href: string) => void }) {
   return (
     <>
-      {STUDY_ROOM.map(({ id, ten, phu, moTa, href, viTri, nhan, Hinh }) => (
-        <Link key={id} href={href} prefetch={false} className="tp-vp" data-nhan={nhan} aria-label={`${ten}, ${phu}. ${moTa}`}
+      {STUDY_ROOM.filter((v) => v.cho === cho).map(({ id, ten, phu, moTa, href, viTri, nhan, Hinh }) => (
+        <Link key={id} href={href} prefetch={false} className="tp-vp" data-cho={cho} data-nhan={nhan} aria-label={`${ten}, ${phu}. ${moTa}`}
           style={{ left: `${viTri.left}%`, top: `${viTri.top}%`, width: `${viTri.width}%`, height: `${viTri.height}%` }}
           onClick={(e) => moPhong(e, href)}>
-          <span className="tp-vp-hinh"><Hinh /></span>
+          {Hinh && <span className="tp-vp-hinh"><Hinh /></span>}
           <span className="tp-vp-nhan" aria-hidden><b>{ten}</b><small>{phu}</small></span>
         </Link>
       ))}
@@ -229,7 +232,9 @@ export function Opening({ panel }: { panel?: ReactNode }) {
       gust *= Math.exp(-dt * 0.8);
       const wind = reduced ? 0 : 0.55 + 0.22 * Math.sin(t * 0.43) + 0.14 * Math.sin(t * 1.27 + 1) + 0.09 * Math.sin(t * 2.9) + gust;
 
-      const sx0 = vw / 2 - (SW / 2) * k, sy0 = vh / 2 - (SH / 2) * k - camY * 0.4;
+      // khung dọc: mặt án thư (y ≈ 1000 trên cảnh) nằm ở 64% chiều cao màn, nền không lộ mép
+      const sy = Math.min(0, Math.max(vh - SH * k, vh * 0.64 - 1000 * k));
+      const sx0 = vw / 2 - (SW / 2) * k, sy0 = sy - camY * 0.4;
       scene.style.transform = `translate3d(${sx0}px,${sy0}px,0)`;
       for (const el of layers) {
         const d = Number(el.dataset.d);
@@ -247,7 +252,7 @@ export function Opening({ panel }: { panel?: ReactNode }) {
         const a = Number(el.dataset.a);
         el.style.transform = `translate3d(${-cam * FG_DRIFT * k}px,${camY * 0.9}px,0) rotate(${a * wind * (0.55 * Math.sin(t * Number(el.dataset.f) + Number(el.dataset.p)) + 0.45)}deg)`;
       }
-      if (den) den.style.transform = `translate3d(${sx0 + (1556 - cam * 0.86) * k}px,${sy0 + 1036 * k + camY * 0.36}px,0) translate(-50%,-50%) scale(${k / 0.66})`;
+      if (den) den.style.transform = `translate3d(${sx0 + (1572 - cam * 0.86) * k}px,${sy0 + 917 * k + camY * 0.36}px,0) translate(-50%,-50%) scale(${(k * 1.3) / 0.66})`;
       title.style.transform = panelOn.current ? "none" : `translate3d(${-cam * 0.55 * k}px,${camY * -0.2}px,0)`;
 
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -321,7 +326,7 @@ export function Opening({ panel }: { panel?: ReactNode }) {
   const pct = (v: number, of: number) => `${(v / of) * 100}%`;
 
   return (
-    <div ref={rootRef} className="tp" data-the={shown ? "" : undefined} data-gio={gio} lang={lang}>
+    <div ref={rootRef} className="tp" data-the={shown ? "" : undefined} data-hub={signedIn ? "" : undefined} data-gio={gio} lang={lang}>
       <style>{fontFace}</style>
 
       <div className="tp-canh" ref={sceneRef}>
@@ -336,8 +341,10 @@ export function Opening({ panel }: { panel?: ReactNode }) {
             className={`tp-lop tp-lop--${l.n}`}
             style={{ left: pct(l.x, SW), top: pct(l.y, SH), width: pct(l.w, SW), height: pct(l.h, SH), transformOrigin: l.sway?.o ?? "50% 50%" }}
           >
-            {l.n !== "doi" && <img src={IMG(l.n)} alt="" draggable={false} />}
-            {l.n === "table" && <><DenDau /><VatPhamBan moPhong={moPhong} /></>}
+            {l.n !== "doi" && l.n !== "map" && <img src={IMG(l.n)} alt="" draggable={false} />}
+            {l.n === "table" && <><i className="tp-ban-sang" aria-hidden /><DenDau /><VatPhamBan cho="ban" moPhong={moPhong} /></>}
+            {l.n === "paperB" && <VatPhamBan cho="giay" moPhong={moPhong} />}
+            {l.n === "map" && <VatPhamBan cho="tuong" moPhong={moPhong} />}
             {l.n === "bg" && (
               <>
                 <i className="tp-nang" />

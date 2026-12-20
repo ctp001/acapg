@@ -112,3 +112,39 @@ export function HopButLang() {
     </svg>
   );
 }
+
+/** AP World: bản đồ cổ Á Âu và Ấn Độ Dương trong khung gỗ treo tường, có tuyến buôn đường bộ và đường biển. */
+export function BanDoTuong() {
+  return (
+    <svg viewBox="0 0 330 270" aria-hidden>
+      <path className="vp-day-treo" d="M40 6 L165 -34 L290 6" />
+      <circle className="vp-dong-2" cx="165" cy="-34" r="4" />
+      <rect className="vp-bong" x="8" y="10" width="330" height="270" rx="5" />
+      <rect className="vp-go" x="0" y="0" width="330" height="270" rx="5" />
+      <rect className="vp-go-2" x="11" y="11" width="308" height="248" rx="2" />
+      <rect className="vp-ban-do" x="17" y="17" width="296" height="236" />
+      <path className="vp-luoi-bd" d="M17 76h296M17 136h296M17 196h296M91 17v236M165 17v236M239 17v236" />
+      <path className="vp-luc-dia" d="M40 42C70 30 112 34 132 46C122 60 102 62 94 74C82 70 64 77 52 70C43 62 37 52 40 42Z" />
+      <path className="vp-luc-dia" d="M58 92C80 85 104 88 117 100C127 112 136 122 129 142C121 170 108 197 92 216C83 206 80 181 70 160C60 140 49 116 58 92Z" />
+      <path className="vp-luc-dia" d="M134 44C182 30 252 30 300 46L302 120C287 125 272 118 264 132C254 147 251 162 240 157C232 141 226 129 213 127C205 143 197 161 187 177C179 161 173 141 169 125C160 121 150 119 142 108C136 96 130 80 127 70C129 60 131 50 134 44Z" />
+      <ellipse className="vp-luc-dia" cx="250" cy="186" rx="14" ry="6" transform="rotate(-18 250 186)" />
+      <ellipse className="vp-luc-dia" cx="276" cy="198" rx="11" ry="5" transform="rotate(12 276 198)" />
+      <ellipse className="vp-luc-dia" cx="228" cy="200" rx="9" ry="4" />
+      <ellipse className="vp-luc-dia" cx="196" cy="186" rx="5" ry="7" />
+      <path className="vp-tuyen-bien" d="M108 96C124 128 150 152 186 184C211 193 238 188 262 162C273 147 283 133 294 121" />
+      <path className="vp-tuyen-bo" d="M96 66C140 74 190 70 240 75C264 77 282 81 298 80" />
+      <circle className="vp-cang" cx="108" cy="96" r="3" />
+      <circle className="vp-cang" cx="186" cy="184" r="3" />
+      <circle className="vp-cang" cx="262" cy="162" r="3" />
+      <circle className="vp-cang" cx="294" cy="121" r="3" />
+      <g transform="translate(150 222)">
+        <circle className="vp-la-ban" r="15" />
+        <path className="vp-sao" d="M0 -18L4 -4L18 0L4 4L0 18L-4 4L-18 0L-4 -4Z" />
+        <path className="vp-sao-bac" d="M0 -18L4 -4L-4 -4Z" />
+      </g>
+      <rect className="vp-ho-so" x="118" y="24" width="94" height="17" rx="2" />
+      <path className="vp-ban-do-net" d="M128 32.5h74" />
+      <rect className="vp-anh-sang" x="17" y="17" width="296" height="40" opacity="0.35" />
+    </svg>
+  );
+}

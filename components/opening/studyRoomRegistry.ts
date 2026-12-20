@@ -1,13 +1,14 @@
 import type { ComponentType } from "react";
-import { BinhTieuBan, DiaCau, HoSoApush, HopButLang, SachSat } from "./VatPham";
+import { BanDoTuong, BinhTieuBan, HoSoApush, HopButLang } from "./VatPham";
 
 /**
  * Sổ đăng ký vật phẩm của Thư phòng chính. Mỗi vật là một lối vào một phòng học.
  * Thêm môn mới: vẽ vật trong VatPham.tsx, rồi thêm một dòng ở đây; cảnh thư phòng tự đặt vật,
  * gắn nhãn, phát sáng khi rê chuột và zoom vào vật khi bấm.
  *
- * Toạ độ tính theo phần trăm lớp án thư (table.webp, 1354 x 521): left/top là góc trên trái
- * của khung vật, width/height là kích thước khung; vật có thể nhô ra ngoài mép lớp.
+ * Mỗi vật nằm trên một lớp của cảnh (`cho`): "ban" là án thư (table.webp), "giay" là tờ văn thư
+ * bay bên trái (paperB.webp), "tuong" là khung bản đồ treo tường. Toạ độ tính theo phần trăm lớp đó:
+ * left/top là góc trên trái của khung vật, width/height là kích thước khung.
  */
 export type VatPhamPhong = {
   id: string;
@@ -19,15 +20,18 @@ export type VatPhamPhong = {
   moTa: string;
   href: string;
   viTri: { left: number; top: number; width: number; height: number };
+  /** Lớp cảnh chứa vật. */
+  cho: "ban" | "giay" | "tuong";
   /** Nhãn hiện phía trên hay phía dưới vật. */
   nhan: "tren" | "duoi";
-  Hinh: ComponentType;
+  /** Hình vẽ của vật; bỏ trống khi chính lớp ảnh là vật (tờ văn thư). */
+  Hinh?: ComponentType;
 };
 
 export const STUDY_ROOM: VatPhamPhong[] = [
-  { id: "sat", ten: "SAT Prep", phu: "Luyện thi Digital SAT", moTa: "Chồng sách bìa xanh navy", href: "/home/", viTri: { left: 72.8, top: -9.5, width: 10.5, height: 13 }, nhan: "duoi", Hinh: SachSat },
-  { id: "apush", ten: "APUSH", phu: "Lịch sử Hoa Kỳ", moTa: "Tập hồ sơ và cuộn bản đồ cổ", href: "/apush/", viTri: { left: 43, top: 43, width: 17, height: 16 }, nhan: "duoi", Hinh: HoSoApush },
-  { id: "ap-world", ten: "AP World History", phu: "Lịch sử thế giới hiện đại", moTa: "Quả địa cầu đồng thau", href: "/ap-world/", viTri: { left: 82.6, top: -2, width: 12.5, height: 52 }, nhan: "tren", Hinh: DiaCau },
-  { id: "ap-bio", ten: "AP Biology", phu: "Sinh học", moTa: "Bình sứ cắm cành lá tiêu bản và kính lúp", href: "/ap-bio/", viTri: { left: 55.4, top: 3, width: 10.5, height: 37 }, nhan: "duoi", Hinh: BinhTieuBan },
-  { id: "ap-lang", ten: "AP Lang", phu: "Tu từ và Luận văn", moTa: "Hộp bút máy ngòi vàng trên giấy dó", href: "/ap-lang/", viTri: { left: 64, top: 46, width: 16, height: 14 }, nhan: "duoi", Hinh: HopButLang },
+  { id: "sat", ten: "SAT Prep", phu: "Luyện thi Digital SAT", moTa: "Tờ văn thư bay giữa thư phòng", href: "/home/", cho: "giay", viTri: { left: 10, top: 12, width: 80, height: 72 }, nhan: "duoi" },
+  { id: "ap-world", ten: "AP World History", phu: "Lịch sử thế giới hiện đại", moTa: "Bản đồ cổ Á Âu và Ấn Độ Dương treo tường", href: "/ap-world/", cho: "tuong", viTri: { left: 0, top: 0, width: 100, height: 100 }, nhan: "duoi", Hinh: BanDoTuong },
+  { id: "apush", ten: "APUSH", phu: "Lịch sử Hoa Kỳ", moTa: "Tập hồ sơ và cuộn bản đồ cổ", href: "/apush/", cho: "ban", viTri: { left: 23, top: 37, width: 21, height: 19 }, nhan: "tren", Hinh: HoSoApush },
+  { id: "ap-bio", ten: "AP Biology", phu: "Sinh học", moTa: "Bình sứ cắm cành lá tiêu bản và kính lúp", href: "/ap-bio/", cho: "ban", viTri: { left: 57.5, top: 4, width: 11.5, height: 42 }, nhan: "duoi", Hinh: BinhTieuBan },
+  { id: "ap-lang", ten: "AP Lang", phu: "Tu từ và Luận văn", moTa: "Hộp bút máy ngòi vàng trên giấy dó", href: "/ap-lang/", cho: "ban", viTri: { left: 68, top: 39, width: 19, height: 16 }, nhan: "tren", Hinh: HopButLang },
 ];
