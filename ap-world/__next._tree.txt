@@ -1,0 +1,8 @@
+:HL["/acapg/_next/static/chunks/1c7emogxp6d53.css","style"]
+:HL["/acapg/_next/static/chunks/3_66x6e78p0pt.css","style"]
+:HL["/acapg/_next/static/chunks/1a1p-bcq4vntr.css","style"]
+:HL["/acapg/_next/static/chunks/3ttf1lqgw5bqo.css","style"]
+:HC["/",""]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":"ap-world","h":96,"c":"$Q2"}]]
+0:{"b":"RK9GqCLmNUPVykwlLzGee","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
