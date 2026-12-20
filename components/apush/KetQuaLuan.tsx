@@ -7,11 +7,11 @@ import type { CauDanhDau, KetQuaCham } from "@/lib/apush/types";
 
 const LOAI: Record<CauDanhDau["loai"], string> = {
   thesis: "Thesis", context: "Contextualization", evidence: "Evidence", sourcing: "Sourcing",
-  reasoning: "Reasoning", complexity: "Complexity", weak: "Needs work",
+  reasoning: "Reasoning", complexity: "Complexity", narration: "Narration only", weak: "Needs work",
 };
 const MAU: Record<CauDanhDau["loai"], string> = {
   thesis: "var(--ap-to-thesis)", context: "var(--ap-to-context)", evidence: "var(--ap-to-evidence)", sourcing: "var(--ap-to-sourcing)",
-  reasoning: "var(--ap-to-reasoning)", complexity: "var(--ap-to-reasoning)", weak: "var(--ap-son-nhat)",
+  reasoning: "var(--ap-to-reasoning)", complexity: "var(--ap-to-reasoning)", narration: "var(--ap-giay-2)", weak: "var(--ap-son-nhat)",
 };
 
 /** Chia bài viết thành các đoạn thường và các câu đã được máy chấm đánh dấu. */

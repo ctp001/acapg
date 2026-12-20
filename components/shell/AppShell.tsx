@@ -145,6 +145,10 @@ function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
           <PenLine size={20} strokeWidth={1.7} />
           {t("AP Lang, Rhetoric and Essays")}
         </Link>
+        <Link href="/ap-world/" onClick={onNavigate} className="tpa-ke-nut mt-1 flex h-11 items-center gap-3 px-3 text-[16px] font-semibold text-ink">
+          <Globe size={20} strokeWidth={1.7} />
+          {t("AP World History")}
+        </Link>
       </nav>
       <div className="tpa-chan-ke space-y-0.5 px-3 pt-4 pb-3">
         <div className="px-3 pb-2"><LanguageSwitch /></div>

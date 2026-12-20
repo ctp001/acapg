@@ -89,7 +89,7 @@ export type DiemTieuChi = {
 
 export type CauDanhDau = {
   cau: string;
-  loai: "thesis" | "context" | "evidence" | "sourcing" | "reasoning" | "complexity" | "weak";
+  loai: "thesis" | "context" | "evidence" | "sourcing" | "reasoning" | "complexity" | "narration" | "weak";
   ghiChu: string;
   vietLai?: string;
 };

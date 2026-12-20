@@ -317,6 +317,7 @@
 .ap-bai-to mark[data-loai="evidence"] { background: var(--ap-to-evidence); box-shadow: inset 0 -2px 0 var(--ap-xanh); }
 .ap-bai-to mark[data-loai="sourcing"] { background: var(--ap-to-sourcing); box-shadow: inset 0 -2px 0 var(--ap-dong); }
 .ap-bai-to mark[data-loai="reasoning"], .ap-bai-to mark[data-loai="complexity"] { background: var(--ap-to-reasoning); box-shadow: inset 0 -2px 0 var(--ap-lam); }
+.ap-bai-to mark[data-loai="narration"] { background: var(--ap-giay-2); box-shadow: inset 0 -2px 0 var(--ap-muc-3); }
 .ap-bai-to mark[data-loai="weak"] { background: var(--ap-son-nhat); box-shadow: inset 0 -2px 0 var(--ap-son); }
 .ap-bai-to mark[aria-pressed="true"] { outline: 2px solid var(--ap-muc); }
 .ap-chu-giai { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 13.5px; color: var(--ap-muc-2); }

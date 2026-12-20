@@ -1,4 +1,4 @@
-// Xuất đề, tài liệu và hướng dẫn chấm của APUSH, AP Biology và AP Lang ra public/cham/de.json.
+// Xuất đề, tài liệu và hướng dẫn chấm của APUSH, AP Biology, AP Lang và AP World History ra public/cham/de.json.
 // Hàm cham-luan trên Supabase đọc tệp này từ trang đã đăng (ctp001.github.io/acapg/cham/de.json),
 // nên thêm đề mới chỉ cần chạy lại script rồi đẩy web lên, không phải triển khai lại hàm.
 // Chạy: node --experimental-strip-types scripts/cham/xuat-de.mjs
@@ -15,6 +15,8 @@ import { RUBRIC_DBQ, RUBRIC_LEQ } from "../../lib/apush/rubric.ts";
 import { FRQ, KICH_THICH_FRQ } from "../../lib/apbio/frq.ts";
 import { LUAN as LUAN_LANG } from "../../lib/aplang/luan.ts";
 import { rubricLang } from "../../lib/aplang/rubric.ts";
+import { SAQ as SAQ_W, DE_VIET as VIET_W } from "../../lib/apworld/luan.ts";
+import { KICH_THICH as KT_W } from "../../lib/apworld/kich-thich.ts";
 
 const nguon = Object.fromEntries(NGUON.map((n) => [n.id, n]));
 const de = {};
@@ -75,6 +77,33 @@ for (const d of LUAN_LANG) {
     noiDung: `${d.de.join("\n\n")}${vb ? `\n\n${vb}` : ""}${nguonTxt ? `\n\nSources:\n${nguonTxt}` : ""}`,
     rubric: rubricLang(d.loai),
     loaiCau: ["thesis", "summary", "commentary", "evidence", "sophistication", "weak"],
+  };
+}
+
+const ktW = Object.fromEntries(KT_W.map((k) => [k.id, k]));
+const vanW = (k) => `${k.tacGia}, ${k.tieuDe}, ${k.nam}. ${k.hoanCanh}\n"${k.trich}"`;
+for (const d of VIET_W) {
+  const tl = (d.taiLieu ?? []).map((id, i) => `Document ${i + 1}: ${vanW(ktW[id])}`).join("\n\n");
+  de[d.id] = {
+    mon: "apworld", loai: d.loai, tuToiThieu: 80,
+    heThong: APUSH_HE_THONG(d.loai).replace("AP U.S. History reader", "AP World History: Modern reader") + "\nThis is a world history essay: reward arguments that connect developments across regions. Mark sentences that only narrate events without analysis as \"narration\" and give vietLai for them.",
+    noiDung: `Prompt (${d.khoang}): ${d.de}${tl ? `\n\nDocuments:\n${tl}` : ""}`,
+    rubric: d.loai === "DBQ" ? RUBRIC_DBQ : RUBRIC_LEQ,
+    loaiCau: ["thesis", "context", "evidence", "sourcing", "reasoning", "complexity", "narration", "weak"],
+  };
+}
+for (const q of SAQ_W) {
+  const kt = q.kichThich ? ktW[q.kichThich] : null;
+  de[q.id] = {
+    mon: "apworld", loai: "SAQ", tuToiThieu: 15,
+    heThong: [
+      "You are an experienced AP World History: Modern reader scoring a short-answer question (three parts, one point each), as at the AP Reading. Award a point only when the part fully does what its task verb asks with accurate, specific historical evidence from the right period; a response that merely restates the prompt earns nothing.",
+      "Identify = name a correct answer; Describe = give relevant characteristics; Explain = say how or why, with specific evidence. The response is labeled (a), (b), (c); score each part only from what is written in it.",
+      "Mark sentences that earn a point (\"dat\"), that name the right idea but leave out the explanation the verb requires (\"thieu\"), that are historically wrong or from the wrong period (\"sai\"), and that are too vague to score (\"mo-ho\"). Give vietLai for every sentence that is not \"dat\".",
+    ].join("\n"),
+    noiDung: `${q.tieuDe}${kt ? `\n\nSource: ${vanW(kt)}` : ""}\n\nParts:\n${q.phan.map((p) => `(${p.ma}) ${p.hoi}`).join("\n")}`,
+    rubric: q.phan.map((p) => ({ ma: p.ma, ten: `Part (${p.ma})`, toiDa: 1, muc: [{ diem: "1", yeuCau: p.huongDan.replace(/^1 point: /, "") }] })),
+    loaiCau: ["dat", "thieu", "sai", "mo-ho"],
   };
 }
 
