@@ -8,7 +8,7 @@ import { t } from "@/lib/i18n";
 
 function LoginInner() {
   const params = useSearchParams();
-  const next = params.get("next") || "/home/";
+  const next = params.get("next") || "/";
   return (
     <AuthLayout title={t(LOGIN_TITLE)} subtitle={t(LOGIN_SUBTITLE)} footer={<LoginFooter />}>
       <LoginForm next={next} />

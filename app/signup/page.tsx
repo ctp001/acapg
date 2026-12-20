@@ -17,7 +17,7 @@ export default function SignupPage() {
   const [error, setError] = useState<string | null>(null);
   const [sent, setSent] = useState(false);
 
-  const { justIn, formRef, stamped } = useVaoThuPhong("/home/");
+  const { justIn, formRef, stamped } = useVaoThuPhong("/");
 
   if (sent) {
     return (

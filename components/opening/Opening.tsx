@@ -2,13 +2,15 @@
 
 import "./opening.css";
 import Link from "next/link";
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useRouter } from "next/navigation";
+import { useEffect, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from "react";
 import { useAuth } from "@/lib/data/auth";
 import { BRAND } from "@/lib/brand";
 import { NOM, NOM_NA_TONG_FILE, SEAL } from "@/lib/nom";
 import { AuthCard } from "@/components/shell/AuthCard";
 import { LOGIN_SUBTITLE, LOGIN_TITLE, LoginFooter, LoginForm, authErrorFromUrl } from "@/components/shell/LoginForm";
 import { t, useLang } from "@/lib/i18n";
+import { STUDY_ROOM } from "./studyRoomRegistry";
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const IMG = (n: string) => `${BASE}/thu-phong/${n}.webp`;
@@ -81,52 +83,22 @@ function DenDau() {
   );
 }
 
-/** Ngăn tủ hồ sơ trên bàn: thẻ giấy buộc ở núm ngăn dưới cùng dẫn vào phòng lưu trữ APUSH. */
-function NganApush() {
+/**
+ * Các vật phẩm trên án thư, đọc từ studyRoomRegistry. Rê chuột: vật nhô lên, viền vàng, hiện nhãn.
+ * Bấm: máy quay zoom vào vật rồi mở phòng học; chưa đăng nhập thì mở thẻ đăng nhập ngay trên cảnh.
+ */
+function VatPhamBan({ moPhong }: { moPhong: (e: MouseEvent<HTMLAnchorElement>, href: string) => void }) {
   return (
-    <Link href="/apush/" className="tp-ngan" aria-label="APUSH, Lịch sử Hoa Kỳ">
-      <i className="tp-ngan-mat" aria-hidden />
-      <span className="tp-ngan-the" aria-hidden>
-        <b>APUSH</b>
-        <small>Lịch sử Hoa Kỳ</small>
-      </span>
-    </Link>
-  );
-}
-
-/** Ngăn giữa của tủ trên bàn là ngăn mẫu vật: thẻ giấy buộc bên hông tủ dẫn vào phòng tiêu bản AP Biology. */
-function SachBio() {
-  return (
-    <Link href="/ap-bio/" className="tp-ngan tp-ngan--sach" aria-label="AP Biology, Sinh học">
-      <i className="tp-ngan-mat" aria-hidden />
-      <span className="tp-ngan-the" aria-hidden>
-        <b>AP Biology</b>
-        <small>Sinh học</small>
-      </span>
-    </Link>
-  );
-}
-
-/** Cuốn sổ bìa da và cây bút máy nằm trên mặt bàn, bên phải tủ: ruy băng đánh dấu thả qua mép bàn dẫn vào phòng biên tập AP Lang. */
-function SoTayLang() {
-  return (
-    <Link href="/ap-lang/" className="tp-so-tay" aria-label="AP Lang, Tu từ và Luận văn">
-      <svg viewBox="0 0 120 60" aria-hidden>
-        <ellipse className="tp-st-bong" cx="62" cy="50" rx="54" ry="7" />
-        <path className="tp-st-giay" d="M10 33 L90 22 L112 38 L30 50 Z" />
-        <path className="tp-st-giay" d="M10 31 L90 20 L112 36 L30 48 Z" />
-        <path className="tp-st-bia" d="M8 28 L88 17 L110 33 L28 45 Z" />
-        <path className="tp-st-gay" d="M8 28 L28 45 L28 47.5 L8 30.5 Z" />
-        <path className="tp-st-day" d="M70 19.5 L73 19.1 L95 35.6 L92 36 Z" />
-        <path className="tp-st-but" d="M28 37 L86 28.5 Q89 28.3 88.4 30.6 L30 39.4 Q27 39.6 28 37 Z" />
-        <path className="tp-st-ngoi" d="M86.6 28.5 L98 28 L88.4 30.6 Z" />
-        <path className="tp-st-ngoi" d="M44 34.8 L47 34.4 L47.4 37 L44.4 37.4 Z" />
-      </svg>
-      <span className="tp-ngan-the" aria-hidden>
-        <b>AP Lang</b>
-        <small>Tu từ &amp; Luận văn</small>
-      </span>
-    </Link>
+    <>
+      {STUDY_ROOM.map(({ id, ten, phu, moTa, href, viTri, nhan, Hinh }) => (
+        <Link key={id} href={href} prefetch={false} className="tp-vp" data-nhan={nhan} aria-label={`${ten}, ${phu}. ${moTa}`}
+          style={{ left: `${viTri.left}%`, top: `${viTri.top}%`, width: `${viTri.width}%`, height: `${viTri.height}%` }}
+          onClick={(e) => moPhong(e, href)}>
+          <span className="tp-vp-hinh"><Hinh /></span>
+          <span className="tp-vp-nhan" aria-hidden><b>{ten}</b><small>{phu}</small></span>
+        </Link>
+      ))}
+    </>
   );
 }
 
@@ -142,11 +114,12 @@ export function Opening({ panel }: { panel?: ReactNode }) {
   const sceneRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [loginOpen, setLoginOpen] = useState(false);
+  const [loginNext, setLoginNext] = useState("/");
   // quay về từ Google mà bị lỗi thì mở sẵn thẻ đăng nhập để hiện lỗi
   useEffect(() => { if (authErrorFromUrl()) setLoginOpen(true); }, []);
   const shown = panel ?? (loginOpen ? (
     <AuthCard title={t(LOGIN_TITLE)} subtitle={t(LOGIN_SUBTITLE)} footer={<LoginFooter />} onClose={() => setLoginOpen(false)}>
-      <LoginForm next="/home/" />
+      <LoginForm next={loginNext} />
     </AuthCard>
   ) : null);
   const panelOn = useRef(false);
@@ -327,6 +300,23 @@ export function Opening({ panel }: { panel?: ReactNode }) {
   }, []);
 
   const signedIn = !loading && !!profile;
+  const router = useRouter();
+  // vừa đăng nhập ngay trên cảnh: đóng thẻ, ở lại thư phòng chính
+  useEffect(() => { if (signedIn) setLoginOpen(false); }, [signedIn]);
+  /** Zoom máy quay vào vật vừa bấm, mờ dần sang màu giấy, rồi mở phòng học tương ứng. */
+  const moPhong = (e: MouseEvent<HTMLAnchorElement>, href: string) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    e.preventDefault();
+    if (!signedIn) { setLoginNext(href); setLoginOpen(true); return; }
+    const root = rootRef.current;
+    const r = e.currentTarget.getBoundingClientRect();
+    if (!root || matchMedia("(prefers-reduced-motion: reduce)").matches) { router.push(href); return; }
+    root.style.setProperty("--zx", `${r.left + r.width / 2}px`);
+    root.style.setProperty("--zy", `${r.top + r.height / 2}px`);
+    root.dataset.zoom = "";
+    router.prefetch(href);
+    window.setTimeout(() => router.push(href), 720);
+  };
   const fontFace = `@font-face{font-family:"Nom Na Tong";src:local("Nom Na Tong"),local("NomNaTong-Regular")${NOM_NA_TONG_FILE ? `,url("${BASE}${NOM_NA_TONG_FILE}") format("truetype")` : ""};font-display:swap}`;
   const pct = (v: number, of: number) => `${(v / of) * 100}%`;
 
@@ -347,7 +337,7 @@ export function Opening({ panel }: { panel?: ReactNode }) {
             style={{ left: pct(l.x, SW), top: pct(l.y, SH), width: pct(l.w, SW), height: pct(l.h, SH), transformOrigin: l.sway?.o ?? "50% 50%" }}
           >
             {l.n !== "doi" && <img src={IMG(l.n)} alt="" draggable={false} />}
-            {l.n === "table" && <><DenDau /><NganApush /><SachBio /><SoTayLang /></>}
+            {l.n === "table" && <><DenDau /><VatPhamBan moPhong={moPhong} /></>}
             {l.n === "bg" && (
               <>
                 <i className="tp-nang" />
@@ -426,15 +416,15 @@ export function Opening({ panel }: { panel?: ReactNode }) {
             </svg>
           </h1>
         </div>
-        <p className="tp-kicker">{t("Digital SAT prep")}</p>
-        <p className="tp-dan">{t("A page a day, a test a week. Sit down, grind the ink, and begin.")}</p>
-        <nav className="tp-nut" aria-label={t("Get started")}>
-          {signedIn
-            ? <Link href="/home/" className="tp-vao">{t("Enter the study")}</Link>
-            : <button type="button" onClick={() => setLoginOpen(true)} className="tp-vao">{t("Enter the study")}</button>}
-          <Link href={signedIn ? "/sat/practice-tests/" : "/signup/"} className="tp-phu">{signedIn ? t("Practice tests") : t("Create an account")}</Link>
-          <span className="tp-an" lang="vi-Hani" aria-hidden>{SEAL.chu}</span>
-        </nav>
+        <p className="tp-kicker">{signedIn ? t("Pick an object on the desk") : t("Digital SAT prep")}</p>
+        {signedIn ? null : (<>
+          <p className="tp-dan">{t("A page a day, a test a week. Sit down, grind the ink, and begin.")}</p>
+          <nav className="tp-nut" aria-label={t("Get started")}>
+            <button type="button" onClick={() => { setLoginNext("/"); setLoginOpen(true); }} className="tp-vao">{t("Enter the study")}</button>
+            <Link href="/signup/" className="tp-phu">{t("Create an account")}</Link>
+            <span className="tp-an" lang="vi-Hani" aria-hidden>{SEAL.chu}</span>
+          </nav>
+        </>)}
         </>)}
       </main>
 

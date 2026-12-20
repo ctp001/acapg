@@ -754,4 +754,7 @@ export const VI: Record<string, string> = {
   "and": "và",
   "passage questions": "câu theo đoạn trích",
   "AP Lang, Rhetoric and Essays": "AP Lang, Tu từ và Luận văn",
+  // Thư phòng chính
+  "Pick an object on the desk": "Chọn một vật trên bàn",
+  "Study room": "Thư phòng chính",
 };

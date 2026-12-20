@@ -1,7 +1,7 @@
 "use client";
 
 import {
-  BookOpen, ChevronDown, ClipboardCheck, CircleUserRound, Feather, Globe, Leaf, PenLine, Home, Landmark, Library, LogOut, NotebookPen, PanelLeft, ScrollText, Search, X,
+  BookOpen, ChevronDown, ClipboardCheck, CircleUserRound, DoorOpen, Feather, Globe, Leaf, PenLine, Home, Landmark, Library, LogOut, NotebookPen, PanelLeft, ScrollText, Search, X,
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -91,6 +91,7 @@ function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
         <SearchBox />
       </div>
       <nav className="scroll-thin mt-3 min-h-0 flex-1 overflow-y-auto px-3 pb-4">
+        {item("/", "Study room", <DoorOpen size={20} strokeWidth={1.7} />)}
         {item("/home/", "Home", <Home size={20} strokeWidth={1.7} />)}
         {item("/library/", "Library", <Library size={20} strokeWidth={1.7} />)}
         {item("/college-admissions/", "College admissions", <Landmark size={20} strokeWidth={1.7} />)}

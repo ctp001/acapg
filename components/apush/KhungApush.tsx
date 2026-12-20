@@ -36,7 +36,7 @@ export function KhungApush({ children }: { children: ReactNode }) {
     <div className="ap">
       <NenLuuTru />
       <header className="ap-dau">
-        <Link href="/home/" className="ap-ve">
+        <Link href="/" className="ap-ve">
           <ArrowLeft size={17} aria-hidden />
           {t("Back to the study")}
         </Link>
