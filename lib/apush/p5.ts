@@ -22,6 +22,21 @@ export const GIANG_P5: MucGiang[] = [
     nguon: ["fugitive-1850", "douglass-1852", "dred-scott"],
   },
   {
+    id: "5-4b", chuDe: "5.4–5.5", tieuDe: "From the Compromise of 1850 to Kansas-Nebraska",
+    doan: [
+      { van: "The Mexican Cession reopened the question Congress had settled in 1820. In 1848 Democrat Lewis Cass proposed [[popular sovereignty]], letting settlers decide on slavery; antislavery Northerners formed the [[Free Soil Party]], and the Whig Zachary Taylor won the presidency. The [[California Gold Rush]] then brought enough settlers for California to write a constitution banning slavery and ask for statehood, threatening the balance of free and slave states in the Senate." },
+      { van: "After months of debate among Henry Clay, John C. Calhoun and Daniel Webster, Stephen Douglas steered the [[Compromise of 1850]] through Congress as separate bills: California entered as a free state, popular sovereignty applied in the New Mexico and Utah territories, the slave trade (not slavery) ended in the District of Columbia, and a far stricter [[Fugitive Slave Act]] forced Northern officials and citizens to help return people who had escaped. Harriet Beecher Stowe's Uncle Tom's Cabin (1852) turned many Northerners against that law." },
+      { van: "Expansionists looked south and west: the [[Ostend Manifesto]] (1854) urged seizing Cuba and was disowned when made public, and the [[Gadsden Purchase]] (1853) bought land for a southern railroad route. To open the central route, Douglas's [[Kansas-Nebraska Act]] (1854) let settlers decide on slavery north of 36°30', repealing the Missouri Compromise line. Outraged Northerners founded the [[Republican Party]], the Whigs collapsed, and proslavery and free-state settlers fought for Kansas." },
+    ],
+    khaiNiem: [
+      { ten: "Popular sovereignty", giai: "Letting the settlers of a territory vote on whether to allow slavery." },
+      { ten: "Compromise of 1850", giai: "A package of laws that admitted California as a free state and enacted a stricter Fugitive Slave Act." },
+      { ten: "Kansas-Nebraska Act", giai: "Douglas's 1854 law applying popular sovereignty to Kansas and Nebraska, repealing the Missouri Compromise line." },
+    ],
+    le: [{ neo: "Kansas-Nebraska Act", vi: "Hai năm sau đạo luật Kansas-Nebraska, năm 1856, tàu chiến Pháp bắn phá Đà Nẵng. Trong khi nước Mỹ vỡ ra vì chuyện mở rộng lãnh thổ, triều Tự Đức bắt đầu đối mặt với sức ép mở rộng thuộc địa của Pháp." }],
+    nguon: ["fugitive-1850", "kansas-nebraska"],
+  },
+  {
     id: "5-7", chuDe: "5.7–5.8", tieuDe: "Secession and the Civil War",
     doan: [
       { van: "Lincoln's victory in 1860, without a single Southern electoral vote, led South Carolina and six other Deep South states to secede before he took office. The Union's advantages in population, industry and railroads, and the [[Emancipation Proclamation]] (1863), which turned the war into a fight against slavery and brought nearly 200,000 Black soldiers into Union forces, helped decide the war." },
@@ -85,6 +100,22 @@ export const CAU_P5: CauTracNghiem[] = [
     hoi: "The provision in the excerpt was later used most directly to",
     luaChon: ["challenge segregation in Brown v. Board of Education", "justify the Chinese Exclusion Act", "end the Compromise of 1877", "establish the Freedmen's Bureau"], dung: 0,
     giai: ["Correct. Civil rights lawyers relied on the Fourteenth Amendment's citizenship and equal protection clauses.", "Exclusion restricted immigration.", "The Compromise was a political bargain.", "The Bureau was created in 1865, before the amendment."] }),
+  q({ id: "p5-11", nguon: "kansas-nebraska", chuDe: "5.5", kyNang: "causation",
+    hoi: "The provision in the excerpt had which of the following effects?",
+    luaChon: ["It repealed the Missouri Compromise line and set off violent conflict over slavery in Kansas", "It ended the domestic slave trade between Southern states", "It admitted California to the Union as a free state", "It confirmed that Congress could ban slavery in all territories"], dung: 0,
+    giai: ["Correct. Letting settlers north of 36°30' choose slavery undid the 1820 line; rival settlers fought for Kansas.", "The act did not touch the domestic slave trade.", "California was admitted in 1850.", "The act left the question to settlers; the Dred Scott decision later denied Congress the power to ban slavery in territories."] }),
+  q({ id: "p5-12", nguon: "kansas-nebraska", chuDe: "5.6", kyNang: "causation",
+    hoi: "Northern opposition to the act most directly led to",
+    luaChon: ["the formation of the Republican Party", "the creation of the Free Soil Party", "the Missouri Compromise", "the Wilmot Proviso"], dung: 0,
+    giai: ["Correct. Anti-Nebraska Whigs, Free Soilers and Northern Democrats founded the Republican Party in 1854.", "The Free Soil Party formed in 1848, before the act.", "That came in 1820.", "That was proposed in 1846."] }),
+  q({ id: "p5-13", nguon: "kansas-nebraska", chuDe: "5.5", kyNang: "comparison",
+    hoi: "The principle in the excerpt most closely resembles which earlier proposal?",
+    luaChon: ["Lewis Cass's call for popular sovereignty in the territories in 1848", "The Wilmot Proviso's ban on slavery in land taken from Mexico", "The Northwest Ordinance's ban on slavery north of the Ohio River", "The gag rule on antislavery petitions"], dung: 0,
+    giai: ["Correct. Cass, and later Douglas, proposed leaving slavery to the territory's settlers.", "The Proviso would have banned slavery outright.", "The Ordinance banned slavery by federal law.", "The gag rule concerned petitions to Congress."] }),
+  q({ id: "p5-14", nguon: "fugitive-1850", chuDe: "5.4", kyNang: "ccot",
+    hoi: "Compared with earlier federal law, the Fugitive Slave Act of 1850 was different mainly because it",
+    luaChon: ["required Northern officials and citizens to assist in returning people who had escaped", "abolished slavery in the District of Columbia", "allowed accused fugitives a jury trial", "applied only to territories, not states"], dung: 0,
+    giai: ["Correct. The 1850 law penalized those who refused to help, drawing Northerners into enforcing slavery.", "The Compromise ended the slave trade in D.C., not slavery, and not through this act.", "The act denied accused fugitives a jury trial.", "It applied throughout the Union, including free states."] }),
 ];
 
 export const LUAN_P5: DeLuan[] = [

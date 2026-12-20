@@ -410,6 +410,25 @@ export const NGUON: NguonGoc[] = [
     trich: "Our war on terror begins with al Qaeda, but it does not end there.",
     luuTru: { ten: "George W. Bush White House Archives", url: "https://georgewbush-whitehouse.archives.gov/news/releases/2001/09/20010920-8.html" },
   },
+  // Bổ sung Period 4–5
+  {
+    id: "calhoun-1837", tacGia: "John C. Calhoun", tieuDe: "Speech on the Reception of Abolition Petitions", nam: "1837",
+    hoanCanh: "A speech in the U.S. Senate on February 6, 1837, during the fight over antislavery petitions sent to Congress.",
+    trich: "I hold that in the present state of civilization, where two races of different origin, and distinguished by color, and other physical differences, as well as intellectual, are brought together, the relation now existing in the slaveholding States between the two, is, instead of an evil, a good–a positive good.",
+    luuTru: { ten: "Teaching American History", url: "https://teachingamericanhistory.org/document/slavery-a-positive-good/" },
+  },
+  {
+    id: "dix-1843", tacGia: "Dorothea Dix", tieuDe: "Memorial to the Legislature of Massachusetts", nam: "1843",
+    hoanCanh: "A petition presented to the Massachusetts legislature after Dix spent two years visiting jails and almshouses across the state.",
+    trich: "I proceed, Gentlemen, briefly to call your attention to the present state of Insane Persons confined within this Commonwealth, in cages, closets, cellars, stalls, pens! Chained, naked, beaten with rods, and lashed into obedience!",
+    luuTru: { ten: "American Journal of Public Health (reprint, PMC)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC1470564" },
+  },
+  {
+    id: "kansas-nebraska", tacGia: "U.S. Congress", tieuDe: "Kansas-Nebraska Act, Section 32", nam: "1854",
+    hoanCanh: "The law, proposed by Senator Stephen Douglas, organized the Kansas and Nebraska territories and repealed the Missouri Compromise line.",
+    trich: "it being the true intent and meaning of this act not to legislate slavery into any Territory or State, nor to exclude it therefrom, but to leave the people thereof perfectly free to form and regulate their domestic institutions in their own way, subject only to the Constitution of the United States",
+    luuTru: { ten: "National Archives, Milestone Documents", url: "https://www.archives.gov/milestone-documents/kansas-nebraska-act" },
+  },
 ];
 
 export const nguon = (id: string) => NGUON.find((n) => n.id === id)!;

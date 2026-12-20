@@ -45,6 +45,36 @@ export const GIANG_P4: MucGiang[] = [
     khaiNiem: [{ ten: "Second Great Awakening", giai: "A wave of Protestant revivals in the early 1800s that fueled social reform movements." }],
     nguon: ["garrison-1831", "douglass-1845", "seneca-falls"],
   },
+  {
+    id: "4-10b", chuDe: "4.10", tieuDe: "The Ferment of Reform and Culture",
+    doan: [
+      { van: "Revivalists such as Charles Finney preached that sin was a choice and salvation open to all, and upstate New York burned with so many revivals that it was called the [[Burned-Over District]]. The same confidence that individuals could change produced new faiths: Joseph Smith founded the Church of Jesus Christ of Latter-day Saints in 1830, and after his murder in 1844 Brigham Young led the [[Mormons]] west to the Great Salt Lake (1847)." },
+      { van: "Reformers set out to perfect institutions. Horace Mann, secretary of the Massachusetts board of education from 1837, pushed for tax-supported [[common schools]] with trained teachers. Dorothea Dix documented the treatment of the mentally ill in jails and almshouses and pressed legislatures to build asylums. The temperance crusade won its first statewide ban in the [[Maine Law]] (1851)." },
+      { van: "Some Americans tried to build a perfect society from scratch in [[utopian communities]] such as Robert Owen's New Harmony, Brook Farm and Oneida; most did not last. In literature, [[Transcendentalists]] Ralph Waldo Emerson and Henry David Thoreau urged self-reliance and obedience to conscience over custom, and writers such as Hawthorne and Melville gave the young nation its own literature." },
+    ],
+    khaiNiem: [
+      { ten: "Common school movement", giai: "The campaign for free, tax-supported public elementary schools, led by Horace Mann." },
+      { ten: "Transcendentalism", giai: "A philosophy holding that truth is found through intuition and conscience rather than custom or authority." },
+      { ten: "Utopian communities", giai: "Experimental settlements that tried to create ideal societies; most were short-lived." },
+    ],
+    le: [{ neo: "Burned-Over District", vi: "Cùng lúc các cuộc phục hưng tôn giáo lan khắp nước Mỹ, Minh Mạng ban chỉ dụ cấm đạo Thiên Chúa (1833, 1836). Hai nhà nước nhìn tôn giáo theo hai cách rất khác: một bên để tự do lập đạo mới, một bên coi đạo lạ là mối đe dọa trật tự." }],
+    nguon: ["dix-1843"],
+  },
+  {
+    id: "4-11b", chuDe: "4.11", tieuDe: "King Cotton and the Slave South",
+    doan: [
+      { van: "Eli Whitney's [[cotton gin]] (1793) made short-staple cotton profitable across the Deep South, and by the 1840s cotton was the nation's leading export, feeding the textile mills of Britain and New England. The ban on the transatlantic slave trade (1808) did not shrink slavery; a vast [[domestic slave trade]] moved enslaved people from the Upper South to the new cotton lands of the Black Belt." },
+      { van: "A small [[planter elite]] dominated Southern politics, yet about three in four white Southern families owned no enslaved people in 1860; many still hoped to. Enslaved people built families, churches and a culture that blended African and Christian traditions, and they resisted through work slowdowns, escape and revolt, as in [[Nat Turner's Rebellion]] (1831). Southern states answered with harsher slave codes and bans on teaching enslaved people to read." },
+      { van: "Defenders of slavery moved from calling it a necessary evil to calling it a [[positive good]]. The House adopted a [[gag rule]] (1836–1844) to table antislavery petitions without debate, and some Southern postmasters refused to deliver abolitionist mail. Northern merchants, banks and mills, meanwhile, profited from slave-grown cotton." },
+    ],
+    khaiNiem: [
+      { ten: "Cotton gin", giai: "Whitney's 1793 machine for separating cotton seeds from fiber, which made cotton slavery expand." },
+      { ten: "Positive good", giai: "The proslavery argument, voiced by John C. Calhoun in 1837, that slavery benefited both races." },
+      { ten: "Gag rule", giai: "A House rule (1836–1844) that tabled antislavery petitions without discussion." },
+    ],
+    le: [{ neo: "cotton gin", vi: "Trong khi bông của miền Nam Hoa Kỳ nối chặt với thị trường Anh, triều Nguyễn thời Minh Mạng hạn chế buôn bán với tàu phương Tây. Một nền kinh tế lớn lên nhờ xuất khẩu, một triều đình dè chừng ngoại thương." }],
+    nguon: ["calhoun-1837", "douglass-1845"],
+  },
 ];
 
 const q = (c: Omit<CauTracNghiem, "thoiKy">): CauTracNghiem => ({ ...c, thoiKy: 4 });
@@ -98,6 +128,22 @@ export const CAU_P4: CauTracNghiem[] = [
     hoi: "Which development most directly encouraged the women who wrote the excerpt?",
     luaChon: ["Women's participation in abolition and other reform movements", "The ratification of the Nineteenth Amendment", "The rise of the Populist Party", "The Market Revolution's end"], dung: 0,
     giai: ["Correct. Women such as Stanton and Mott met through abolitionism and faced exclusion there.", "That came in 1920.", "Populism arose in the 1890s.", "The market revolution was still expanding."] }),
+  q({ id: "p4-13", nguon: "calhoun-1837", chuDe: "4.11", kyNang: "context",
+    hoi: "Calhoun's argument was most directly a response to",
+    luaChon: ["the growth of a radical abolitionist movement flooding Congress with petitions", "the Missouri Compromise's ban on slavery north of 36°30'", "the Fugitive Slave Act of 1850", "the Emancipation Proclamation"], dung: 0,
+    giai: ["Correct. Calhoun spoke in 1837, in the fight over the abolition petitions that the House answered with the gag rule.", "That compromise came in 1820 and was not the subject of the speech.", "That law came 13 years later.", "That came in 1863."] }),
+  q({ id: "p4-14", nguon: "calhoun-1837", chuDe: "4.11", kyNang: "ccot",
+    hoi: "Calhoun's claim represents a change from earlier Southern defenses of slavery in that it",
+    luaChon: ["presented slavery as beneficial rather than as a necessary evil", "called for the immediate end of the slave trade", "accepted gradual emancipation in the Upper South", "rejected the use of the Constitution to protect slavery"], dung: 0,
+    giai: ["Correct. Many in Jefferson's generation called slavery an evil they could not yet end; Calhoun called it \"a positive good.\"", "The transatlantic trade had already been banned in 1808, and Calhoun did not address it.", "He defended slavery everywhere it existed.", "He relied on the Constitution to protect slavery."] }),
+  q({ id: "p4-15", nguon: "dix-1843", chuDe: "4.10", kyNang: "causation",
+    hoi: "Reform efforts such as Dix's were most directly encouraged by",
+    luaChon: ["the Second Great Awakening's belief that people and society could be perfected", "the rise of laissez-faire economic theory", "the Supreme Court's ruling in Marbury v. Madison", "the end of the War of 1812"], dung: 0,
+    giai: ["Correct. Revivalism taught that individuals could choose virtue, and reformers applied the same hope to prisons, schools and asylums.", "Laissez-faire argued against government intervention, the opposite of Dix's appeal to the legislature.", "That case concerned judicial review.", "The war's end did not drive asylum reform."] }),
+  q({ id: "p4-16", nguon: "dix-1843", chuDe: "4.10", kyNang: "sourcing",
+    hoi: "Dix's use of vivid lists (\"cages, closets, cellars, stalls, pens!\") was most likely intended to",
+    luaChon: ["move legislators to act by making the abuses impossible to ignore", "provide statistical evidence about the number of patients", "argue that the federal government should run all asylums", "defend local officials who managed the almshouses"], dung: 0,
+    giai: ["Correct. The memorial was a petition to lawmakers; the piled-up images were meant to shock them into reform.", "The list is descriptive, not numerical.", "Dix addressed a state legislature, not Congress.", "She held the Commonwealth accountable for the abuses."] }),
 ];
 
 export const LUAN_P4: DeLuan[] = [
