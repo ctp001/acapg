@@ -1,8 +1,6 @@
-"use client";
+import { TrangButMuc } from "@/components/but-muc/TrangButMuc";
 
-import { Opening } from "@/components/opening/Opening";
-
-/* Trang mở đầu: thư phòng cổ phong, nhìn qua lại bằng kéo/lăn chuột. */
+/* Trang chủ: trang sổ có cây bút máy viết theo tay cuộn, sáu môn là sáu vật trên bàn. */
 export default function Index() {
-  return <Opening />;
+  return <TrangButMuc />;
 }
