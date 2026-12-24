@@ -863,6 +863,7 @@ export const VI: Record<string, string> = {
   "no-calculator questions": "câu không máy tính",
   "{n} questions in Part A are unanswered. Move on to Part B? You cannot come back.": "Còn {n} câu Part A chưa trả lời. Chuyển sang Part B? Bạn sẽ không quay lại được.",
   // Trang chủ bút mực
+  "Watch the opening again": "Xem lại đoạn mở màn",
   "Get scored": "Chấm",
   "On this page": "Trên trang này",
   "How to study": "Cách học",

@@ -26,10 +26,15 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title: TITLE, description: DESC, images: [`${BASE}/og.jpg`] },
 };
 
+/* Đoạn mở màn ở trang chủ bắt đầu trong bóng tối: hạ đèn ngay trước khi trang vẽ, để không nháy sáng rồi mới tối lại
+   (xem data-mo trong components/but-muc/but-muc.css). Các trang khác không bị đụng tới. */
+const HA_DEN = `try{if(location.pathname.replace(/\\/+$/,"")===${JSON.stringify(BASE)}&&scrollY<5&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&!sessionStorage.getItem("bm.da-viet"))document.documentElement.dataset.mo="1"}catch(e){}`;
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="vi">
+    <html lang="vi" suppressHydrationWarning>
       <body>
+        <script dangerouslySetInnerHTML={{ __html: HA_DEN }} />
         <LanguageProvider>
           <AuthProvider>{children}</AuthProvider>
           <GhiLuot />

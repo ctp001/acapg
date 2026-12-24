@@ -1,7 +1,8 @@
 // Động cơ của cây bút trang chủ. Ba nguồn điều khiển bút, ưu tiên từ trên xuống:
-//   1. nhúng mực (bấm lọ mực), 2. mở màn (viết "mời vào" và "thư phòng") hoặc chuột vẽ trên trang đầu,
+//   1. nhúng mực (bấm lọ mực), 2. đoạn mở màn 10 giây (phim.ts) hoặc chuột vẽ trên trang đầu,
 //   3. cuộn trang: danh sách "mảnh" nối đuôi nhau, mỗi mảnh chiếm một khoảng cuộn, bút luôn ở đầu nét đang viết.
 import { chamMuc, chiSo, KHUNG, NET, veDoan, type Diem } from "./chu";
+import { GIAY_PHIM, lapPhim, type TuThe } from "./phim";
 import { MIENG_LO } from "./VatBan";
 
 export const MAU_MUC = ["#1b2560", "#2343c4", "#ff5a36", "#1f6f54"];
@@ -34,7 +35,7 @@ export function khoiDong(goc: HTMLElement) {
   const tinh = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const cv = $<HTMLCanvasElement>(".bm-chu-lon"), lopMuc = goc.querySelector<SVGSVGElement>(".bm-lop-muc")!;
   const but = $(".bm-but"), butXoay = $(".bm-but-xoay"), bong = $(".bm-but-xoay-bong"), chao = $("[data-chao]"), dau = $(".bm-dau"), lo = $(".bm-lo"), ve = $<HTMLCanvasElement>(".bm-ve"), xoa = $(".bm-xoa");
-  let tat = false, raf = 0;
+  let tat = false, raf = 0, man = false;
 
   let iMuc = Math.max(0, MAU_MUC.indexOf(doc(KHOA_MUC, "l") ?? ""));
   const muc = () => MAU_MUC[iMuc];
@@ -58,7 +59,8 @@ export function khoiDong(goc: HTMLElement) {
     daVe[i] = den;
   };
   const coChu = () => {
-    const r = hop(cv), dpr = Math.min(2, devicePixelRatio || 1);
+    // lúc mở màn máy quay phóng gần nên vẽ chữ ở độ phân giải gấp đôi
+    const r = hop(cv), dpr = Math.min(man ? 3600 / r.w : 2, Math.min(2, devicePixelRatio || 1) * (man ? 2.2 : 1));
     tl = r.w / KHUNG.w; gocChu = { x: r.x, y: r.y };
     cv.width = Math.round(r.w * dpr); cv.height = Math.round(r.w * (KHUNG.h / KHUNG.w) * dpr);
     c2.setTransform(tl * dpr, 0, 0, tl * dpr, 0, 0);
@@ -243,20 +245,22 @@ export function khoiDong(goc: HTMLElement) {
   };
 
   /* ---------- mở màn ---------- */
-  type Doan = { giay: number; ha: boolean; tai: (t: number) => Diem; ve?: (t: number) => void };
-  let man: Doan[] | null = null, manTu = 0, manI = 0, vet: Dong[] = [];
+  let phimMan: ReturnType<typeof lapPhim> | null = null, manTu = 0, vet: Dong[] = [];
+  const thamSo = new URLSearchParams(location.search), quayTay = thamSo.has("quay"); // ?viet: xem lại; ?quay: tua từng khung để xuất video
   const xongMan = () => {
-    man = null; vet = chiaDong(chao); vet.forEach((d) => hienKt(d, 1, muc()));
-    NET.forEach((n, i) => veNet(i, n.diem.length - 1));
+    phimMan?.xoa(); phimMan = null; man = false; goc.classList.remove("bm-phim");
+    vet = chiaDong(chao); vet.forEach((d) => hienKt(d, 1, muc()));
+    coChu(); NET.forEach((n, i) => veNet(i, n.diem.length - 1));
     goc.classList.add("bm-xong"); ghi(KHOA_XEM, "1", "s");
+    const c = cuoiChu(); vt.x = xTruoc = c.x; vt.y = c.y; nang = 1; nghieng = 0;
   };
   const lapMan = () => {
-    vet = chiaDong(chao); const ds: Doan[] = []; let o: Diem = { x: goc.clientWidth + 260, y: gocChu.y + 40 };
-    const toi = (d: Diem, giay: number) => { const a = o; ds.push({ giay, ha: false, tai: (t) => { const e = em(t); return { x: a.x + (d.x - a.x) * e, y: a.y + (d.y - a.y) * e - Math.sin(Math.PI * t) * 28 }; } }); o = d; };
-    vet.forEach((d, i) => { const tai = taiDong(d); toi(tai(0), i ? 0.3 : 0.7); ds.push({ giay: 1.1 / vet.length, ha: true, tai, ve: (t) => hienKt(d, t, muc()) }); o = tai(1); });
-    NET.forEach((n, i) => { toi(diemChu(i, 0), i === 0 ? 0.45 : i === 1 ? 0.3 : 0.24); ds.push({ giay: n.giay, ha: true, tai: (t) => diemChu(i, chiSo(n, t)), ve: (t) => { if (!daVe[i]) mauNet[i] = muc(); veNet(i, chiSo(n, t)); } }); o = diemChu(i, n.diem.length - 1); });
-    return ds;
+    const m = mieng(), r = hop(cv);
+    phimMan = lapPhim({ W: goc.clientWidth, H: innerHeight, caoTrang: hop(trangDau).h, chu: r, lo: { x: m.x, y: m.y, w: hop(lo.querySelector("svg")!).w, sau: m.sau }, diemChu, veNet, goc });
   };
+  const batMan = () => { man = true; daVe.fill(0); mauNet.fill(muc()); goc.classList.remove("bm-xong"); goc.classList.add("bm-phim"); coChu(); lapMan(); manTu = performance.now(); };
+  /** Vẽ khung phim ở giây t. */
+  const khungPhim = (t: number) => { const p: TuThe = phimMan!.ve(t); vt.x = p.d.x; vt.y = p.d.y; nang = p.nang; nghieng = p.nghieng; datBut(p.cat); };
 
   /* ---------- vẽ tay trên trang đầu ---------- */
   const daGiac: { mau: string; p: Diem[] }[] = []; const cVe = ve.getContext("2d")!;
@@ -267,7 +271,7 @@ export function khoiDong(goc: HTMLElement) {
   const trangDau = $(".bm-dau-trang");
   const trong = (e: PointerEvent) => !(e.target as Element).closest("a,button,.bm-ban");
   const xuongBut = (e: PointerEvent) => {
-    if (man) { xongMan(); return; }
+    if (man) return;
     if (tinh || e.pointerType === "touch" || e.button !== 0 || !trong(e)) return;
     const r = trangDau.getBoundingClientRect(); dangVe = { mau: muc(), p: [{ x: e.clientX - r.left - r.width / 2, y: e.clientY - r.top }] }; daGiac.push(dangVe);
     chuot = { x: e.clientX, y: e.clientY }; e.preventDefault();
@@ -289,7 +293,6 @@ export function khoiDong(goc: HTMLElement) {
   let nhung: { tu: number; a: Diem; doi: boolean } | null = null;
   const mieng = () => { const r = hop(lo.querySelector("svg")!), k = r.w / 220; return { x: r.x + MIENG_LO.x * k, y: r.y + MIENG_LO.y * k, sau: 26 * k + 8 }; };
   const bamLo = () => {
-    if (man) xongMan();
     if (tinh) { iMuc = (iMuc + 1) % MAU_MUC.length; toMuc(); ghi(KHOA_MUC, muc(), "l"); return; }
     if (!nhung) { nhung = { tu: performance.now(), a: { ...vt }, doi: false }; goi(); }
   };
@@ -305,17 +308,17 @@ export function khoiDong(goc: HTMLElement) {
   };
   const khung = (t: number) => {
     raf = 0; if (tat) return;
+    if (man) {
+      const s = (t - manTu) / 1000;
+      if (s >= GIAY_PHIM) xongMan(); else { khungPhim(Math.max(0, s)); if (!quayTay) raf = requestAnimationFrame(khung); return; }
+    }
     let d: Diem = vt, ha = false, cat: number | undefined, ban = false;
-    if (!man) {
+    {
       dich = tinhDich();
       if (!isFinite(dich)) hien = hien > (manh[0]?.bat ?? 0) ? hien + ((manh[0]?.bat ?? 0) - 1 - hien) * 0.22 : (manh[0]?.bat ?? 0) - 1;
       else { hien += (dich - hien) * 0.22; if (Math.abs(dich - hien) < 0.3) hien = dich; else ban = true; }
       ({ d, ha } = datManh(hien));
       if (chuot && scrollY < innerHeight * 0.6) { const g = g0(); d = { x: chuot.x - g.x, y: chuot.y - g.y }; ha = !!dangVe; }
-    } else {
-      ban = true; let s = (t - manTu) / 1000;
-      while (man && manI < man.length && s >= man[manI].giay) { man[manI].ve?.(1); s -= man[manI].giay; manTu += man[manI].giay * 1000; manI++; }
-      if (manI >= man.length) { xongMan(); d = cuoiChu(); } else { const q = man[manI], p = kep(s / q.giay); q.ve?.(p); d = q.tai(p); ha = q.ha; }
     }
     let khoa = ha ? 1 : 0.55;
     if (nhung) {
@@ -339,36 +342,42 @@ export function khoiDong(goc: HTMLElement) {
   const cuon = () => { if (man && scrollY > 4) xongMan(); if (!dangVe) chuot = null; goi(); };
   const lapLai = () => {
     if (tat) return;
+    if (man) phimMan?.xoa(); // bỏ phép máy quay trước khi đo lại
     coChu(); coVe(); dung();
     if (tinh) { NET.forEach((n, i) => veNet(i, n.diem.length - 1)); manh.forEach((m) => { m.mau = muc(); m.ve(1); }); goc.classList.add("bm-xong"); return; }
-    if (man) { const da = manI; man = lapMan(); manI = da; } else { vet = chiaDong(chao); vet.forEach((d) => hienKt(d, 1, muc())); }
+    if (man) lapMan(); else { vet = chiaDong(chao); vet.forEach((d) => hienKt(d, 1, muc())); }
     goi();
   };
   let hen = 0, wCu = 0, hCu = 0;
   const ro = new ResizeObserver(() => { const w = goc.clientWidth, h = goc.scrollHeight; if (w === wCu && Math.abs(h - hCu) < 2) return; wCu = w; hCu = h; clearTimeout(hen); hen = window.setTimeout(lapLai, 150); });
 
-  const phim = (e: KeyboardEvent) => { if (man && e.key !== "Tab") xongMan(); };
+  const phim = (e: KeyboardEvent) => { if (man && ["Escape", "Enter", " ", "ArrowDown", "PageDown"].includes(e.key)) { xongMan(); goi(); } };
+  const xemLai = $(".bm-xem-lai");
+  const bamManh = () => { if (man) { xongMan(); goi(); } };
+  const bamXemLai = () => { if (man || tinh) return; scrollTo({ top: 0, behavior: "instant" }); chuot = null; nhung = null; hien = (manh[0]?.bat ?? 0) - 1; datManh(hien); batMan(); goi(); };
   goc.classList.add(tinh ? "bm-tinh" : "bm-chay");
   document.fonts.ready.then(() => {
     if (tat) return;
+    delete document.documentElement.dataset.mo; // màn tối đặt từ trước khi trang vẽ, từ đây phim tự lo
     wCu = goc.clientWidth; hCu = goc.scrollHeight; coChu(); coVe(); dung(); ro.observe(goc);
     if (tinh) { lapLai(); }
     else {
       hien = (manh[0]?.bat ?? 0) - 1;
-      if (scrollY > 4 || (doc(KHOA_XEM, "s") && !new URLSearchParams(location.search).has("viet"))) { xongMan(); const c = cuoiChu(); vt.x = c.x; vt.y = c.y; }
-      else { man = lapMan(); manTu = performance.now(); manI = 0; }
+      if (scrollY > 4 || (doc(KHOA_XEM, "s") && !thamSo.has("viet") && !quayTay)) xongMan();
+      else batMan();
+      if (quayTay) Object.assign(window, { __quay: khungPhim });
       goi();
     }
   });
   addEventListener("scroll", cuon, { passive: true }); addEventListener("keydown", phim);
-  addEventListener("pointerup", nhaBut); trangDau.addEventListener("pointerdown", xuongBut); trangDau.addEventListener("pointermove", diChuot); trangDau.addEventListener("pointerleave", roi);
+  addEventListener("pointerup", nhaBut); goc.addEventListener("click", bamManh, true); xemLai.addEventListener("click", bamXemLai); trangDau.addEventListener("pointerdown", xuongBut); trangDau.addEventListener("pointermove", diChuot); trangDau.addEventListener("pointerleave", roi);
   lo.addEventListener("click", bamLo); xoa.addEventListener("click", xoaVe);
 
   return {
     dungLai: () => { clearTimeout(hen); hen = window.setTimeout(lapLai, 60); },
     huy: () => {
       tat = true; cancelAnimationFrame(raf); clearTimeout(hen); ro.disconnect();
-      removeEventListener("scroll", cuon); removeEventListener("keydown", phim); removeEventListener("pointerup", nhaBut);
+      removeEventListener("scroll", cuon); removeEventListener("keydown", phim); removeEventListener("pointerup", nhaBut); goc.removeEventListener("click", bamManh, true); xemLai.removeEventListener("click", bamXemLai); delete document.documentElement.dataset.mo;
       trangDau.removeEventListener("pointerdown", xuongBut); trangDau.removeEventListener("pointermove", diChuot); trangDau.removeEventListener("pointerleave", roi);
       lo.removeEventListener("click", bamLo); xoa.removeEventListener("click", xoaVe);
     },

@@ -163,11 +163,15 @@ export function TrangButMuc() {
           <p className="bm-doi-ngang" lang="vi">{CAU_DOI[0]}<br />{CAU_DOI[1]}</p>
         </section>
       </main>
-      <footer className="bm-chan"><span>© {BRAND.name} by {BRAND.org}</span><nav aria-label={t("Site links")}><Link href="/privacy/">{t("Privacy Policy")}</Link><Link href="/terms/">{t("Terms of Service")}</Link></nav><span>{t("Scroll back up and the pen rewinds")}</span></footer>
+      <footer className="bm-chan"><span>© {BRAND.name} by {BRAND.org}</span><nav aria-label={t("Site links")}><Link href="/privacy/">{t("Privacy Policy")}</Link><Link href="/terms/">{t("Terms of Service")}</Link></nav><button type="button" className="bm-xem-lai">{t("Watch the opening again")}</button></footer>
 
       <svg className="bm-lop-muc" aria-hidden focusable="false" />
       <div className="bm-lop-but" aria-hidden><div className="bm-but"><div className="bm-but-xoay-bong"><BongBut /></div><div className="bm-but-xoay"><ButMay /></div></div></div>
       <div className="bm-hat" aria-hidden />
+      {/* đoạn mở màn: bóng tối có một vũng đèn theo ngòi bút, lóe sáng, bụi; cả ba trong suốt khi trang chạy thường */}
+      <div className="bm-den bm-den--toi" aria-hidden><i className="bm-quang" /></div>
+      <div className="bm-den" aria-hidden><canvas className="bm-bui" /><i className="bm-loe" /></div>
+      <button type="button" className="bm-bo-qua">{t("Skip")}</button>
     </div>
   );
 }

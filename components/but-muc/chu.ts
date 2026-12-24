@@ -64,12 +64,12 @@ export function chiSo(n: Net, t: number) {
 const GOC = Math.SQRT1_2;
 /** Vẽ một đoạn nét bằng ngòi xiên -45 độ: đi dọc ngòi thì mảnh, đi ngang ngòi thì đậm. */
 export function veDoan(c: CanvasRenderingContext2D, d: Diem[], tu: number, den: number, ngoi: number) {
-  const nx = (ngoi / 2) * GOC, ny = -(ngoi / 2) * GOC;
-  c.lineWidth = 1.6; c.lineCap = "round";
+  // hai đầu nét chữ thu ngòi lại cho gọn vào chấm mực; đoạn vẽ tay ngắn thì giữ nguyên bề rộng
+  const n = d.length - 1, be = (i: number) => (n < 20 ? 1 : Math.min(1, i / 6, (n - i) / 6)) * (ngoi / 2) * GOC;
+  c.lineWidth = 2; c.lineCap = c.lineJoin = "round"; // viền tròn theo mép ngòi: đầu nét không còn gờ nhọn
   for (let i = Math.max(1, tu + 1); i <= den; i++) {
-    const a = d[Math.max(tu, i - 2)], b = d[i]; // gối nhau một mẫu để không hở khe
-    c.beginPath(); c.moveTo(a.x + nx, a.y + ny); c.lineTo(b.x + nx, b.y + ny); c.lineTo(b.x - nx, b.y - ny); c.lineTo(a.x - nx, a.y - ny); c.closePath(); c.fill();
-    c.beginPath(); c.moveTo(a.x, a.y); c.lineTo(b.x, b.y); c.stroke();
+    const j = Math.max(tu, i - 2), a = d[j], b = d[i], p = be(j), q = be(i); // gối nhau một mẫu để không hở khe
+    c.beginPath(); c.moveTo(a.x + p, a.y - p); c.lineTo(b.x + q, b.y - q); c.lineTo(b.x - q, b.y + q); c.lineTo(a.x - p, a.y + p); c.closePath(); c.fill(); c.stroke();
   }
 }
 export function chamMuc(c: CanvasRenderingContext2D, p: Diem, r: number) {
